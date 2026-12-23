@@ -6,7 +6,7 @@ def get_data():
         {
             "module_name": "VerityMine",
             "color": "#b45309",
-            "icon": "octicon octicon-organization",
+            "icon": "tool",
             "type": "module",
             "label": _("VerityMine"),
         }
