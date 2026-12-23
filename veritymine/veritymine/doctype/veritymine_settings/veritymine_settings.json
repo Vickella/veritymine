@@ -14,6 +14,9 @@
   "column_break_gen_2",
   "auto_create_batches",
   "allow_demo_data_on_test_sites",
+  "workspace_config_section",
+  "workspace_profile_applied",
+  "workspace_visibility_rules",
   "business_models_tab",
   "business_models_section",
   "enable_own_mining",
@@ -92,6 +95,25 @@
    "fieldname": "allow_demo_data_on_test_sites",
    "fieldtype": "Check",
    "label": "Allow Demo Data Generation"
+  },
+  {
+   "fieldname": "workspace_config_section",
+   "fieldtype": "Section Break",
+   "label": "Workspace Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "workspace_profile_applied",
+   "fieldtype": "Check",
+   "label": "Mining Workspace Profile Initialised",
+   "read_only": 1
+  },
+  {
+   "depends_on": "enable_mining_workspace_profile",
+   "fieldname": "workspace_visibility_rules",
+   "fieldtype": "Table",
+   "label": "Workspace Visibility Rules",
+   "options": "Workspace Visibility Rule"
   },
   {
    "fieldname": "business_models_tab",

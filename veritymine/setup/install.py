@@ -1,6 +1,10 @@
 import frappe
 from frappe import _
 from veritymine.setup.custom_fields import apply_custom_fields
+from veritymine.setup.workspace_config import (
+    apply_default_workspace_profile,
+    restore_default_workspace_visibility,
+)
 from veritymine.utils.security import VERITYMINE_ROLES
 
 
@@ -64,6 +68,7 @@ def after_install():
     apply_custom_fields()
     ensure_accounting_dimension()
     ensure_default_settings()
+    apply_default_workspace_profile()
     frappe.db.commit()
 
 
@@ -76,11 +81,16 @@ def after_migrate():
     ensure_mineral_reference_data()
     apply_custom_fields()
     ensure_accounting_dimension()
+    apply_default_workspace_profile()
 
 
 def before_uninstall():
-    """Clean up VerityMine-specific workspace/profile hooks without deleting financial history."""
-    pass
+    """Restore original workspace visibility on uninstall without deleting financial history."""
+    if frappe.db.exists("DocType", "VerityMine Settings"):
+        try:
+            restore_default_workspace_visibility()
+        except Exception:
+            pass
 
 
 def ensure_uoms():

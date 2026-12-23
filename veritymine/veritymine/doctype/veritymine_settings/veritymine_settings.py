@@ -1,9 +1,12 @@
 import frappe
 from frappe.model.document import Document
+from veritymine.setup.workspace_config import _apply_rules_to_workspaces
 
 
 class VerityMineSettings(Document):
-    pass
+    def on_update(self):
+        if self.enable_mining_workspace_profile and self.workspace_visibility_rules:
+            _apply_rules_to_workspaces(self.workspace_visibility_rules)
 
 
 @frappe.whitelist()

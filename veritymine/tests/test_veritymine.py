@@ -499,3 +499,43 @@ class TestVerityMine(FrappeTestCase):
         self.assertAlmostEqual(settlement.residual_unrecovered_receivables, 750.0, places=2)
         self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si.name, "outstanding_amount")), 750.0, places=2)
 
+    def test_10_workspace_visibility_and_restoration(self):
+        from veritymine.setup.install import after_migrate
+        from veritymine.setup.workspace_config import (
+            apply_default_workspace_profile,
+            manage_workspace_visibility,
+            restore_default_workspace_visibility,
+        )
+
+        apply_default_workspace_profile(force_reset=True)
+        settings = frappe.get_doc("VerityMine Settings")
+        self.assertEqual(settings.enable_mining_workspace_profile, 1)
+        self.assertEqual(settings.workspace_profile_applied, 1)
+
+        for ws_name in ("Home", "VerityMine", "Accounting", "Buying", "Selling", "Stock", "Assets", "Manufacturing", "Projects", "CRM", "Users", "Support"):
+            if frappe.db.exists("Workspace", ws_name):
+                self.assertEqual(frappe.db.get_value("Workspace", ws_name, "is_hidden"), 0, f"{ws_name} should be retained")
+
+        for ws_name in ("Build", "Tools", "ERPNext Integrations", "Integrations", "Website"):
+            if frappe.db.exists("Workspace", ws_name):
+                self.assertEqual(frappe.db.get_value("Workspace", ws_name, "is_hidden"), 1, f"{ws_name} should be hidden")
+
+        # Verify migration preserves administrator customisation
+        for r in settings.workspace_visibility_rules:
+            if r.workspace == "Website":
+                r.action = "Retain"
+        settings.save(ignore_permissions=True)
+        after_migrate()
+        self.assertEqual(frappe.db.get_value("Workspace", "Website", "is_hidden"), 0)
+
+        # Restore default visibility
+        restore_default_workspace_visibility()
+        settings.reload()
+        self.assertEqual(settings.enable_mining_workspace_profile, 0)
+        self.assertEqual(frappe.db.get_value("Workspace", "Build", "is_hidden"), 0)
+
+        # Re-apply mining profile cleanly
+        apply_default_workspace_profile(force_reset=True)
+        manage_workspace_visibility()
+        self.assertEqual(frappe.db.get_value("Workspace", "Build", "is_hidden"), 1)
+
