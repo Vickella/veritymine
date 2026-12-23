@@ -1,0 +1,23 @@
+{
+ "aggregate_function_based_on": "",
+ "color": "#7c2d12",
+ "creation": "2026-12-23 12:50:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Mining Support Agreement",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Mining Support Agreement\",\"docstatus\",\"=\",1,false],[\"Mining Support Agreement\",\"status\",\"=\",\"Active\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Active Support Agreements",
+ "modified": "2026-12-23 12:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Active Support Agreements",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

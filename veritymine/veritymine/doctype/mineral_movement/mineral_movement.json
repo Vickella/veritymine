@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 11:57:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "mine",
+  "project",
+  "column_break_1",
+  "movement_date",
+  "movement_type",
+  "ownership_type",
+  "column_break_2",
+  "mineral",
+  "item_code",
+  "batch_no",
+  "transfer_section",
+  "source_stockpile",
+  "destination_stockpile",
+  "column_break_tr_1",
+  "quantity",
+  "uom",
+  "moisture_pct",
+  "dry_quantity",
+  "column_break_tr_2",
+  "grade",
+  "weighbridge_ticket",
+  "stock_entry",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-MOV-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-MOV-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "movement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Movement Date",
+   "reqd": 1
+  },
+  {
+   "default": "Stockpile Transfer",
+   "fieldname": "movement_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Movement Type",
+   "options": "Stockpile Transfer\nStockpile Blending\nTransfer to Processing Plant\nInternal Reallocation"
+  },
+  {
+   "default": "Company-Owned",
+   "fieldname": "ownership_type",
+   "fieldtype": "Select",
+   "label": "Ownership Type",
+   "options": "Company-Owned\nThird-Party Custody"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "transfer_section",
+   "fieldtype": "Section Break",
+   "label": "Source, Destination & Quantity"
+  },
+  {
+   "fieldname": "source_stockpile",
+   "fieldtype": "Link",
+   "label": "Source Stockpile",
+   "options": "Stockpile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "destination_stockpile",
+   "fieldtype": "Link",
+   "label": "Destination Stockpile",
+   "options": "Stockpile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tr_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "dry_quantity",
+   "fieldtype": "Float",
+   "label": "Dry Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tr_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "grade",
+   "fieldtype": "Float",
+   "label": "Grade"
+  },
+  {
+   "fieldname": "weighbridge_ticket",
+   "fieldtype": "Link",
+   "label": "Weighbridge Ticket",
+   "options": "Weighbridge Ticket"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mineral Movement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 11:57:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Movement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Supervisor",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Stores Officer",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

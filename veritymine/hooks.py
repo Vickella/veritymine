@@ -1,0 +1,56 @@
+app_name = "veritymine"
+app_title = "VerityMine"
+app_publisher = "VerityCore Consultancy (Private) Limited"
+app_description = "Integrated Mining, Mineral Processing, Equipment Hire and Financial Management System"
+app_email = "devs@veritycore.co.zw"
+app_license = "Proprietary"
+app_version = "0.1.0"
+
+required_apps = ["erpnext"]
+
+# Includes in <head>
+app_include_css = "/assets/veritymine/css/veritymine.css"
+app_include_js = "/assets/veritymine/js/veritymine.js"
+
+# Installation & Migration
+after_install = "veritymine.setup.install.after_install"
+after_migrate = ["veritymine.setup.install.after_migrate"]
+before_uninstall = "veritymine.setup.install.before_uninstall"
+
+# Document Events
+doc_events = {
+    "Project": {
+        "validate": "veritymine.api.validators.validate_mining_project",
+    },
+    "Stock Entry": {
+        "validate": "veritymine.api.validators.validate_mining_stock_entry",
+    },
+    "Sales Invoice": {
+        "validate": "veritymine.api.validators.validate_mining_sales_invoice",
+        "on_cancel": "veritymine.api.validators.on_cancel_mining_sales_invoice",
+    },
+    "Purchase Invoice": {
+        "validate": "veritymine.api.validators.validate_mining_purchase_invoice",
+    },
+    "Quality Inspection": {
+        "validate": "veritymine.api.validators.validate_mining_quality_inspection",
+    },
+}
+
+# Scheduled Tasks
+scheduler_events = {
+    "daily": [
+        "veritymine.api.scheduler.check_compliance_deadlines",
+        "veritymine.api.scheduler.check_overdue_equipment_hires",
+        "veritymine.api.scheduler.send_mine_diary_reminders",
+    ],
+}
+
+# Extension points for VerityCore ecosystem (optional integrations)
+veritymine_integrations = {
+    "verity_ai": "veritymine.api.integrations.get_verity_ai_context",
+    "verity_guard": "veritymine.api.integrations.get_verity_guard_audit_hooks",
+    "verity_tax": "veritymine.api.integrations.get_verity_tax_hooks",
+    "verity_payroll": "veritymine.api.integrations.get_verity_payroll_hooks",
+}
+

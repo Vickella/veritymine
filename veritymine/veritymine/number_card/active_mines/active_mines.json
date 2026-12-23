@@ -1,0 +1,23 @@
+{
+ "aggregate_function_based_on": "",
+ "color": "#b45309",
+ "creation": "2026-12-23 12:50:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Mine",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Mine\",\"mining_status\",\"=\",\"Active\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Active Mines",
+ "modified": "2026-12-23 12:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Active Mines",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

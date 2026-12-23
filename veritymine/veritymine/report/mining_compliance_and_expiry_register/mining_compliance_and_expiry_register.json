@@ -1,0 +1,24 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-12-23 12:46:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-23 12:46:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Compliance and Expiry Register",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Mining Compliance Record",
+ "report_name": "Mining Compliance and Expiry Register",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Safety and Compliance Officer" },
+  { "role": "Mine Manager" },
+  { "role": "Mining Auditor" }
+ ]
+}

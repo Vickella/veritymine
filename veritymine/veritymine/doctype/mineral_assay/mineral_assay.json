@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:04:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "sample_id",
+  "company",
+  "mine",
+  "column_break_1",
+  "mineral",
+  "batch_no",
+  "working_area",
+  "processing_stage",
+  "column_break_2",
+  "sampling_date",
+  "sample_quantity",
+  "result_stage",
+  "verification_status",
+  "laboratory_section",
+  "laboratory_name",
+  "test_reference",
+  "test_date",
+  "column_break_lab_1",
+  "analysis_method",
+  "grade_result",
+  "grade_uom",
+  "column_break_lab_2",
+  "purity_pct",
+  "moisture_pct",
+  "quality_inspection",
+  "certificate_attachment",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-ASY-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-ASY-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sample ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Source Mineral Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "working_area",
+   "fieldtype": "Link",
+   "label": "Working Area",
+   "options": "Mine Working Area"
+  },
+  {
+   "fieldname": "processing_stage",
+   "fieldtype": "Data",
+   "label": "Mine / Processing Stage"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "sampling_date",
+   "fieldtype": "Date",
+   "label": "Sampling Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sample_quantity",
+   "fieldtype": "Float",
+   "label": "Sample Quantity"
+  },
+  {
+   "default": "Preliminary",
+   "fieldname": "result_stage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result Stage",
+   "options": "Preliminary\nProvisional\nFinal"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "verification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verification Status",
+   "options": "Pending\nApproved\nRejected"
+  },
+  {
+   "fieldname": "laboratory_section",
+   "fieldtype": "Section Break",
+   "label": "Laboratory & Grade Results"
+  },
+  {
+   "fieldname": "laboratory_name",
+   "fieldtype": "Data",
+   "label": "Laboratory"
+  },
+  {
+   "fieldname": "test_reference",
+   "fieldtype": "Data",
+   "label": "Test Reference"
+  },
+  {
+   "fieldname": "test_date",
+   "fieldtype": "Date",
+   "label": "Test Date"
+  },
+  {
+   "fieldname": "column_break_lab_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Fire Assay",
+   "fieldname": "analysis_method",
+   "fieldtype": "Select",
+   "label": "Analysis Method",
+   "options": "Fire Assay\nAAS\nICP-OES\nXRF\nGravimetric\nTitration\nOther"
+  },
+  {
+   "default": "0",
+   "fieldname": "grade_result",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Grade Result",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "mineral.grade_measurement_uom",
+   "fieldname": "grade_uom",
+   "fieldtype": "Data",
+   "label": "Grade UOM"
+  },
+  {
+   "fieldname": "column_break_lab_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "purity_pct",
+   "fieldtype": "Percent",
+   "label": "Purity (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "fieldname": "quality_inspection",
+   "fieldtype": "Link",
+   "label": "Quality Inspection",
+   "options": "Quality Inspection"
+  },
+  {
+   "fieldname": "certificate_attachment",
+   "fieldtype": "Attach",
+   "label": "Assay Certificate"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mineral Assay",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:04:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Assay",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Geologist / Laboratory Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Settlement Officer"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

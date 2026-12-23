@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "field:mine_name",
+ "creation": "2026-12-23 11:42:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "mine_name",
+  "mine_code",
+  "company",
+  "column_break_1",
+  "mine_type",
+  "ownership_arrangement",
+  "mining_status",
+  "column_break_2",
+  "responsible_manager",
+  "default_cost_center",
+  "operating_calendar",
+  "location_section",
+  "physical_location",
+  "province",
+  "column_break_loc_1",
+  "district",
+  "geographic_coordinates",
+  "warehouses_section",
+  "default_ore_warehouse",
+  "column_break_wh_1",
+  "default_finished_warehouse",
+  "minerals_section",
+  "minerals_produced",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "mine_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mine Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "mine_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mine Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Underground",
+   "fieldname": "mine_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Mine Type",
+   "options": "Open Pit\nUnderground\nAlluvial\nQuarry\nMixed\nProcessing Only"
+  },
+  {
+   "default": "Owned",
+   "fieldname": "ownership_arrangement",
+   "fieldtype": "Select",
+   "label": "Ownership / Operating Arrangement",
+   "options": "Owned\nJoint Venture\nTribute / Contract\nThird-Party Supported"
+  },
+  {
+   "default": "Active",
+   "fieldname": "mining_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Mining Status",
+   "options": "Exploration\nDevelopment\nActive\nTemporarily Suspended\nUnder Rehabilitation\nClosed"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsible_manager",
+   "fieldtype": "Link",
+   "label": "Responsible Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "default_cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "operating_calendar",
+   "fieldtype": "Link",
+   "label": "Operating Calendar",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location & Geography"
+  },
+  {
+   "fieldname": "physical_location",
+   "fieldtype": "Data",
+   "label": "Physical Location"
+  },
+  {
+   "fieldname": "province",
+   "fieldtype": "Data",
+   "label": "Province / State"
+  },
+  {
+   "fieldname": "column_break_loc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Data",
+   "label": "District / Region"
+  },
+  {
+   "fieldname": "geographic_coordinates",
+   "fieldtype": "Data",
+   "label": "Geographic Coordinates (Lat, Lng)"
+  },
+  {
+   "fieldname": "warehouses_section",
+   "fieldtype": "Section Break",
+   "label": "Default Warehouses"
+  },
+  {
+   "fieldname": "default_ore_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Ore Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_wh_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_finished_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Finished Mineral Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "minerals_section",
+   "fieldtype": "Section Break",
+   "label": "Minerals Produced"
+  },
+  {
+   "fieldname": "minerals_produced",
+   "fieldtype": "Table",
+   "label": "Minerals",
+   "options": "Mine Mineral"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Documentation & Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "mine_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "mine_name"
+}
+

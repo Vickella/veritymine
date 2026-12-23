@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:35:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "obligation_title",
+  "company",
+  "mine",
+  "column_break_1",
+  "record_type",
+  "regulatory_authority",
+  "mineral",
+  "status",
+  "column_break_2",
+  "effective_from",
+  "effective_to",
+  "reporting_deadline",
+  "royalty_section",
+  "royalty_rate_pct",
+  "calculation_basis",
+  "currency",
+  "column_break_roy_1",
+  "source_reference",
+  "responsible_officer",
+  "attachment"
+ ],
+ "fields": [
+  {
+   "default": "VM-COMP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-COMP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "obligation_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Obligation / Licence Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Mining Licence / Permit",
+   "fieldname": "record_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Record Type",
+   "options": "Mining Licence / Permit\nRoyalty Configuration\nProduction Return\nEnvironmental Approval\nRehabilitation Record\nSafety Inspection Certificate\nOther Statutory Obligation"
+  },
+  {
+   "default": "Ministry of Mines and Mining Development",
+   "fieldname": "regulatory_authority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Regulatory Authority",
+   "options": "Ministry of Mines and Mining Development\nEnvironmental Management Agency (EMA)\nZIMRA\nNSSA\nFidelity Gold Refinery\nMinerals Marketing Corporation of Zimbabwe (MMCZ)\nOther Authority"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "label": "Mineral",
+   "options": "Mineral"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nPending Renewal\nSubmitted for Review\nExpired\nClosed"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To / Expiry"
+  },
+  {
+   "fieldname": "reporting_deadline",
+   "fieldtype": "Date",
+   "label": "Next Reporting Deadline"
+  },
+  {
+   "fieldname": "royalty_section",
+   "fieldtype": "Section Break",
+   "label": "Statutory Rate & Documentation"
+  },
+  {
+   "default": "0",
+   "fieldname": "royalty_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Configured Royalty Rate (%)"
+  },
+  {
+   "default": "Gross Sales Value",
+   "fieldname": "calculation_basis",
+   "fieldtype": "Select",
+   "label": "Calculation Basis",
+   "options": "Gross Sales Value\nNet Smelter Return\nVolume / Tonnage\nFixed Fee"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_roy_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_reference",
+   "fieldtype": "Data",
+   "label": "Statutory Instrument / Source Ref"
+  },
+  {
+   "fieldname": "responsible_officer",
+   "fieldtype": "Link",
+   "label": "Responsible Officer",
+   "options": "User"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Document"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 12:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Compliance Record",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Safety and Compliance Officer",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

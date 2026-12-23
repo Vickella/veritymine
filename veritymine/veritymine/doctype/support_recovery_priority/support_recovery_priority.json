@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:22:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "priority_order",
+  "charge_type",
+  "is_authorised",
+  "max_deduction_pct"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "priority_order",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority",
+   "reqd": 1
+  },
+  {
+   "fieldname": "charge_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Authorised Charge / Deduction Type",
+   "options": "Statutory & Royalty\nProcessing Charges\nEquipment Hire\nTransport & Haulage\nMining Consumables\nOther Approved Charges",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_authorised",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Authorised"
+  },
+  {
+   "default": "100",
+   "fieldname": "max_deduction_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Max Deduction (%)"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:22:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Support Recovery Priority",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

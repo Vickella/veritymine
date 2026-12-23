@@ -1,0 +1,181 @@
+{
+ "actions": [],
+ "autoname": "field:stockpile_name",
+ "creation": "2026-12-23 11:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "stockpile_name",
+  "stockpile_code",
+  "company",
+  "column_break_1",
+  "mine",
+  "mineral",
+  "warehouse",
+  "column_break_2",
+  "ownership_type",
+  "status",
+  "capacity_tonnes",
+  "balance_section",
+  "current_dry_tonnes",
+  "weighted_average_grade",
+  "column_break_bal_1",
+  "grade_uom",
+  "last_survey_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "stockpile_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stockpile Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "stockpile_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "ERPNext Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Company-Owned",
+   "fieldname": "ownership_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Ownership Segregation",
+   "options": "Company-Owned\nThird-Party Custody"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nFull\nDepleted\nClosed"
+  },
+  {
+   "fieldname": "capacity_tonnes",
+   "fieldtype": "Float",
+   "label": "Capacity (Tonnes)"
+  },
+  {
+   "fieldname": "balance_section",
+   "fieldtype": "Section Break",
+   "label": "Physical & Grade Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_dry_tonnes",
+   "fieldtype": "Float",
+   "label": "Current Dry Mass (Tonnes)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "weighted_average_grade",
+   "fieldtype": "Float",
+   "label": "Weighted Average Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bal_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "mineral.grade_measurement_uom",
+   "fieldname": "grade_uom",
+   "fieldtype": "Data",
+   "label": "Grade UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_survey_date",
+   "fieldtype": "Date",
+   "label": "Last Survey Date"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Stockpile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Stores Officer",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "stockpile_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "stockpile_name"
+}

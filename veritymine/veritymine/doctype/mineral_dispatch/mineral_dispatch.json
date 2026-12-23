@@ -1,0 +1,326 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:27:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "dispatch_date",
+  "dispatch_type",
+  "column_break_1",
+  "mine",
+  "project",
+  "mineral",
+  "item_code",
+  "column_break_2",
+  "source_stockpile",
+  "batch_no",
+  "custody_receipt",
+  "support_agreement",
+  "parties_section",
+  "mineral_owner",
+  "buyer_customer",
+  "destination",
+  "column_break_pt_1",
+  "vehicle_no",
+  "transporter",
+  "export_or_dispatch_permit",
+  "pricing_section",
+  "dispatch_quantity",
+  "uom",
+  "grade_or_purity",
+  "column_break_pr_1",
+  "pricing_method",
+  "unit_price",
+  "currency",
+  "expected_gross_value",
+  "column_break_pr_2",
+  "sales_invoice",
+  "delivery_note",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-DSP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-DSP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "dispatch_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Dispatch Date",
+   "reqd": 1
+  },
+  {
+   "default": "Sale of Own Minerals",
+   "fieldname": "dispatch_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Dispatch Type",
+   "options": "Sale of Own Minerals\nThird-Party Agency Dispatch\nReturn to Mineral Owner\nExternal Processing Transfer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Mineral Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_stockpile",
+   "fieldtype": "Link",
+   "label": "Source Stockpile",
+   "options": "Stockpile"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "depends_on": "eval:doc.dispatch_type=='Third-Party Agency Dispatch' || doc.dispatch_type=='Return to Mineral Owner'",
+   "fieldname": "custody_receipt",
+   "fieldtype": "Link",
+   "label": "Mineral Custody Receipt",
+   "options": "Mineral Custody Receipt"
+  },
+  {
+   "fieldname": "support_agreement",
+   "fieldtype": "Link",
+   "label": "Mining Support Agreement",
+   "options": "Mining Support Agreement"
+  },
+  {
+   "fieldname": "parties_section",
+   "fieldtype": "Section Break",
+   "label": "Parties & Transport"
+  },
+  {
+   "fieldname": "mineral_owner",
+   "fieldtype": "Link",
+   "label": "Mineral Owner (if Third-Party)",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "buyer_customer",
+   "fieldtype": "Link",
+   "label": "Buyer / Refinery (Customer)",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "label": "Destination"
+  },
+  {
+   "fieldname": "column_break_pt_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Data",
+   "label": "Vehicle Registration"
+  },
+  {
+   "fieldname": "transporter",
+   "fieldtype": "Data",
+   "label": "Transporter"
+  },
+  {
+   "fieldname": "export_or_dispatch_permit",
+   "fieldtype": "Data",
+   "label": "Permit / Escort Reference"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Quantity, Grade & Pricing"
+  },
+  {
+   "fieldname": "dispatch_quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dispatch Quantity",
+   "reqd": 1
+  },
+  {
+   "default": "Gram",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "grade_or_purity",
+   "fieldtype": "Float",
+   "label": "Grade / Purity"
+  },
+  {
+   "fieldname": "column_break_pr_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Buyer-Confirmed Settlement Price",
+   "fieldname": "pricing_method",
+   "fieldtype": "Select",
+   "label": "Pricing Method",
+   "options": "Fixed Price per Tonne\nFixed Price per Gram\nPrice per Kilogram\nQuality-Adjusted Pricing\nManually Approved Market Reference\nBuyer-Confirmed Settlement Price"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Unit Price",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "expected_gross_value",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Expected Gross Value",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pr_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice (Own Sale)",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "options": "Delivery Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mineral Dispatch",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:27:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Dispatch",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Sales Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Settlement Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

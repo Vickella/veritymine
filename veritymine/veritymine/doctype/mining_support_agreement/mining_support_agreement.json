@@ -1,0 +1,312 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:23:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "agreement_title",
+  "company",
+  "column_break_1",
+  "customer",
+  "supplier",
+  "mine",
+  "project",
+  "column_break_2",
+  "primary_mineral",
+  "commencement_date",
+  "expiry_date",
+  "status",
+  "commercial_terms_section",
+  "agreement_type",
+  "recovery_method",
+  "approved_support_limit",
+  "currency",
+  "column_break_ct_1",
+  "mineral_ownership_arrangement",
+  "custody_conditions",
+  "agency_commission_pct",
+  "contract_attachment",
+  "recovery_priority_section",
+  "recovery_priorities",
+  "balances_section",
+  "total_invoiced_charges",
+  "outstanding_receivables",
+  "column_break_bal_1",
+  "total_mineral_proceeds",
+  "total_recovered",
+  "column_break_bal_2",
+  "net_payable_to_miner",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-MSA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-MSA-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "agreement_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Agreement Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Miner (Customer)",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Miner (Supplier)",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_mineral",
+   "fieldtype": "Link",
+   "label": "Primary Mineral",
+   "options": "Mineral"
+  },
+  {
+   "fieldname": "commencement_date",
+   "fieldtype": "Date",
+   "label": "Commencement Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nSuspended\nExpired\nClosed"
+  },
+  {
+   "fieldname": "commercial_terms_section",
+   "fieldtype": "Section Break",
+   "label": "Contractual & Ownership Terms"
+  },
+  {
+   "default": "Support & Recovery",
+   "fieldname": "agreement_type",
+   "fieldtype": "Select",
+   "label": "Agreement Type",
+   "options": "Cash Payment\nOrdinary Credit\nSupport & Recovery\nThird-Party Processing\nAgency Sales & Settlement\nJoint Operational Arrangement"
+  },
+  {
+   "default": "Authorised Deductions from Proceeds",
+   "fieldname": "recovery_method",
+   "fieldtype": "Select",
+   "label": "Recovery / Settlement Method",
+   "options": "Cash Settlement\nAuthorised Deductions from Proceeds\nMineral Transfer in Settlement\nPrincipal Purchase Set-Off"
+  },
+  {
+   "default": "0",
+   "fieldname": "approved_support_limit",
+   "fieldtype": "Currency",
+   "label": "Approved Support Limit",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ct_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Miner Retains Ownership Until Sale",
+   "fieldname": "mineral_ownership_arrangement",
+   "fieldtype": "Select",
+   "label": "Mineral Ownership Arrangement",
+   "options": "Miner Retains Ownership Until Sale\nCompany Purchases Mineral\nMineral Transferred in Settlement"
+  },
+  {
+   "fieldname": "custody_conditions",
+   "fieldtype": "Small Text",
+   "label": "Custody Conditions"
+  },
+  {
+   "default": "0",
+   "fieldname": "agency_commission_pct",
+   "fieldtype": "Percent",
+   "label": "Agency Commission / Fee (%)"
+  },
+  {
+   "fieldname": "contract_attachment",
+   "fieldtype": "Attach",
+   "label": "Signed Agreement Attachment"
+  },
+  {
+   "fieldname": "recovery_priority_section",
+   "fieldtype": "Section Break",
+   "label": "Authorised Recovery Priorities"
+  },
+  {
+   "fieldname": "recovery_priorities",
+   "fieldtype": "Table",
+   "label": "Recovery Priority Table",
+   "options": "Support Recovery Priority"
+  },
+  {
+   "fieldname": "balances_section",
+   "fieldtype": "Section Break",
+   "label": "Reconciled Agreement Balances (Read-Only from Native Ledger)"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_invoiced_charges",
+   "fieldtype": "Currency",
+   "label": "Total Invoiced Charges",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "outstanding_receivables",
+   "fieldtype": "Currency",
+   "label": "Outstanding Receivables",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bal_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_mineral_proceeds",
+   "fieldtype": "Currency",
+   "label": "Total Mineral Proceeds",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_recovered",
+   "fieldtype": "Currency",
+   "label": "Total Recovered Against Charges",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bal_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "net_payable_to_miner",
+   "fieldtype": "Currency",
+   "label": "Net Payable to Miner",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mining Support Agreement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:23:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Support Agreement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Settlement Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

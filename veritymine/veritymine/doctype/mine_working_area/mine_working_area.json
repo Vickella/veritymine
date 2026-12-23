@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "autoname": "field:working_area_name",
+ "creation": "2026-12-23 11:46:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "working_area_name",
+  "working_area_code",
+  "working_area_type",
+  "column_break_1",
+  "company",
+  "mine",
+  "parent_working_area",
+  "is_group",
+  "column_break_2",
+  "mining_claim",
+  "project",
+  "primary_mineral",
+  "status",
+  "operations_section",
+  "responsible_supervisor",
+  "cost_center",
+  "column_break_op_1",
+  "configured_capacity",
+  "capacity_uom",
+  "location_reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "working_area_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Working Area Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "working_area_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1
+  },
+  {
+   "default": "Shaft",
+   "fieldname": "working_area_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Working Area Type",
+   "options": "Shaft\nPit\nLevel\nTunnel\nDrive\nStope\nCut\nMining Block\nFace\nSection\nQuarry\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent_working_area",
+   "fieldtype": "Link",
+   "label": "Parent Working Area",
+   "options": "Mine Working Area"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mining_claim",
+   "fieldtype": "Link",
+   "label": "Mining Claim",
+   "options": "Mining Claim"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "primary_mineral",
+   "fieldtype": "Link",
+   "label": "Primary Mineral",
+   "options": "Mineral"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Development\nActive\nSuspended\nRehabilitation\nClosed"
+  },
+  {
+   "fieldname": "operations_section",
+   "fieldtype": "Section Break",
+   "label": "Supervision & Capacity"
+  },
+  {
+   "fieldname": "responsible_supervisor",
+   "fieldtype": "Link",
+   "label": "Responsible Supervisor",
+   "options": "User"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_op_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "configured_capacity",
+   "fieldtype": "Float",
+   "label": "Configured Production Capacity"
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "capacity_uom",
+   "fieldtype": "Link",
+   "label": "Capacity UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "location_reference",
+   "fieldtype": "Data",
+   "label": "Location Reference / Coordinates"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:46:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Working Area",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Production Operator"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "working_area_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "working_area_name"
+}
+

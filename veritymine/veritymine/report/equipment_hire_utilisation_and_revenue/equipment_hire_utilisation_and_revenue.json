@@ -1,0 +1,24 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-23 12:42:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-23 12:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Equipment Hire Utilisation and Revenue",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Equipment Hire Log",
+ "report_name": "Equipment Hire Utilisation and Revenue",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Equipment Hire Officer" },
+  { "role": "Equipment Manager" },
+  { "role": "Mining Accountant" }
+ ]
+}

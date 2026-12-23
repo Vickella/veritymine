@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 11:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "mineral",
+  "is_primary",
+  "expected_grade",
+  "grade_uom"
+ ],
+ "fields": [
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Primary Mineral"
+  },
+  {
+   "fieldname": "expected_grade",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Expected Grade"
+  },
+  {
+   "fetch_from": "mineral.grade_measurement_uom",
+   "fieldname": "grade_uom",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Grade UOM",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 11:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Mineral",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

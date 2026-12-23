@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 11:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "plan_title",
+  "company",
+  "column_break_1",
+  "mine",
+  "project",
+  "working_area",
+  "column_break_2",
+  "mineral",
+  "period_start",
+  "period_end",
+  "status",
+  "targets_section",
+  "target_ore_tonnes",
+  "estimated_grade",
+  "expected_recoverable_mineral",
+  "column_break_tgt_1",
+  "target_waste_tonnes",
+  "planned_labour_hours",
+  "planned_equipment_hours",
+  "column_break_tgt_2",
+  "planned_expenditure",
+  "currency",
+  "actual_ore_tonnes",
+  "variance_tonnes",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "VM-PLAN-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-PLAN-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plan Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Mining Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "working_area",
+   "fieldtype": "Link",
+   "label": "Working Area",
+   "options": "Mine Working Area"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nApproved\nIn Progress\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "targets_section",
+   "fieldtype": "Section Break",
+   "label": "Production Targets & Budgets"
+  },
+  {
+   "fieldname": "target_ore_tonnes",
+   "fieldtype": "Float",
+   "label": "Target Ore Extraction (Tonnes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "estimated_grade",
+   "fieldtype": "Float",
+   "label": "Estimated Grade"
+  },
+  {
+   "fieldname": "expected_recoverable_mineral",
+   "fieldtype": "Float",
+   "label": "Expected Recoverable Mineral"
+  },
+  {
+   "fieldname": "column_break_tgt_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_waste_tonnes",
+   "fieldtype": "Float",
+   "label": "Target Waste Movement (Tonnes)"
+  },
+  {
+   "fieldname": "planned_labour_hours",
+   "fieldtype": "Float",
+   "label": "Planned Labour Hours"
+  },
+  {
+   "fieldname": "planned_equipment_hours",
+   "fieldtype": "Float",
+   "label": "Planned Equipment Hours"
+  },
+  {
+   "fieldname": "column_break_tgt_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_expenditure",
+   "fieldtype": "Currency",
+   "label": "Planned Expenditure",
+   "options": "currency"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "actual_ore_tonnes",
+   "fieldtype": "Float",
+   "label": "Actual Ore Extracted (Tonnes)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "variance_tonnes",
+   "fieldtype": "Float",
+   "label": "Target Variance (Tonnes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Milestones & Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Operational Milestones & Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Production Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "plan_title"
+}
+

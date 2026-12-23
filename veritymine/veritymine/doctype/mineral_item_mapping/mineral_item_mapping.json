@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 11:36:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "product_classification",
+  "item_code",
+  "default_uom",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_classification",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Product Classification",
+   "options": "Run-of-Mine Ore\nCrushed Ore\nIntermediate Material\nConcentrate\nFinished Mineral Product\nBy-Product\nRecoverable Residue\nTailings",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ERPNext Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.stock_uom",
+   "fieldname": "default_uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Stock UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 11:36:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Item Mapping",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

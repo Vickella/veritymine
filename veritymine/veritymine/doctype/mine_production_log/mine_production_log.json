@@ -1,0 +1,347 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 11:53:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "mine",
+  "project",
+  "column_break_1",
+  "production_date",
+  "shift",
+  "supervisor",
+  "production_plan",
+  "column_break_2",
+  "working_area",
+  "mineral",
+  "destination_stockpile",
+  "approval_status",
+  "quantities_section",
+  "planned_quantity",
+  "estimated_quantity",
+  "weighed_quantity",
+  "column_break_qty_1",
+  "moisture_pct",
+  "dry_quantity",
+  "accepted_quantity",
+  "uom",
+  "column_break_qty_2",
+  "waste_quantity",
+  "estimated_grade",
+  "recognise_inventory",
+  "stock_entry",
+  "outputs_section",
+  "output_lines",
+  "resources_section",
+  "labour_hours",
+  "equipment_hours",
+  "column_break_res_1",
+  "downtime_hours",
+  "unit_production_cost",
+  "observations",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-PROD-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-PROD-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Mining Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "production_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Production Date",
+   "reqd": 1
+  },
+  {
+   "default": "Day Shift",
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "Day Shift\nNight Shift\nAfternoon Shift\nFull Day"
+  },
+  {
+   "fieldname": "supervisor",
+   "fieldtype": "Link",
+   "label": "Supervisor",
+   "options": "User"
+  },
+  {
+   "fieldname": "production_plan",
+   "fieldtype": "Link",
+   "label": "Production Plan",
+   "options": "Mine Production Plan"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "working_area",
+   "fieldtype": "Link",
+   "label": "Working Area",
+   "options": "Mine Working Area"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "destination_stockpile",
+   "fieldtype": "Link",
+   "label": "Destination Stockpile",
+   "options": "Stockpile"
+  },
+  {
+   "default": "Pending Verification",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verification Status",
+   "options": "Pending Verification\nApproved\nRejected"
+  },
+  {
+   "fieldname": "quantities_section",
+   "fieldtype": "Section Break",
+   "label": "Production Quantities & Quality"
+  },
+  {
+   "default": "0",
+   "fieldname": "planned_quantity",
+   "fieldtype": "Float",
+   "label": "Planned Quantity"
+  },
+  {
+   "default": "0",
+   "fieldname": "estimated_quantity",
+   "fieldtype": "Float",
+   "label": "Estimated Quantity"
+  },
+  {
+   "default": "0",
+   "fieldname": "weighed_quantity",
+   "fieldtype": "Float",
+   "label": "Weighed Quantity"
+  },
+  {
+   "fieldname": "column_break_qty_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "dry_quantity",
+   "fieldtype": "Float",
+   "label": "Dry Quantity",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "accepted_quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Accepted Quantity",
+   "reqd": 1
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_qty_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "waste_quantity",
+   "fieldtype": "Float",
+   "label": "Waste Removed"
+  },
+  {
+   "default": "0",
+   "fieldname": "estimated_grade",
+   "fieldtype": "Float",
+   "label": "Estimated / Assayed Grade"
+  },
+  {
+   "default": "1",
+   "fieldname": "recognise_inventory",
+   "fieldtype": "Check",
+   "label": "Recognise Accepted Ore in Inventory"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outputs_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Output Lines (Optional)"
+  },
+  {
+   "fieldname": "output_lines",
+   "fieldtype": "Table",
+   "label": "Production Output Lines",
+   "options": "Mine Production Output"
+  },
+  {
+   "fieldname": "resources_section",
+   "fieldtype": "Section Break",
+   "label": "Resources, Downtime & Observations"
+  },
+  {
+   "default": "0",
+   "fieldname": "labour_hours",
+   "fieldtype": "Float",
+   "label": "Labour Hours"
+  },
+  {
+   "default": "0",
+   "fieldname": "equipment_hours",
+   "fieldtype": "Float",
+   "label": "Equipment Hours"
+  },
+  {
+   "fieldname": "column_break_res_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "downtime_hours",
+   "fieldtype": "Float",
+   "label": "Downtime Hours"
+  },
+  {
+   "default": "0",
+   "description": "Optional eligible production cost per unit for inventory recognition.",
+   "fieldname": "unit_production_cost",
+   "fieldtype": "Currency",
+   "label": "Unit Production Cost"
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Small Text",
+   "label": "Operational Observations"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mine Production Log",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 11:53:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Production Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Supervisor",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Production Operator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

@@ -1,0 +1,249 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 11:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "company_defaults_section",
+  "default_company",
+  "default_weight_uom",
+  "column_break_gen_1",
+  "default_grade_uom",
+  "enable_mining_workspace_profile",
+  "column_break_gen_2",
+  "auto_create_batches",
+  "allow_demo_data_on_test_sites",
+  "business_models_tab",
+  "business_models_section",
+  "enable_own_mining",
+  "enable_equipment_hire",
+  "enable_consumables_trading",
+  "enable_contract_mining",
+  "column_break_bm_1",
+  "enable_third_party_processing",
+  "enable_mineral_trading",
+  "enable_mining_support_recovery",
+  "enable_agency_settlement",
+  "controls_tab",
+  "controls_section",
+  "require_weighbridge_for_ore_receipt",
+  "enforce_strict_mine_hierarchy",
+  "prevent_negative_custody",
+  "column_break_ctrl_1",
+  "default_reconciliation_tolerance_pct",
+  "require_final_assay_for_settlement",
+  "enable_strict_segregation_of_duties"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "company_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Defaults & Workspace"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "default_weight_uom",
+   "fieldtype": "Link",
+   "label": "Default Weight UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_gen_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "g/t",
+   "fieldname": "default_grade_uom",
+   "fieldtype": "Data",
+   "label": "Default Grade UOM"
+  },
+  {
+   "default": "1",
+   "description": "Simplifies navigation for mining roles while keeping core ERPNext workspaces intact.",
+   "fieldname": "enable_mining_workspace_profile",
+   "fieldtype": "Check",
+   "label": "Enable Mining Workspace Profile"
+  },
+  {
+   "fieldname": "column_break_gen_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_batches",
+   "fieldtype": "Check",
+   "label": "Auto-Create Mineral Batches"
+  },
+  {
+   "default": "0",
+   "description": "Permits running demo data generator on explicitly designated non-production sites.",
+   "fieldname": "allow_demo_data_on_test_sites",
+   "fieldtype": "Check",
+   "label": "Allow Demo Data Generation"
+  },
+  {
+   "fieldname": "business_models_tab",
+   "fieldtype": "Tab Break",
+   "label": "Business Models"
+  },
+  {
+   "fieldname": "business_models_section",
+   "fieldtype": "Section Break",
+   "label": "Enabled Commercial & Operational Models"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_own_mining",
+   "fieldtype": "Check",
+   "label": "Own Mining Operations"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_equipment_hire",
+   "fieldtype": "Check",
+   "label": "Equipment & Machinery Hire"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_consumables_trading",
+   "fieldtype": "Check",
+   "label": "Mining Consumables Trading"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_contract_mining",
+   "fieldtype": "Check",
+   "label": "Contract Mining"
+  },
+  {
+   "fieldname": "column_break_bm_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_third_party_processing",
+   "fieldtype": "Check",
+   "label": "Third-Party Mineral Processing"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_mineral_trading",
+   "fieldtype": "Check",
+   "label": "Mineral Procurement & Trading"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_mining_support_recovery",
+   "fieldtype": "Check",
+   "label": "Mining Support & Recovery Agreements"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_agency_settlement",
+   "fieldtype": "Check",
+   "label": "Agency & Mineral Settlement"
+  },
+  {
+   "fieldname": "controls_tab",
+   "fieldtype": "Tab Break",
+   "label": "Controls & Policies"
+  },
+  {
+   "fieldname": "controls_section",
+   "fieldtype": "Section Break",
+   "label": "Operational & Financial Controls"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_weighbridge_for_ore_receipt",
+   "fieldtype": "Check",
+   "label": "Require Weighbridge Ticket for Ore Recognition"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_strict_mine_hierarchy",
+   "fieldtype": "Check",
+   "label": "Enforce Strict Mine Hierarchy Server-Side"
+  },
+  {
+   "default": "1",
+   "fieldname": "prevent_negative_custody",
+   "fieldtype": "Check",
+   "label": "Prevent Negative Third-Party Custody Balances"
+  },
+  {
+   "fieldname": "column_break_ctrl_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5.0",
+   "fieldname": "default_reconciliation_tolerance_pct",
+   "fieldtype": "Percent",
+   "label": "Default Reconciliation Variance Tolerance (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_final_assay_for_settlement",
+   "fieldtype": "Check",
+   "label": "Require Final Assay for Settlement"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_strict_segregation_of_duties",
+   "fieldtype": "Check",
+   "label": "Enforce Segregation of Duties"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "VerityMine Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

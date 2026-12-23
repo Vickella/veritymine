@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "autoname": "field:registration_number",
+ "creation": "2026-12-23 11:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "claim_name",
+  "registration_number",
+  "company",
+  "mine",
+  "column_break_1",
+  "registered_holder",
+  "right_type",
+  "primary_mineral",
+  "compliance_status",
+  "column_break_2",
+  "registration_date",
+  "expiry_date",
+  "area_size",
+  "area_uom",
+  "regulatory_section",
+  "regulatory_authority",
+  "annual_fee",
+  "currency",
+  "column_break_reg_1",
+  "location_description",
+  "licence_document",
+  "operating_agreement_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "claim_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Claim Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Registration Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "registered_holder",
+   "fieldtype": "Data",
+   "label": "Registered Holder",
+   "reqd": 1
+  },
+  {
+   "default": "Mining Lease",
+   "fieldname": "right_type",
+   "fieldtype": "Select",
+   "label": "Type of Right",
+   "options": "Exclusive Prospecting Order\nSpecial Grant\nMining Lease\nMining Claim\nTribute Agreement\nContract Operating Right"
+  },
+  {
+   "fieldname": "primary_mineral",
+   "fieldtype": "Link",
+   "label": "Primary Mineral",
+   "options": "Mineral"
+  },
+  {
+   "default": "Active",
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Compliance Status",
+   "options": "Active\nPending Renewal\nExpired\nSuspended\nRelinquished\nCancelled"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry / Renewal Date"
+  },
+  {
+   "fieldname": "area_size",
+   "fieldtype": "Float",
+   "label": "Area"
+  },
+  {
+   "default": "Hectares",
+   "fieldname": "area_uom",
+   "fieldtype": "Data",
+   "label": "Area UOM"
+  },
+  {
+   "fieldname": "regulatory_section",
+   "fieldtype": "Section Break",
+   "label": "Regulatory & Fees"
+  },
+  {
+   "fieldname": "regulatory_authority",
+   "fieldtype": "Data",
+   "label": "Regulatory Authority"
+  },
+  {
+   "fieldname": "annual_fee",
+   "fieldtype": "Currency",
+   "label": "Annual Fee",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_reg_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location_description",
+   "fieldtype": "Small Text",
+   "label": "Location & Boundaries"
+  },
+  {
+   "fieldname": "licence_document",
+   "fieldtype": "Attach",
+   "label": "Licence Document"
+  },
+  {
+   "fieldname": "operating_agreement_notes",
+   "fieldtype": "Small Text",
+   "label": "Operating Agreement Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Claim",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Safety and Compliance Officer",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "claim_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "claim_name"
+}

@@ -1,0 +1,25 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-23 12:40:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-23 12:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Production Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Mine Production Log",
+ "report_name": "Mine Production Summary",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Mine Manager" },
+  { "role": "Mining Supervisor" },
+  { "role": "Mining Accountant" },
+  { "role": "Mining Viewer" }
+ ]
+}

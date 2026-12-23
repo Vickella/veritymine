@@ -1,0 +1,339 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-12-23 11:32:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "default_cost_center",
+  "column_break_hdr_1",
+  "company_currency",
+  "is_configured",
+  "warehouses_tab",
+  "warehouses_section",
+  "default_ore_warehouse",
+  "default_wip_warehouse",
+  "default_finished_mineral_warehouse",
+  "column_break_wh_1",
+  "default_consumables_warehouse",
+  "default_fuel_warehouse",
+  "third_party_custody_warehouse",
+  "accounts_tab",
+  "inventory_accounts_section",
+  "ore_inventory_account",
+  "processing_wip_account",
+  "finished_mineral_inventory_account",
+  "column_break_inv_acc",
+  "production_cost_clearing_account",
+  "mine_production_expense_account",
+  "cost_of_mineral_sales_account",
+  "commercial_accounts_section",
+  "mineral_sales_account",
+  "equipment_hire_revenue_account",
+  "processing_revenue_account",
+  "agency_commission_revenue_account",
+  "column_break_comm_acc",
+  "miner_proceeds_payable_account",
+  "rental_security_deposit_account",
+  "settlement_clearing_account",
+  "royalties_payable_account",
+  "royalties_expense_account",
+  "policies_tab",
+  "accounting_policies_section",
+  "exploration_accounting_policy",
+  "stripping_accounting_policy",
+  "column_break_pol_1",
+  "inventory_valuation_policy",
+  "equipment_lease_classification_policy",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "default_cost_center",
+   "fieldtype": "Link",
+   "label": "Default Mining Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_hdr_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "company_currency",
+   "fieldtype": "Link",
+   "label": "Company Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_configured",
+   "fieldtype": "Check",
+   "label": "Setup Completed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warehouses_tab",
+   "fieldtype": "Tab Break",
+   "label": "Warehouses"
+  },
+  {
+   "fieldname": "warehouses_section",
+   "fieldtype": "Section Break",
+   "label": "Default Mining Warehouses"
+  },
+  {
+   "fieldname": "default_ore_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Ore Stockpile Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "default_wip_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Processing WIP Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "default_finished_mineral_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Finished Mineral Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_wh_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_consumables_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Consumables Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "default_fuel_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Fuel Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Physical storage reference for third-party custody (non-GL unless ownership transfers).",
+   "fieldname": "third_party_custody_warehouse",
+   "fieldtype": "Link",
+   "label": "Third-Party Custody Location",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "accounts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "inventory_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Production & Inventory Accounts"
+  },
+  {
+   "fieldname": "ore_inventory_account",
+   "fieldtype": "Link",
+   "label": "Extracted Ore Inventory",
+   "options": "Account"
+  },
+  {
+   "fieldname": "processing_wip_account",
+   "fieldtype": "Link",
+   "label": "Mineral Processing WIP",
+   "options": "Account"
+  },
+  {
+   "fieldname": "finished_mineral_inventory_account",
+   "fieldtype": "Link",
+   "label": "Finished Mineral Inventory",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_inv_acc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "production_cost_clearing_account",
+   "fieldtype": "Link",
+   "label": "Production Cost Clearing",
+   "options": "Account"
+  },
+  {
+   "fieldname": "mine_production_expense_account",
+   "fieldtype": "Link",
+   "label": "Mine Production Expenses",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_of_mineral_sales_account",
+   "fieldtype": "Link",
+   "label": "Cost of Mineral Sales",
+   "options": "Account"
+  },
+  {
+   "fieldname": "commercial_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial, Hire & Settlement Accounts"
+  },
+  {
+   "fieldname": "mineral_sales_account",
+   "fieldtype": "Link",
+   "label": "Mineral Sales Revenue",
+   "options": "Account"
+  },
+  {
+   "fieldname": "equipment_hire_revenue_account",
+   "fieldtype": "Link",
+   "label": "Equipment Hire Revenue",
+   "options": "Account"
+  },
+  {
+   "fieldname": "processing_revenue_account",
+   "fieldtype": "Link",
+   "label": "Mineral Processing Revenue",
+   "options": "Account"
+  },
+  {
+   "fieldname": "agency_commission_revenue_account",
+   "fieldtype": "Link",
+   "label": "Agency Commission Revenue",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_comm_acc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "miner_proceeds_payable_account",
+   "fieldtype": "Link",
+   "label": "Miner Proceeds Payable",
+   "options": "Account"
+  },
+  {
+   "fieldname": "rental_security_deposit_account",
+   "fieldtype": "Link",
+   "label": "Rental Security Deposits",
+   "options": "Account"
+  },
+  {
+   "fieldname": "settlement_clearing_account",
+   "fieldtype": "Link",
+   "label": "Mineral Settlement Clearing",
+   "options": "Account"
+  },
+  {
+   "fieldname": "royalties_payable_account",
+   "fieldtype": "Link",
+   "label": "Royalties Payable",
+   "options": "Account"
+  },
+  {
+   "fieldname": "royalties_expense_account",
+   "fieldtype": "Link",
+   "label": "Royalties and Levies Expense",
+   "options": "Account"
+  },
+  {
+   "fieldname": "policies_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting Policies"
+  },
+  {
+   "fieldname": "accounting_policies_section",
+   "fieldtype": "Section Break",
+   "label": "Configurable Accounting Policies"
+  },
+  {
+   "default": "Expense Until Feasibility",
+   "fieldname": "exploration_accounting_policy",
+   "fieldtype": "Select",
+   "label": "Exploration Expenditure Policy (IFRS 6)",
+   "options": "Expense Until Feasibility\nCapitalise Approved Projects\nSuccessful Efforts"
+  },
+  {
+   "default": "Inventory Cost Allocation",
+   "fieldname": "stripping_accounting_policy",
+   "fieldtype": "Select",
+   "label": "Production Stripping Policy (IFRIC 20)",
+   "options": "Inventory Cost Allocation\nStripping Activity Asset\nExpense as Incurred"
+  },
+  {
+   "fieldname": "column_break_pol_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Lower of Cost and NRV (IAS 2)",
+   "fieldname": "inventory_valuation_policy",
+   "fieldtype": "Select",
+   "label": "Mineral Inventory Policy (IAS 2)",
+   "options": "Lower of Cost and NRV (IAS 2)\nWeighted Average Cost"
+  },
+  {
+   "default": "Contract-by-Contract Review",
+   "fieldname": "equipment_lease_classification_policy",
+   "fieldtype": "Select",
+   "label": "Equipment Lease Policy (IFRS 16)",
+   "options": "Contract-by-Contract Review\nOperating Lease Default\nShort-Term Practical Expedient"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Policy Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 11:32:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mine Company Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

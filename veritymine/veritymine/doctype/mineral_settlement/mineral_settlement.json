@@ -1,0 +1,428 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:31:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "settlement_date",
+  "settlement_scenario",
+  "column_break_1",
+  "support_agreement",
+  "miner_customer",
+  "miner_supplier",
+  "mine",
+  "column_break_2",
+  "mineral_dispatch",
+  "purchase_invoice",
+  "own_sales_invoice",
+  "approval_status",
+  "mineral_details_section",
+  "mineral",
+  "final_accepted_quantity",
+  "uom",
+  "column_break_md_1",
+  "final_grade_or_purity",
+  "currency",
+  "company_currency",
+  "exchange_rate",
+  "financials_section",
+  "gross_settlement_value",
+  "buyer_deductions",
+  "agency_fees",
+  "column_break_fin_1",
+  "royalty_deductions",
+  "prior_payments_advances",
+  "net_proceeds_available",
+  "column_break_fin_2",
+  "total_recovered_charges",
+  "net_payable_to_miner",
+  "residual_unrecovered_receivables",
+  "allocations_section",
+  "allocations",
+  "accounting_section",
+  "bank_account",
+  "record_bank_receipt_on_submit",
+  "remit_net_payable_on_submit",
+  "column_break_acc_1",
+  "receipt_journal_entry",
+  "recovery_journal_entry",
+  "remittance_journal_entry",
+  "royalty_journal_entry",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-SET-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-SET-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "settlement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Settlement Date",
+   "reqd": 1
+  },
+  {
+   "default": "Agency Mineral Sale",
+   "fieldname": "settlement_scenario",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Settlement Scenario",
+   "options": "Own Mineral Sale\nPrincipal Mineral Purchase\nAgency Mineral Sale\nMineral Transfer in Settlement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "support_agreement",
+   "fieldtype": "Link",
+   "label": "Mining Support Agreement",
+   "options": "Mining Support Agreement"
+  },
+  {
+   "fieldname": "miner_customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Miner (Customer)",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "miner_supplier",
+   "fieldtype": "Link",
+   "label": "Miner (Supplier)",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mineral_dispatch",
+   "fieldtype": "Link",
+   "label": "Mineral Dispatch",
+   "options": "Mineral Dispatch"
+  },
+  {
+   "depends_on": "eval:doc.settlement_scenario=='Principal Mineral Purchase' || doc.settlement_scenario=='Mineral Transfer in Settlement'",
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice"
+  },
+  {
+   "depends_on": "eval:doc.settlement_scenario=='Own Mineral Sale'",
+   "fieldname": "own_sales_invoice",
+   "fieldtype": "Link",
+   "label": "Own Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Approval Status",
+   "options": "Draft\nPending Approval\nApproved\nRejected"
+  },
+  {
+   "fieldname": "mineral_details_section",
+   "fieldtype": "Section Break",
+   "label": "Mineral Quantity, Quality & Currency"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "label": "Mineral",
+   "options": "Mineral"
+  },
+  {
+   "default": "0",
+   "fieldname": "final_accepted_quantity",
+   "fieldtype": "Float",
+   "label": "Final Accepted Quantity"
+  },
+  {
+   "default": "Gram",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_md_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "final_grade_or_purity",
+   "fieldtype": "Float",
+   "label": "Final Grade / Purity"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Settlement Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "company_currency",
+   "fieldtype": "Link",
+   "label": "Company Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate"
+  },
+  {
+   "fieldname": "financials_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement Summary"
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_settlement_value",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Gross Settlement Value",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "buyer_deductions",
+   "fieldtype": "Currency",
+   "label": "Buyer / Refinery Deductions",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "agency_fees",
+   "fieldtype": "Currency",
+   "label": "Agency Commission / Fees",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_fin_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "royalty_deductions",
+   "fieldtype": "Currency",
+   "label": "Royalty & Statutory Deductions",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "prior_payments_advances",
+   "fieldtype": "Currency",
+   "label": "Prior Payments / Advances",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "net_proceeds_available",
+   "fieldtype": "Currency",
+   "label": "Net Proceeds Available",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fin_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_recovered_charges",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Recovered Charges",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_payable_to_miner",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Net Payable to Miner",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "residual_unrecovered_receivables",
+   "fieldtype": "Currency",
+   "label": "Residual Unrecovered Receivables",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocations_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice Recovery Allocation Table"
+  },
+  {
+   "fieldname": "allocations",
+   "fieldtype": "Table",
+   "label": "Recoverable Charges",
+   "options": "Mineral Settlement Allocation"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Native Accounting & Settlement Postings"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank / Cash Account",
+   "options": "Account"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.settlement_scenario=='Agency Mineral Sale'",
+   "fieldname": "record_bank_receipt_on_submit",
+   "fieldtype": "Check",
+   "label": "Post Agency Proceeds Bank Receipt on Submit"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.settlement_scenario=='Agency Mineral Sale'",
+   "fieldname": "remit_net_payable_on_submit",
+   "fieldtype": "Check",
+   "label": "Post Net Payable Remittance on Submit"
+  },
+  {
+   "fieldname": "column_break_acc_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receipt_journal_entry",
+   "fieldtype": "Link",
+   "label": "Proceeds Receipt Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recovery_journal_entry",
+   "fieldtype": "Link",
+   "label": "Cost Recovery / Set-Off Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remittance_journal_entry",
+   "fieldtype": "Link",
+   "label": "Miner Remittance Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "royalty_journal_entry",
+   "fieldtype": "Link",
+   "label": "Royalty Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Settlement Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mineral Settlement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:31:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Settlement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Settlement Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Accountant",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

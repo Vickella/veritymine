@@ -1,0 +1,24 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-23 12:44:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-23 12:44:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Third-Party Mineral Custody Register",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Mineral Custody Receipt",
+ "report_name": "Third-Party Mineral Custody Register",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Stores Officer" },
+  { "role": "Settlement Officer" },
+  { "role": "Mining Auditor" }
+ ]
+}

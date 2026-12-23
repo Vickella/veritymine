@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:01:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sequence_no",
+  "stage_name",
+  "processing_plant",
+  "input_item",
+  "input_uom",
+  "expected_output_item",
+  "output_uom",
+  "expected_recovery_pct",
+  "input_warehouse",
+  "output_warehouse",
+  "cost_allocation_method",
+  "next_permitted_stage",
+  "is_terminal_stage"
+ ],
+ "fields": [
+  {
+   "fieldname": "sequence_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Seq",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stage_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stage Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "processing_plant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plant",
+   "options": "Processing Plant"
+  },
+  {
+   "fieldname": "input_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Input Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "input_uom",
+   "fieldtype": "Link",
+   "label": "Input UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "expected_output_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Expected Output Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "output_uom",
+   "fieldtype": "Link",
+   "label": "Output UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "85",
+   "fieldname": "expected_recovery_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Expected Recovery (%)"
+  },
+  {
+   "fieldname": "input_warehouse",
+   "fieldtype": "Link",
+   "label": "Input Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "output_warehouse",
+   "fieldtype": "Link",
+   "label": "Output Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "Tonnes Processed",
+   "fieldname": "cost_allocation_method",
+   "fieldtype": "Select",
+   "label": "Cost Allocation Method",
+   "options": "Tonnes Processed\nOutput Quantity\nLabour Hours\nEquipment Hours\nDirect Cost"
+  },
+  {
+   "fieldname": "next_permitted_stage",
+   "fieldtype": "Data",
+   "label": "Next Permitted Stage(s)"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_terminal_stage",
+   "fieldtype": "Check",
+   "label": "Terminal Stage"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:01:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Processing Route Stage",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

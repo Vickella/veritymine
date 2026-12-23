@@ -1,0 +1,164 @@
+import frappe
+from frappe import _
+from veritymine.setup.custom_fields import apply_custom_fields
+from veritymine.utils.security import VERITYMINE_ROLES
+
+
+MINERAL_REFERENCE_DATA = [
+    ("Gold", "AU", "Precious Metal", "Tonne", "Gram", "g/t", 1, 1),
+    ("Silver", "AG", "Precious Metal", "Tonne", "Gram", "g/t", 1, 1),
+    ("Chrome", "CR", "Base Metal", "Tonne", "Tonne", "%", 1, 1),
+    ("Lithium", "LI", "Battery / Critical Mineral", "Tonne", "Tonne", "% Li2O", 1, 1),
+    ("Platinum", "PT", "Precious Metal", "Tonne", "Gram", "g/t", 1, 1),
+    ("Palladium", "PD", "Precious Metal", "Tonne", "Gram", "g/t", 1, 1),
+    ("Nickel", "NI", "Base Metal", "Tonne", "Tonne", "%", 1, 1),
+    ("Copper", "CU", "Base Metal", "Tonne", "Tonne", "%", 1, 1),
+    ("Iron Ore", "FE", "Base Metal", "Tonne", "Tonne", "%", 1, 1),
+    ("Coal", "COAL", "Energy Mineral", "Tonne", "Tonne", "kcal/kg", 1, 1),
+    ("Diamonds", "DIA", "Gemstone", "Tonne", "Carat", "ct/100t", 0, 1),
+    ("Tin", "SN", "Base Metal", "Tonne", "Kg", "%", 1, 1),
+    ("Tantalite", "TA", "Battery / Critical Mineral", "Tonne", "Kg", "% Ta2O5", 1, 1),
+    ("Manganese", "MN", "Base Metal", "Tonne", "Tonne", "%", 1, 1),
+    ("Graphite", "GR", "Industrial Mineral", "Tonne", "Tonne", "% C", 1, 1),
+    ("Limestone", "LIME", "Industrial Mineral", "Tonne", "Tonne", "% CaCO3", 0, 0),
+    ("Granite", "GRAN", "Aggregate & Construction", "Tonne", "Tonne", "Grade", 0, 0),
+    ("Aggregates", "AGG", "Aggregate & Construction", "Tonne", "Tonne", "Grade", 0, 0),
+    ("Other Mineral", "OTH", "Other", "Tonne", "Kg", "Grade", 0, 0),
+]
+
+ACTIVITY_TYPES = [
+    ("Ore Extraction", "EXT", "Extraction"),
+    ("Drilling & Blasting", "DRL", "Extraction"),
+    ("Waste Stripping", "STR", "Extraction"),
+    ("Ore Haulage", "HAU", "Haulage"),
+    ("Crushing & Screening", "CRU", "Processing"),
+    ("Milling & Grinding", "MIL", "Processing"),
+    ("Beneficiation & Recovery", "BEN", "Processing"),
+    ("Smelting & Refining", "SML", "Processing"),
+    ("Sampling & Assay", "ASY", "Assay & Quality"),
+    ("Equipment Maintenance", "MNT", "Maintenance"),
+    ("Safety Inspection", "HSE", "Safety & Compliance"),
+]
+
+MINING_ITEM_GROUPS = [
+    "Mineral Products",
+    "Mining Consumables",
+    "Processing Consumables",
+    "Fuel and Lubricants",
+    "Spare Parts",
+    "Mining Tools",
+    "Personal Protective Equipment",
+    "Other Mining Supplies",
+]
+
+REQUIRED_UOMS = ["Tonne", "Gram", "Kg", "Carat", "Hour", "Day", "Km"]
+
+
+def after_install():
+    """Idempotent post-install configuration. Never creates financial or demo transactions."""
+    ensure_uoms()
+    ensure_roles()
+    ensure_item_groups()
+    ensure_activity_types()
+    ensure_mineral_reference_data()
+    apply_custom_fields()
+    ensure_accounting_dimension()
+    ensure_default_settings()
+    frappe.db.commit()
+
+
+def after_migrate():
+    """Idempotent post-migrate configuration."""
+    ensure_uoms()
+    ensure_roles()
+    ensure_item_groups()
+    ensure_activity_types()
+    ensure_mineral_reference_data()
+    apply_custom_fields()
+    ensure_accounting_dimension()
+
+
+def before_uninstall():
+    """Clean up VerityMine-specific workspace/profile hooks without deleting financial history."""
+    pass
+
+
+def ensure_uoms():
+    for uom_name in REQUIRED_UOMS:
+        if not frappe.db.exists("UOM", uom_name):
+            doc = frappe.new_doc("UOM")
+            doc.uom_name = uom_name
+            doc.enabled = 1
+            doc.insert(ignore_permissions=True)
+
+
+def ensure_roles():
+    for role_name in VERITYMINE_ROLES:
+        if not frappe.db.exists("Role", role_name):
+            role = frappe.new_doc("Role")
+            role.role_name = role_name
+            role.desk_access = 1
+            role.insert(ignore_permissions=True)
+
+
+def ensure_item_groups():
+    for group_name in MINING_ITEM_GROUPS:
+        if not frappe.db.exists("Item Group", group_name):
+            ig = frappe.new_doc("Item Group")
+            ig.item_group_name = group_name
+            ig.parent_item_group = "All Item Groups"
+            ig.insert(ignore_permissions=True)
+
+
+def ensure_activity_types():
+    for name, code, category in ACTIVITY_TYPES:
+        if not frappe.db.exists("Mining Activity Type", name):
+            doc = frappe.new_doc("Mining Activity Type")
+            doc.activity_name = name
+            doc.activity_code = code
+            doc.activity_category = category
+            doc.is_active = 1
+            doc.insert(ignore_permissions=True)
+
+
+def ensure_mineral_reference_data():
+    for (
+        name,
+        code,
+        classification,
+        ore_uom,
+        final_uom,
+        grade_uom,
+        req_moisture,
+        req_assay,
+    ) in MINERAL_REFERENCE_DATA:
+        if not frappe.db.exists("Mineral", name):
+            doc = frappe.new_doc("Mineral")
+            doc.mineral_name = name
+            doc.mineral_code = code
+            doc.classification = classification
+            doc.default_ore_uom = ore_uom
+            doc.final_product_uom = final_uom
+            doc.grade_measurement_uom = grade_uom
+            doc.requires_moisture_measurement = req_moisture
+            doc.requires_assay = req_assay
+            doc.is_active = 1
+            doc.insert(ignore_permissions=True)
+
+
+def ensure_accounting_dimension():
+    """Register Mine as an ERPNext Accounting Dimension for mine-level P&L traceability."""
+    if not frappe.db.exists("DocType", "Mine"):
+        return
+    if not frappe.db.exists("Accounting Dimension", {"document_type": "Mine"}):
+        dim = frappe.new_doc("Accounting Dimension")
+        dim.document_type = "Mine"
+        dim.label = "Mine"
+        dim.insert(ignore_permissions=True)
+
+
+def ensure_default_settings():
+    if not frappe.db.exists("VerityMine Settings", "VerityMine Settings"):
+        doc = frappe.get_doc("VerityMine Settings")
+        doc.save(ignore_permissions=True)
+

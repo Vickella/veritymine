@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "allocation_priority",
+  "charge_type",
+  "sales_invoice",
+  "receivable_account",
+  "original_amount",
+  "outstanding_amount",
+  "approved_recovery_amount",
+  "remaining_amount"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "allocation_priority",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority"
+  },
+  {
+   "default": "Equipment Hire",
+   "fieldname": "charge_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Charge Type",
+   "options": "Statutory & Royalty\nProcessing Charges\nEquipment Hire\nTransport & Haulage\nMining Consumables\nOther Approved Charges"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receivable_account",
+   "fieldtype": "Link",
+   "label": "Receivable Account",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "original_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Original Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Outstanding",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "approved_recovery_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Approved Recovery",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Remaining",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Settlement Allocation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

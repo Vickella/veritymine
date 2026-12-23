@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:07:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "output_type",
+  "item_code",
+  "stockpile",
+  "batch_no",
+  "warehouse",
+  "output_qty",
+  "uom",
+  "output_grade",
+  "allocated_cost"
+ ],
+ "fields": [
+  {
+   "default": "Primary Product",
+   "fieldname": "output_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Output Type",
+   "options": "Primary Product\nIntermediate / WIP\nBy-Product\nRecoverable Residue\nTailings"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Output Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "stockpile",
+   "fieldtype": "Link",
+   "label": "Destination Stockpile",
+   "options": "Stockpile"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Output Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Destination Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "0",
+   "fieldname": "output_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Output Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "0",
+   "fieldname": "output_grade",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Output Grade / Purity"
+  },
+  {
+   "default": "0",
+   "fieldname": "allocated_cost",
+   "fieldtype": "Currency",
+   "label": "Allocated Cost"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:07:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Processing Output Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

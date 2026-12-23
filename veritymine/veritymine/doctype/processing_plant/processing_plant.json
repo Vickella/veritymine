@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "autoname": "field:plant_name",
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plant_name",
+  "plant_code",
+  "company",
+  "column_break_1",
+  "mine",
+  "plant_type",
+  "status",
+  "column_break_2",
+  "input_warehouse",
+  "wip_warehouse",
+  "output_warehouse",
+  "capacity_section",
+  "daily_capacity_tonnes",
+  "responsible_manager",
+  "column_break_cap_1",
+  "cost_center",
+  "supports_third_party_tolling"
+ ],
+ "fields": [
+  {
+   "fieldname": "plant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plant Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "plant_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plant Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "default": "CIL / CIP Gold Plant",
+   "fieldname": "plant_type",
+   "fieldtype": "Select",
+   "label": "Plant Type",
+   "options": "Crushing & Screening\nGravity & Milling\nFlotation\nCIL / CIP Gold Plant\nSmelter / Refinery\nWashing & Sorting\nMulti-Stage Plant"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nUnder Maintenance\nCommissioning\nDecommissioned"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "input_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Input Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wip_warehouse",
+   "fieldtype": "Link",
+   "label": "Default WIP Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "output_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Output Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "capacity_section",
+   "fieldtype": "Section Break",
+   "label": "Capacity & Governance"
+  },
+  {
+   "fieldname": "daily_capacity_tonnes",
+   "fieldtype": "Float",
+   "label": "Daily Throughput Capacity (Tonnes)"
+  },
+  {
+   "fieldname": "responsible_manager",
+   "fieldtype": "Link",
+   "label": "Plant Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_cap_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "default": "1",
+   "fieldname": "supports_third_party_tolling",
+   "fieldtype": "Check",
+   "label": "Supports Third-Party Toll Processing"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Processing Plant",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Processing Plant Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Processing Operator"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
+ ],
+ "sort_field": "plant_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "plant_name"
+}

@@ -1,0 +1,257 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:25:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "principal_customer",
+  "support_agreement",
+  "column_break_1",
+  "mine",
+  "mineral",
+  "receipt_date",
+  "receipt_purpose",
+  "column_break_2",
+  "custody_stockpile",
+  "custody_reference",
+  "receiving_officer",
+  "status",
+  "quantity_section",
+  "received_quantity",
+  "uom",
+  "moisture_pct",
+  "column_break_q_1",
+  "dry_quantity",
+  "grade",
+  "dispatched_or_settled_qty",
+  "remaining_custody_qty",
+  "custody_conditions",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-CUST-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-CUST-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "principal_customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Owner / Principal (Miner)",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "support_agreement",
+   "fieldtype": "Link",
+   "label": "Mining Support Agreement",
+   "options": "Mining Support Agreement"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Source / Receiving Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "receipt_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Receipt Date",
+   "reqd": 1
+  },
+  {
+   "default": "Third-Party Processing",
+   "fieldname": "receipt_purpose",
+   "fieldtype": "Select",
+   "label": "Receipt Purpose",
+   "options": "Third-Party Processing\nAgency Sale Custody\nSafe Custody\nPending Ownership Transfer"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custody_stockpile",
+   "fieldtype": "Link",
+   "label": "Custody Stockpile",
+   "options": "Stockpile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "custody_reference",
+   "fieldtype": "Data",
+   "label": "Custody Lot / Reference"
+  },
+  {
+   "fieldname": "receiving_officer",
+   "fieldtype": "Link",
+   "label": "Receiving Officer",
+   "options": "User"
+  },
+  {
+   "default": "In Custody",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Custody Status",
+   "options": "In Custody\nPartially Released\nReleased / Dispatched\nOwnership Transferred",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantity_section",
+   "fieldtype": "Section Break",
+   "label": "Non-GL Custody Quantities & Quality"
+  },
+  {
+   "fieldname": "received_quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Received Quantity",
+   "reqd": 1
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "fieldname": "column_break_q_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "dry_quantity",
+   "fieldtype": "Float",
+   "label": "Dry Quantity",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "grade",
+   "fieldtype": "Float",
+   "label": "Estimated / Assayed Grade"
+  },
+  {
+   "default": "0",
+   "fieldname": "dispatched_or_settled_qty",
+   "fieldtype": "Float",
+   "label": "Dispatched / Transferred Qty",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "remaining_custody_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Remaining Custody Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "custody_conditions",
+   "fieldtype": "Small Text",
+   "label": "Custody Conditions & Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mineral Custody Receipt",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mineral Custody Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Stores Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Settlement Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

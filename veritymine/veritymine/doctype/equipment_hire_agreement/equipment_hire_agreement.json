@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 12:17:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "customer",
+  "customer_mining_operation",
+  "column_break_1",
+  "agreement_date",
+  "commencement_date",
+  "expected_return_date",
+  "actual_return_date",
+  "column_break_2",
+  "currency",
+  "status",
+  "mine",
+  "project",
+  "mining_support_agreement",
+  "equipment_section",
+  "equipment_lines",
+  "terms_section",
+  "security_deposit_amount",
+  "mobilisation_charge",
+  "credit_terms",
+  "column_break_tm_1",
+  "fuel_responsibility",
+  "maintenance_responsibility",
+  "damage_responsibility",
+  "settlement_method",
+  "lease_classification",
+  "contract_attachment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-HIRE-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-HIRE-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_mining_operation",
+   "fieldtype": "Data",
+   "label": "Customer Mining Operation / Site"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "agreement_date",
+   "fieldtype": "Date",
+   "label": "Agreement Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "commencement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Commencement Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_return_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expected Return Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actual_return_date",
+   "fieldtype": "Date",
+   "label": "Actual Return Date"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nReserved\nActive\nPartially Billed\nOverdue\nReturned\nSettled\nClosed\nCancelled"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine Reference",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project Reference",
+   "options": "Project"
+  },
+  {
+   "fieldname": "mining_support_agreement",
+   "fieldtype": "Link",
+   "label": "Mining Support Agreement",
+   "options": "Mining Support Agreement"
+  },
+  {
+   "fieldname": "equipment_section",
+   "fieldtype": "Section Break",
+   "label": "Hired Equipment & Rates"
+  },
+  {
+   "fieldname": "equipment_lines",
+   "fieldtype": "Table",
+   "label": "Equipment Lines",
+   "options": "Equipment Hire Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial Terms, Deposits & Responsibilities"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_amount",
+   "fieldtype": "Currency",
+   "label": "Refundable Security Deposit",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "mobilisation_charge",
+   "fieldtype": "Currency",
+   "label": "Mobilisation / Demobilisation Charge",
+   "options": "currency"
+  },
+  {
+   "fieldname": "credit_terms",
+   "fieldtype": "Link",
+   "label": "Payment Terms Template",
+   "options": "Payment Terms Template"
+  },
+  {
+   "fieldname": "column_break_tm_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Hirer (Customer)",
+   "fieldname": "fuel_responsibility",
+   "fieldtype": "Select",
+   "label": "Fuel Responsibility",
+   "options": "Hirer (Customer)\nOwner (Company)\nRebillable"
+  },
+  {
+   "default": "Owner (Company)",
+   "fieldname": "maintenance_responsibility",
+   "fieldtype": "Select",
+   "label": "Maintenance Responsibility",
+   "options": "Owner (Company)\nHirer (Customer)\nShared"
+  },
+  {
+   "default": "Hirer Responsible for Misuse",
+   "fieldname": "damage_responsibility",
+   "fieldtype": "Data",
+   "label": "Damage Responsibility"
+  },
+  {
+   "default": "Direct Invoice",
+   "fieldname": "settlement_method",
+   "fieldtype": "Select",
+   "label": "Settlement Method",
+   "options": "Cash / Advance\nDirect Invoice\nMineral Support Recovery"
+  },
+  {
+   "default": "Operating Lease / Short-Term",
+   "fieldname": "lease_classification",
+   "fieldtype": "Select",
+   "label": "IFRS 16 Classification",
+   "options": "Operating Lease / Short-Term\nFinance Lease\nService Contract"
+  },
+  {
+   "fieldname": "contract_attachment",
+   "fieldtype": "Attach",
+   "label": "Signed Agreement Attachment"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Hire Agreement",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:17:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Equipment Hire Agreement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Equipment Hire Officer",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Equipment Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Settlement Officer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+

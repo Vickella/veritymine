@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 11:55:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "ticket_number",
+  "company",
+  "mine",
+  "column_break_1",
+  "movement_datetime",
+  "vehicle_no",
+  "driver_name",
+  "transporter",
+  "column_break_2",
+  "mineral",
+  "source_working_area",
+  "destination_stockpile",
+  "approval_status",
+  "weights_section",
+  "gross_weight",
+  "tare_weight",
+  "net_weight",
+  "column_break_wt_1",
+  "weight_uom",
+  "moisture_pct",
+  "dry_weight",
+  "column_break_wt_2",
+  "operator",
+  "external_scale_reference",
+  "manual_override",
+  "override_reason",
+  "links_section",
+  "linked_doctype",
+  "linked_document",
+  "column_break_lnk_1",
+  "supporting_attachment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-WB-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-WB-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ticket_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Scale Ticket No.",
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Now",
+   "fieldname": "movement_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Movement Date & Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Data",
+   "label": "Vehicle Registration / ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver"
+  },
+  {
+   "fieldname": "transporter",
+   "fieldtype": "Data",
+   "label": "Transporter"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mineral",
+   "options": "Mineral",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_working_area",
+   "fieldtype": "Link",
+   "label": "Source Working Area",
+   "options": "Mine Working Area"
+  },
+  {
+   "fieldname": "destination_stockpile",
+   "fieldtype": "Link",
+   "label": "Destination Stockpile",
+   "options": "Stockpile"
+  },
+  {
+   "default": "Verified",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Pending\nVerified\nDisputed\nRejected"
+  },
+  {
+   "fieldname": "weights_section",
+   "fieldtype": "Section Break",
+   "label": "Weight & Moisture Measurements"
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "tare_weight",
+   "fieldtype": "Float",
+   "label": "Tare Weight",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Net Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_wt_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "weight_uom",
+   "fieldtype": "Link",
+   "label": "Weight UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "dry_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dry Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_wt_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Weighbridge Operator",
+   "options": "User"
+  },
+  {
+   "fieldname": "external_scale_reference",
+   "fieldtype": "Data",
+   "label": "External Scale Reference"
+  },
+  {
+   "default": "0",
+   "fieldname": "manual_override",
+   "fieldtype": "Check",
+   "label": "Manual Weight Override"
+  },
+  {
+   "depends_on": "manual_override",
+   "fieldname": "override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Audit Reason",
+   "mandatory_depends_on": "manual_override"
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Linked Operational Transaction"
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Select",
+   "label": "Linked Document Type",
+   "options": "\nMine Production Log\nMineral Movement\nMineral Custody Receipt\nMineral Dispatch"
+  },
+  {
+   "fieldname": "linked_document",
+   "fieldtype": "Dynamic Link",
+   "label": "Linked Document",
+   "options": "linked_doctype"
+  },
+  {
+   "fieldname": "column_break_lnk_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Scale Slip / Attachment"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Weighbridge Ticket",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 11:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Weighbridge Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Weighbridge Operator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

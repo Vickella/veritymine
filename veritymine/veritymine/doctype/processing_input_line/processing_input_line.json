@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:06:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "stockpile",
+  "batch_no",
+  "warehouse",
+  "input_qty",
+  "uom",
+  "moisture_pct",
+  "dry_qty",
+  "feed_grade",
+  "wip_carry_forward_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Input Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "stockpile",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Source Stockpile",
+   "options": "Stockpile"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Input Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "0",
+   "fieldname": "input_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Input Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "0",
+   "fieldname": "moisture_pct",
+   "fieldtype": "Percent",
+   "label": "Moisture (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "dry_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dry Qty",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "feed_grade",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Feed Grade"
+  },
+  {
+   "default": "0",
+   "fieldname": "wip_carry_forward_qty",
+   "fieldtype": "Float",
+   "label": "WIP Carry-Forward Qty"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:06:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Processing Input Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

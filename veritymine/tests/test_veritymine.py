@@ -1,0 +1,501 @@
+import frappe
+from frappe.tests.utils import FrappeTestCase
+from frappe.utils import add_days, flt, nowdate
+from veritymine.setup.company_setup import provision_company_setup
+from veritymine.setup.install import after_install
+from veritymine.utils.inventory import calculate_weighted_average_grade
+from veritymine.veritymine.doctype.equipment_hire_log.equipment_hire_log import create_hire_sales_invoice
+from veritymine.veritymine.doctype.mineral.mineral import activate_mineral_items
+
+
+class TestVerityMine(FrappeTestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        after_install()
+        cls.company = (
+            frappe.db.get_value("Company", {"name": "_Test Company"}, "name")
+            or frappe.db.get_value("Company", {"is_group": 0}, "name")
+        )
+        cls.currency = frappe.get_cached_value("Company", cls.company, "default_currency")
+        provision_company_setup(cls.company)
+        cls.comp_settings = frappe.get_doc("Mine Company Settings", cls.company)
+        activate_mineral_items("Gold")
+
+        cls.bank_account = (
+            frappe.db.get_value(
+                "Account",
+                {"company": cls.company, "account_type": "Bank", "account_currency": cls.currency, "is_group": 0},
+                "name",
+            )
+            or frappe.db.get_value(
+                "Account",
+                {"company": cls.company, "account_type": "Cash", "account_currency": cls.currency, "is_group": 0},
+                "name",
+            )
+            or frappe.db.get_value(
+                "Account",
+                {"company": cls.company, "account_type": ["in", ["Bank", "Cash"]], "is_group": 0},
+                "name",
+            )
+        )
+
+        # Ensure test Mine, Working Area, Stockpiles, Equipment, Service Items, and Counterparty exist
+        if not frappe.db.exists("Mine", "Test Alpha Mine"):
+            frappe.get_doc(
+                {
+                    "doctype": "Mine",
+                    "mine_name": "Test Alpha Mine",
+                    "mine_code": "TAM-01",
+                    "company": cls.company,
+                    "default_cost_center": cls.comp_settings.default_cost_center,
+                    "default_ore_warehouse": cls.comp_settings.default_ore_warehouse,
+                    "default_finished_warehouse": cls.comp_settings.default_finished_mineral_warehouse,
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Mine Working Area", "Test Shaft 1"):
+            frappe.get_doc(
+                {
+                    "doctype": "Mine Working Area",
+                    "working_area_name": "Test Shaft 1",
+                    "working_area_code": "TS-01",
+                    "working_area_type": "Shaft",
+                    "company": cls.company,
+                    "mine": "Test Alpha Mine",
+                    "primary_mineral": "Gold",
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Stockpile", "Test ROM Stockpile"):
+            frappe.get_doc(
+                {
+                    "doctype": "Stockpile",
+                    "stockpile_name": "Test ROM Stockpile",
+                    "stockpile_code": "TRS-01",
+                    "company": cls.company,
+                    "mine": "Test Alpha Mine",
+                    "mineral": "Gold",
+                    "warehouse": cls.comp_settings.default_ore_warehouse,
+                    "ownership_type": "Company-Owned",
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Stockpile", "Test Custody Stockpile"):
+            frappe.get_doc(
+                {
+                    "doctype": "Stockpile",
+                    "stockpile_name": "Test Custody Stockpile",
+                    "stockpile_code": "TCS-01",
+                    "company": cls.company,
+                    "mine": "Test Alpha Mine",
+                    "mineral": "Gold",
+                    "warehouse": cls.comp_settings.third_party_custody_warehouse,
+                    "ownership_type": "Third-Party Custody",
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Equipment Register", "TEST-EXC-01"):
+            frappe.get_doc(
+                {
+                    "doctype": "Equipment Register",
+                    "equipment_code": "TEST-EXC-01",
+                    "equipment_name": "Test Excavator 01",
+                    "equipment_type": "Excavator",
+                    "company": cls.company,
+                    "ownership_status": "Rental Fleet",
+                    "current_mine": "Test Alpha Mine",
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Item", "VM-HIRE-SERVICE"):
+            frappe.get_doc(
+                {
+                    "doctype": "Item",
+                    "item_code": "VM-HIRE-SERVICE",
+                    "item_name": "Equipment Hire Service",
+                    "item_group": "Services" if frappe.db.exists("Item Group", "Services") else "All Item Groups",
+                    "stock_uom": "Hour",
+                    "is_stock_item": 0,
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Item", "VM-CHEM-CONSUMABLE"):
+            frappe.get_doc(
+                {
+                    "doctype": "Item",
+                    "item_code": "VM-CHEM-CONSUMABLE",
+                    "item_name": "Mining Cyanide Drum",
+                    "item_group": "Mining Consumables",
+                    "stock_uom": "Unit" if frappe.db.exists("UOM", "Unit") else "Nos",
+                    "is_stock_item": 0,
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Customer", "Test Small Scale Miner"):
+            frappe.get_doc(
+                {
+                    "doctype": "Customer",
+                    "customer_name": "Test Small Scale Miner",
+                    "customer_type": "Company",
+                    "custom_is_miner": 1,
+                }
+            ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Supplier", "Test Small Scale Miner"):
+            frappe.get_doc(
+                {
+                    "doctype": "Supplier",
+                    "supplier_name": "Test Small Scale Miner",
+                    "supplier_type": "Company",
+                    "custom_is_miner": 1,
+                    "custom_linked_customer": "Test Small Scale Miner",
+                }
+            ).insert(ignore_permissions=True)
+            frappe.db.set_value("Customer", "Test Small Scale Miner", "custom_linked_supplier", "Test Small Scale Miner")
+
+    def test_01_installation_and_reference_data(self):
+        self.assertTrue(frappe.db.exists("Mineral", "Gold"))
+        self.assertTrue(frappe.db.exists("Mineral", "Lithium"))
+        self.assertTrue(frappe.db.exists("Role", "Settlement Officer"))
+        self.assertTrue(frappe.db.exists("Workspace", "VerityMine"))
+        self.assertTrue(frappe.db.exists("Mine Company Settings", self.company))
+
+    def test_02_weighted_average_grade(self):
+        # 100t @ 3 g/t + 200t @ 6 g/t = 5.0 g/t (NOT 4.5 g/t)
+        avg = calculate_weighted_average_grade([(100, 3.0), (200, 6.0)])
+        self.assertAlmostEqual(avg, 5.0, places=4)
+
+    def test_03_weighbridge_calculations_and_validation(self):
+        wb = frappe.get_doc(
+            {
+                "doctype": "Weighbridge Ticket",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "vehicle_no": "AEZ-1234",
+                "mineral": "Gold",
+                "gross_weight": 35.0,
+                "tare_weight": 15.0,
+                "weight_uom": "Tonne",
+                "moisture_pct": 10.0,
+                "approval_status": "Verified",
+            }
+        ).insert(ignore_permissions=True)
+        wb.submit()
+        self.assertAlmostEqual(wb.net_weight, 20.0, places=4)
+        self.assertAlmostEqual(wb.dry_weight, 18.0, places=4)
+
+        # Negative weight rejection
+        bad_wb = frappe.get_doc(
+            {
+                "doctype": "Weighbridge Ticket",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "vehicle_no": "AEZ-9999",
+                "mineral": "Gold",
+                "gross_weight": 10.0,
+                "tare_weight": 15.0,
+                "weight_uom": "Tonne",
+            }
+        )
+        self.assertRaises(frappe.ValidationError, bad_wb.insert)
+
+    def test_04_production_log_stock_entry_and_cancel(self):
+        prod = frappe.get_doc(
+            {
+                "doctype": "Mine Production Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "working_area": "Test Shaft 1",
+                "production_date": nowdate(),
+                "mineral": "Gold",
+                "destination_stockpile": "Test ROM Stockpile",
+                "approval_status": "Approved",
+                "accepted_quantity": 50.0,
+                "moisture_pct": 5.0,
+                "estimated_grade": 4.0,
+                "recognise_inventory": 1,
+                "unit_production_cost": 10.0,
+            }
+        ).insert(ignore_permissions=True)
+        prod.submit()
+        prod.reload()
+        self.assertTrue(prod.stock_entry)
+        self.assertEqual(frappe.db.get_value("Stock Entry", prod.stock_entry, "docstatus"), 1)
+
+        # Cancellation reverses Stock Entry
+        se_name = prod.stock_entry
+        prod.cancel()
+        self.assertEqual(frappe.db.get_value("Stock Entry", se_name, "docstatus"), 2)
+
+    def test_05_mineral_reconciliation_calculations(self):
+        rec = frappe.get_doc(
+            {
+                "doctype": "Mineral Reconciliation",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "mineral": "Gold",
+                "period_start": add_days(nowdate(), -30),
+                "period_end": nowdate(),
+                "approval_status": "Approved",
+                "feed_dry_tonnes": 100.0,
+                "average_feed_grade": 3.0,
+                "verified_recovered_content": 255.0,
+                "tailings_residue_content": 35.0,
+                "verified_losses_content": 10.0,
+                "tolerance_pct": 5.0,
+            }
+        ).insert(ignore_permissions=True)
+        rec.submit()
+        self.assertAlmostEqual(rec.estimated_feed_content, 300.0, places=4)
+        self.assertAlmostEqual(rec.recovery_pct, 85.0, places=4)
+        self.assertAlmostEqual(rec.unexplained_variance_content, 0.0, places=4)
+        self.assertEqual(rec.within_tolerance, 1)
+
+    def test_06_equipment_hire_double_booking_and_invoicing(self):
+        eha = frappe.get_doc(
+            {
+                "doctype": "Equipment Hire Agreement",
+                "company": self.company,
+                "customer": "Test Small Scale Miner",
+                "commencement_date": nowdate(),
+                "expected_return_date": add_days(nowdate(), 10),
+                "currency": self.currency,
+                "equipment_lines": [
+                    {
+                        "equipment": "TEST-EXC-01",
+                        "service_item": "VM-HIRE-SERVICE",
+                        "billing_basis": "Per Hour",
+                        "rate": 100.0,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        eha.submit()
+
+        # Overlapping booking must be rejected
+        eha_dup = frappe.get_doc(
+            {
+                "doctype": "Equipment Hire Agreement",
+                "company": self.company,
+                "customer": "Test Small Scale Miner",
+                "commencement_date": add_days(nowdate(), 2),
+                "expected_return_date": add_days(nowdate(), 5),
+                "currency": self.currency,
+                "equipment_lines": [
+                    {
+                        "equipment": "TEST-EXC-01",
+                        "service_item": "VM-HIRE-SERVICE",
+                        "billing_basis": "Per Hour",
+                        "rate": 100.0,
+                    }
+                ],
+            }
+        )
+        self.assertRaises(frappe.ValidationError, eha_dup.insert)
+
+        hlog = frappe.get_doc(
+            {
+                "doctype": "Equipment Hire Log",
+                "hire_agreement": eha.name,
+                "equipment": "TEST-EXC-01",
+                "log_date": nowdate(),
+                "opening_reading": 100,
+                "closing_reading": 110,
+                "billable_quantity": 10,
+            }
+        ).insert(ignore_permissions=True)
+        hlog.submit()
+        self.assertAlmostEqual(hlog.billable_amount, 1000.0, places=2)
+
+        si_name = create_hire_sales_invoice([hlog.name], submit=1)
+        self.assertTrue(si_name)
+        hlog.reload()
+        self.assertEqual(hlog.billing_status, "Billed")
+
+        # Duplicate billing must be rejected
+        self.assertRaises(frappe.ValidationError, create_hire_sales_invoice, [hlog.name], 1)
+
+        # Clean up invoice and hire agreement
+        frappe.get_doc("Sales Invoice", si_name).cancel()
+        hlog.reload()
+        hlog.cancel()
+        eha.reload()
+        eha.cancel()
+
+    def test_07_third_party_custody_non_gl(self):
+        # Third-party receipt must NOT create any Stock Ledger Entry
+        sle_before = frappe.db.count("Stock Ledger Entry")
+        cr = frappe.get_doc(
+            {
+                "doctype": "Mineral Custody Receipt",
+                "company": self.company,
+                "principal_customer": "Test Small Scale Miner",
+                "mine": "Test Alpha Mine",
+                "mineral": "Gold",
+                "receipt_date": nowdate(),
+                "custody_stockpile": "Test Custody Stockpile",
+                "received_quantity": 25.0,
+                "uom": "Tonne",
+                "grade": 8.0,
+            }
+        ).insert(ignore_permissions=True)
+        cr.submit()
+        sle_after = frappe.db.count("Stock Ledger Entry")
+        self.assertEqual(sle_before, sle_after)
+        self.assertAlmostEqual(cr.remaining_custody_qty, 25.0, places=4)
+        cr.cancel()
+
+    def test_08_mineral_settlement_and_recovery_engine(self):
+        """Certify exact Section 48 scenario:
+        - Support charges: 1,000 + 500 + 750 = 2,250
+        - Agency proceeds: 5,000
+        - Recovery: 2,250 (reconciles all 3 Sales Invoices to 0 outstanding)
+        - Net payable to miner: 2,750
+        - Remittance clears Miner Proceeds Payable to 0
+        """
+        msa = frappe.get_doc(
+            {
+                "doctype": "Mining Support Agreement",
+                "agreement_title": "Test Support Agreement 01",
+                "company": self.company,
+                "customer": "Test Small Scale Miner",
+                "supplier": "Test Small Scale Miner",
+                "mine": "Test Alpha Mine",
+                "commencement_date": nowdate(),
+                "currency": self.currency,
+                "agreement_type": "Support & Recovery",
+            }
+        ).insert(ignore_permissions=True)
+        msa.submit()
+
+        def make_si(amount, label):
+            si = frappe.new_doc("Sales Invoice")
+            si.company = self.company
+            si.customer = "Test Small Scale Miner"
+            si.currency = self.currency
+            si.posting_date = nowdate()
+            si.custom_mine = "Test Alpha Mine"
+            si.custom_mining_support_agreement = msa.name
+            si.append(
+                "items",
+                {
+                    "item_code": "VM-CHEM-CONSUMABLE",
+                    "qty": 1,
+                    "rate": amount,
+                    "income_account": self.comp_settings.equipment_hire_revenue_account,
+                    "cost_center": self.comp_settings.default_cost_center,
+                    "description": label,
+                },
+            )
+            si.insert(ignore_permissions=True)
+            si.submit()
+            return si
+
+        si1 = make_si(1000.0, "Excavator Hire")
+        si2 = make_si(500.0, "Truck Hire")
+        si3 = make_si(750.0, "Mining Chemicals")
+
+        settlement = frappe.get_doc(
+            {
+                "doctype": "Mineral Settlement",
+                "company": self.company,
+                "settlement_date": nowdate(),
+                "settlement_scenario": "Agency Mineral Sale",
+                "support_agreement": msa.name,
+                "miner_customer": "Test Small Scale Miner",
+                "miner_supplier": "Test Small Scale Miner",
+                "mine": "Test Alpha Mine",
+                "mineral": "Gold",
+                "final_accepted_quantity": 100.0,
+                "uom": "Gram",
+                "currency": self.currency,
+                "gross_settlement_value": 5000.0,
+                "approval_status": "Approved",
+                "bank_account": self.bank_account,
+                "record_bank_receipt_on_submit": 1,
+                "remit_net_payable_on_submit": 1,
+                "allocations": [
+                    {"allocation_priority": 1, "charge_type": "Equipment Hire", "sales_invoice": si1.name, "approved_recovery_amount": 1000.0},
+                    {"allocation_priority": 2, "charge_type": "Transport & Haulage", "sales_invoice": si2.name, "approved_recovery_amount": 500.0},
+                    {"allocation_priority": 3, "charge_type": "Mining Consumables", "sales_invoice": si3.name, "approved_recovery_amount": 750.0},
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        settlement.submit()
+        settlement.reload()
+
+        self.assertAlmostEqual(settlement.total_recovered_charges, 2250.0, places=2)
+        self.assertAlmostEqual(settlement.net_payable_to_miner, 2750.0, places=2)
+
+        # Verify all 3 native Sales Invoices are fully settled (outstanding_amount == 0)
+        for si in (si1, si2, si3):
+            self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si.name, "outstanding_amount")), 0.0, places=2)
+
+        # Verify Miner Proceeds Payable cleared to 0 after receipt (5000 Cr) - recovery (2250 Dr) - remittance (2750 Dr)
+        payable_bal = frappe.db.sql(
+            """
+            SELECT COALESCE(SUM(credit - debit), 0)
+            FROM `tabGL Entry`
+            WHERE is_cancelled = 0
+              AND account = %s
+              AND voucher_no IN (%s, %s, %s)
+            """,
+            (
+                self.comp_settings.miner_proceeds_payable_account,
+                settlement.receipt_journal_entry,
+                settlement.recovery_journal_entry,
+                settlement.remittance_journal_entry,
+            ),
+        )[0][0]
+        self.assertAlmostEqual(flt(payable_bal), 0.0, places=2)
+
+        # Cancellation must restore Sales Invoice outstanding balances
+        settlement.cancel()
+        self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si1.name, "outstanding_amount")), 1000.0, places=2)
+        self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si2.name, "outstanding_amount")), 500.0, places=2)
+        self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si3.name, "outstanding_amount")), 750.0, places=2)
+
+    def test_09_insufficient_proceeds_settlement(self):
+        si = frappe.new_doc("Sales Invoice")
+        si.company = self.company
+        si.customer = "Test Small Scale Miner"
+        si.currency = self.currency
+        si.posting_date = nowdate()
+        si.append(
+            "items",
+            {
+                "item_code": "VM-CHEM-CONSUMABLE",
+                "qty": 1,
+                "rate": 2250.0,
+                "income_account": self.comp_settings.equipment_hire_revenue_account,
+                "cost_center": self.comp_settings.default_cost_center,
+            },
+        )
+        si.insert(ignore_permissions=True)
+        si.submit()
+
+        settlement = frappe.get_doc(
+            {
+                "doctype": "Mineral Settlement",
+                "company": self.company,
+                "settlement_date": nowdate(),
+                "settlement_scenario": "Agency Mineral Sale",
+                "miner_customer": "Test Small Scale Miner",
+                "mine": "Test Alpha Mine",
+                "currency": self.currency,
+                "gross_settlement_value": 1500.0,
+                "approval_status": "Approved",
+                "bank_account": self.bank_account,
+                "record_bank_receipt_on_submit": 1,
+                "allocations": [
+                    {"allocation_priority": 1, "charge_type": "Mining Consumables", "sales_invoice": si.name, "approved_recovery_amount": 1500.0},
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        settlement.submit()
+        self.assertAlmostEqual(settlement.total_recovered_charges, 1500.0, places=2)
+        self.assertAlmostEqual(settlement.net_payable_to_miner, 0.0, places=2)
+        self.assertAlmostEqual(settlement.residual_unrecovered_receivables, 750.0, places=2)
+        self.assertAlmostEqual(flt(frappe.db.get_value("Sales Invoice", si.name, "outstanding_amount")), 750.0, places=2)
+
