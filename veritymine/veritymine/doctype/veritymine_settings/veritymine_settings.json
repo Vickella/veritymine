@@ -56,7 +56,6 @@
    "options": "Company"
   },
   {
-   "default": "Tonne",
    "fieldname": "default_weight_uom",
    "fieldtype": "Link",
    "label": "Default Weight UOM",

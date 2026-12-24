@@ -52,3 +52,62 @@ class MineralDispatch(Document):
             sp = frappe.get_doc("Stockpile", self.source_stockpile)
             sp.add_material(self.dispatch_quantity, self.grade_or_purity)
 
+
+@frappe.whitelist()
+def create_own_mineral_sales_invoice(dispatch_name, submit=0):
+    """Create a native Sales Invoice (with stock update) for a submitted Sale of Own Minerals dispatch."""
+    from frappe.utils import nowdate
+    from veritymine.utils.accounting import get_company_settings, get_default_cost_center
+    from veritymine.utils.security import require_roles
+
+    require_roles(["Mining Sales Officer", "Mining Accountant", "Mining Administrator"], _("invoicing mineral dispatch"))
+    doc = frappe.get_doc("Mineral Dispatch", dispatch_name)
+    if doc.docstatus != 1:
+        frappe.throw(_("Mineral Dispatch {0} must be submitted before invoicing.").format(doc.name))
+    if doc.dispatch_type != "Sale of Own Minerals":
+        frappe.throw(_("Only 'Sale of Own Minerals' dispatches can generate a company Sales Invoice."))
+    if doc.sales_invoice:
+        frappe.throw(_("Sales Invoice {0} is already linked to {1}.").format(doc.sales_invoice, doc.name))
+    if not doc.buyer_customer or not doc.item_code:
+        frappe.throw(_("Buyer Customer and Mineral Item are required to create a Sales Invoice."))
+
+    settings = get_company_settings(doc.company, throw_if_missing=False)
+    income_account = settings.mineral_sales_account if settings else None
+    cost_center = get_default_cost_center(doc.company, doc.mine, doc.project)
+    warehouse = (
+        frappe.db.get_value("Stockpile", doc.source_stockpile, "warehouse")
+        if doc.source_stockpile
+        else (settings.default_finished_mineral_warehouse if settings else None)
+    )
+
+    si = frappe.new_doc("Sales Invoice")
+    si.company = doc.company
+    si.customer = doc.buyer_customer
+    si.currency = doc.currency or frappe.get_cached_value("Company", doc.company, "default_currency")
+    si.posting_date = doc.dispatch_date or nowdate()
+    si.update_stock = 1 if warehouse else 0
+    si.project = doc.project
+    if frappe.db.has_column("Sales Invoice", "custom_mine") and doc.mine:
+        si.custom_mine = doc.mine
+    if frappe.db.has_column("Sales Invoice", "custom_mineral_dispatch"):
+        si.custom_mineral_dispatch = doc.name
+
+    row = si.append("items", {})
+    row.item_code = doc.item_code
+    row.qty = flt(doc.dispatch_quantity)
+    row.rate = flt(doc.unit_price)
+    if warehouse:
+        row.warehouse = warehouse
+    if doc.batch_no:
+        row.batch_no = doc.batch_no
+    if income_account:
+        row.income_account = income_account
+    if cost_center:
+        row.cost_center = cost_center
+
+    si.insert()
+    if int(submit):
+        si.submit()
+    doc.db_set("sales_invoice", si.name)
+    return si.name
+

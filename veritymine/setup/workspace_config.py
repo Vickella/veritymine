@@ -179,6 +179,38 @@ def apply_default_workspace_profile(force_reset=False):
 
     if settings.enable_mining_workspace_profile:
         _apply_rules_to_workspaces(settings.workspace_visibility_rules)
+    adapt_veritymine_workspace_to_business_models(settings)
+
+
+def adapt_veritymine_workspace_to_business_models(settings=None):
+    """Show/hide VerityMine workspace links based on enabled business models in VerityMine Settings."""
+    if not frappe.db.exists("Workspace", "VerityMine"):
+        return
+    if settings is None:
+        settings = frappe.get_cached_doc("VerityMine Settings")
+
+    ws = frappe.get_doc("Workspace", "VerityMine")
+    hidden_sections = set()
+    if not settings.enable_own_mining and not settings.enable_contract_mining:
+        hidden_sections.add("Mining Operations")
+    if not settings.enable_equipment_hire:
+        hidden_sections.add("Equipment & Hire")
+    if not settings.enable_mining_support_recovery and not settings.enable_agency_settlement and not settings.enable_mineral_trading:
+        hidden_sections.add("Mining Support & Settlements")
+
+    current_card = None
+    changed = False
+    for link in ws.links:
+        if link.type == "Card Break":
+            current_card = link.label
+        target_hidden = 1 if current_card in hidden_sections else 0
+        if int(link.hidden or 0) != target_hidden:
+            link.hidden = target_hidden
+            changed = True
+
+    if changed:
+        ws.save(ignore_permissions=True)
+        frappe.clear_cache()
 
 
 def _apply_rules_to_workspaces(rules):

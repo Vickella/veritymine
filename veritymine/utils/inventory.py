@@ -62,6 +62,7 @@ def create_mining_stock_entry(
     remarks=None,
     source_doctype=None,
     source_name=None,
+    additional_costs=None,
     submit=True,
 ):
     """Create a native ERPNext Stock Entry with mining dimensions and traceability."""
@@ -104,6 +105,18 @@ def create_mining_stock_entry(
         item_row.cost_center = row.get("cost_center") or cost_center
         if project:
             item_row.project = project
+
+    if additional_costs:
+        for cost in additional_costs:
+            if flt(cost.get("amount")) > 0 and cost.get("expense_account"):
+                se.append(
+                    "additional_costs",
+                    {
+                        "expense_account": cost["expense_account"],
+                        "description": cost.get("description") or _("Mining Processing Cost"),
+                        "amount": flt(cost["amount"]),
+                    },
+                )
 
     se.insert()
     if submit:

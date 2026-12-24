@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-24 10:03:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "posting_date",
+  "accounting_policy_type",
+  "column_break_1",
+  "mine",
+  "project",
+  "mineral",
+  "approval_status",
+  "column_break_2",
+  "currency",
+  "amount",
+  "debit_account",
+  "credit_account",
+  "policy_details_section",
+  "estimated_settlement_date",
+  "discount_rate_pct",
+  "policy_basis_notes",
+  "column_break_pd_1",
+  "journal_entry",
+  "supporting_attachment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-ACC-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-ACC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "default": "IFRS 6: Exploration Capitalisation",
+   "fieldname": "accounting_policy_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Policy / Standard Workflow",
+   "options": "IFRS 6: Exploration Capitalisation\nIFRS 6: Exploration Expense / Write-Off\nIFRIC 20: Production Stripping Asset\nIAS 2: Mineral Inventory NRV Write-Down\nIAS 37 / IFRIC 1: Rehabilitation Provision\nIAS 36: Mining Asset Impairment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "mineral",
+   "fieldtype": "Link",
+   "label": "Mineral",
+   "options": "Mineral"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Approval Status",
+   "options": "Draft\nPending Approval\nApproved\nRejected"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "debit_account",
+   "fieldtype": "Link",
+   "label": "Debit Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "credit_account",
+   "fieldtype": "Link",
+   "label": "Credit Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "policy_details_section",
+   "fieldtype": "Section Break",
+   "label": "Policy Assumptions & Ledger Posting"
+  },
+  {
+   "depends_on": "eval:doc.accounting_policy_type=='IAS 37 / IFRIC 1: Rehabilitation Provision'",
+   "fieldname": "estimated_settlement_date",
+   "fieldtype": "Date",
+   "label": "Estimated Restoration Date"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.accounting_policy_type=='IAS 37 / IFRIC 1: Rehabilitation Provision'",
+   "fieldname": "discount_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Discount Rate (%)"
+  },
+  {
+   "fieldname": "policy_basis_notes",
+   "fieldtype": "Small Text",
+   "label": "Approved Policy Basis & Assumptions",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_pd_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Schedule / Valuation"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Mining Accounting Entry",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-24 10:03:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Accounting Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Accountant",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mining Auditor"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

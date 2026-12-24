@@ -42,7 +42,7 @@ def generate_demo_data(company=None):
                 "district": "Kadoma",
                 "default_cost_center": comp_settings.default_cost_center,
                 "default_ore_warehouse": comp_settings.default_ore_warehouse,
-                "default_finished_warehouse": comp_settings.default_finished_warehouse,
+                "default_finished_warehouse": comp_settings.default_finished_mineral_warehouse,
                 "minerals_produced": [{"mineral": "Gold", "is_primary": 1, "expected_grade": 4.5}],
             }
         ).insert(ignore_permissions=True)
@@ -138,4 +138,69 @@ def generate_demo_data(company=None):
         ).insert(ignore_permissions=True)
 
     return {"status": "ok", "company": company}
+
+
+def bootstrap_test_site():
+    """Complete ERPNext setup wizard (if needed), run VerityMine post-install, and seed demo data."""
+    if not frappe.db.count("Company"):
+        from erpnext.setup.setup_wizard.setup_wizard import setup_complete
+
+        setup_complete(
+            frappe._dict(
+                {
+                    "language": "English",
+                    "country": "Zimbabwe",
+                    "timezone": "Africa/Harare",
+                    "currency": "USD",
+                    "full_name": "Mine Admin",
+                    "email": "admin@veritymine.local",
+                    "password": "VerityAdmin@2026!",
+                    "company_name": "VerityMine Holdings",
+                    "company_abbr": "VMH",
+                    "fy_start_date": "2026-01-01",
+                    "fy_end_date": "2026-12-31",
+                    "domains": ["Manufacturing"],
+                }
+            )
+        )
+    frappe.db.set_single_value("VerityMine Settings", "allow_demo_data_on_test_sites", 1)
+    from veritymine.setup.install import after_install
+
+    after_install()
+    generate_demo_data("VerityMine Holdings")
+
+    roles = [
+        "Mine Manager",
+        "Mining Supervisor",
+        "Settlement Officer",
+        "Mining Accountant",
+        "Mining Sales Officer",
+        "Processing Plant Manager",
+        "Equipment Manager",
+        "Stores Officer",
+    ]
+    if not frappe.db.exists("User", "miner.ui@veritymine.local"):
+        frappe.get_doc(
+            {
+                "doctype": "User",
+                "email": "miner.ui@veritymine.local",
+                "first_name": "Mine",
+                "last_name": "Manager",
+                "send_welcome_email": 0,
+                "roles": [{"role": r} for r in roles],
+            }
+        ).insert(ignore_permissions=True)
+    from frappe.utils.password import update_password
+
+    update_password("miner.ui@veritymine.local", "VerityMine@2026!")
+    update_password("Administrator", "VerityAdmin@2026!")
+    frappe.db.set_single_value("System Settings", "setup_complete", 1)
+    frappe.db.set_default("setup_complete", 1)
+    for app_name in ("frappe", "erpnext", "veritymine"):
+        if frappe.db.exists("Installed Application", {"app_name": app_name}):
+            frappe.db.set_value("Installed Application", {"app_name": app_name}, "is_setup_complete", 1)
+    frappe.db.set_default("desktop:home_page", "VerityMine")
+    frappe.db.commit()
+    frappe.clear_cache()
+    return "BOOTSTRAP_OK"
 

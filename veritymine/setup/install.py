@@ -62,6 +62,7 @@ def after_install():
     """Idempotent post-install configuration. Never creates financial or demo transactions."""
     ensure_uoms()
     ensure_roles()
+    ensure_native_role_permissions()
     ensure_item_groups()
     ensure_activity_types()
     ensure_mineral_reference_data()
@@ -76,6 +77,7 @@ def after_migrate():
     """Idempotent post-migrate configuration."""
     ensure_uoms()
     ensure_roles()
+    ensure_native_role_permissions()
     ensure_item_groups()
     ensure_activity_types()
     ensure_mineral_reference_data()
@@ -111,7 +113,65 @@ def ensure_roles():
             role.insert(ignore_permissions=True)
 
 
+def ensure_native_role_permissions():
+    """Idempotently grant read/operational permissions on native ERPNext DocTypes to mining roles
+    so Buying, Selling, Manufacturing, Assets, Projects, CRM, Stock, and Accounting workspaces are visible."""
+    from frappe.permissions import add_permission, update_permission_property
+
+    mappings = [
+        ("Project", "Mine Manager", 1, 1),
+        ("Project", "Mining Supervisor", 0, 0),
+        ("Asset", "Mine Manager", 1, 0),
+        ("Asset", "Equipment Manager", 1, 1),
+        ("Work Order", "Mine Manager", 1, 0),
+        ("Work Order", "Processing Plant Manager", 1, 1),
+        ("BOM", "Processing Plant Manager", 1, 1),
+        ("Purchase Order", "Mine Manager", 1, 0),
+        ("Purchase Invoice", "Mining Accountant", 1, 1),
+        ("Sales Order", "Mine Manager", 1, 0),
+        ("Sales Order", "Mining Sales Officer", 1, 1),
+        ("Sales Invoice", "Mining Accountant", 1, 1),
+        ("Sales Invoice", "Mining Sales Officer", 1, 1),
+        ("Stock Entry", "Stores Officer", 1, 1),
+        ("Stock Entry", "Mine Manager", 1, 0),
+        ("Quality Inspection", "Geologist / Laboratory Officer", 1, 1),
+        ("Lead", "Mining Sales Officer", 1, 1),
+        ("Customer", "Mining Sales Officer", 1, 1),
+        ("Supplier", "Mine Manager", 1, 0),
+        ("Company", "Mine Manager", 0, 0),
+        ("Company", "Mining Supervisor", 0, 0),
+        ("Company", "Settlement Officer", 0, 0),
+        ("Company", "Mining Accountant", 0, 0),
+        ("Company", "Mining Sales Officer", 0, 0),
+        ("Company", "Equipment Manager", 0, 0),
+        ("Company", "Stores Officer", 0, 0),
+        ("Company", "Processing Plant Manager", 0, 0),
+        ("Warehouse", "Mine Manager", 0, 0),
+        ("Warehouse", "Stores Officer", 0, 0),
+        ("Cost Center", "Mine Manager", 0, 0),
+        ("Cost Center", "Mining Accountant", 0, 0),
+        ("Account", "Mining Accountant", 0, 0),
+        ("Account", "Settlement Officer", 0, 0),
+        ("Item", "Mine Manager", 0, 0),
+        ("Item", "Stores Officer", 1, 1),
+        ("Number Card", "Mine Manager", 0, 0),
+        ("Dashboard Chart", "Mine Manager", 0, 0),
+    ]
+    for doctype, role, allow_create, allow_write in mappings:
+        if not frappe.db.exists("DocType", doctype) or not frappe.db.exists("Role", role):
+            continue
+        if not frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+            add_permission(doctype, role, 0)
+        update_permission_property(doctype, role, 0, "read", 1)
+        if allow_create:
+            update_permission_property(doctype, role, 0, "create", 1)
+        if allow_write:
+            update_permission_property(doctype, role, 0, "write", 1)
+
+
 def ensure_item_groups():
+    if not frappe.db.exists("Item Group", "All Item Groups"):
+        return
     for group_name in MINING_ITEM_GROUPS:
         if not frappe.db.exists("Item Group", group_name):
             ig = frappe.new_doc("Item Group")
@@ -168,7 +228,8 @@ def ensure_accounting_dimension():
 
 
 def ensure_default_settings():
-    if not frappe.db.exists("VerityMine Settings", "VerityMine Settings"):
-        doc = frappe.get_doc("VerityMine Settings")
-        doc.save(ignore_permissions=True)
+    doc = frappe.get_doc("VerityMine Settings")
+    if not doc.default_weight_uom and frappe.db.exists("UOM", "Tonne"):
+        doc.default_weight_uom = "Tonne"
+    doc.save(ignore_permissions=True)
 

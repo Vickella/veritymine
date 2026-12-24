@@ -32,6 +32,10 @@
   "damage_responsibility",
   "settlement_method",
   "lease_classification",
+  "deposit_journal_entry",
+  "handover_condition",
+  "return_condition",
+  "damage_rebill_amount",
   "contract_attachment",
   "amended_from"
  ],
@@ -206,6 +210,31 @@
    "fieldtype": "Select",
    "label": "IFRS 16 Classification",
    "options": "Operating Lease / Short-Term\nFinance Lease\nService Contract"
+  },
+  {
+   "fieldname": "deposit_journal_entry",
+   "fieldtype": "Link",
+   "label": "Security Deposit Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "default": "Good - Inspected on Handover",
+   "fieldname": "handover_condition",
+   "fieldtype": "Data",
+   "label": "Handover Condition"
+  },
+  {
+   "fieldname": "return_condition",
+   "fieldtype": "Data",
+   "label": "Return Inspection Condition"
+  },
+  {
+   "default": "0",
+   "fieldname": "damage_rebill_amount",
+   "fieldtype": "Currency",
+   "label": "Rebillable Damage Amount",
+   "options": "currency"
   },
   {
    "fieldname": "contract_attachment",

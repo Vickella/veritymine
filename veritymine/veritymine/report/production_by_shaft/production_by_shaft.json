@@ -1,0 +1,24 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-24 10:10:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-24 10:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Production by Shaft",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Mine Production Log",
+ "report_name": "Production by Shaft",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Mine Manager" },
+  { "role": "Mining Supervisor" },
+  { "role": "Mining Accountant" }
+ ]
+}

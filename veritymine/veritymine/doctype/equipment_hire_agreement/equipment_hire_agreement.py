@@ -74,3 +74,40 @@ def mark_equipment_returned(agreement_name, return_date=None):
         frappe.db.set_value("Equipment Register", row.equipment, "availability_status", "Available")
     return doc.status
 
+
+@frappe.whitelist()
+def post_security_deposit(agreement_name, bank_account):
+    """Record refundable rental security deposit as a Liability (never earned hire revenue)."""
+    from frappe.utils import flt, nowdate
+    from veritymine.utils.accounting import get_company_settings, get_default_cost_center
+    from veritymine.utils.security import require_roles
+
+    require_roles(["Equipment Hire Officer", "Mining Accountant", "Mining Administrator"], _("posting rental deposit"))
+    doc = frappe.get_doc("Equipment Hire Agreement", agreement_name)
+    if doc.docstatus != 1:
+        frappe.throw(_("Equipment Hire Agreement must be submitted before posting a deposit."))
+    if flt(doc.security_deposit_amount) <= 0:
+        frappe.throw(_("Security Deposit Amount must be greater than zero."))
+    if doc.deposit_journal_entry:
+        frappe.throw(_("Security Deposit Journal Entry {0} is already posted.").format(doc.deposit_journal_entry))
+
+    settings = get_company_settings(doc.company, throw_if_missing=True)
+    dep_acc = settings.rental_security_deposit_account
+    if not dep_acc:
+        frappe.throw(_("Rental Security Deposits account must be configured in Mine Company Settings."))
+    cost_center = get_default_cost_center(doc.company, doc.mine, doc.project)
+
+    je = frappe.new_doc("Journal Entry")
+    je.voucher_type = "Bank Entry"
+    je.company = doc.company
+    je.posting_date = nowdate()
+    je.cheque_no = doc.name
+    je.cheque_date = nowdate()
+    je.user_remark = _("Refundable security deposit for Equipment Hire Agreement {0}").format(doc.name)
+    je.append("accounts", {"account": bank_account, "debit_in_account_currency": flt(doc.security_deposit_amount), "cost_center": cost_center})
+    je.append("accounts", {"account": dep_acc, "credit_in_account_currency": flt(doc.security_deposit_amount), "cost_center": cost_center})
+    je.insert()
+    je.submit()
+    doc.db_set("deposit_journal_entry", je.name)
+    return je.name
+

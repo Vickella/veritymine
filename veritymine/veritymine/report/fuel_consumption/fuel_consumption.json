@@ -1,0 +1,24 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-24 10:13:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-24 10:13:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Fuel Consumption",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Equipment Operation Log",
+ "report_name": "Fuel Consumption",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Equipment Manager" },
+  { "role": "Stores Officer" },
+  { "role": "Mining Accountant" }
+ ]
+}

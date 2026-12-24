@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
-from veritymine.utils.accounting import get_default_cost_center
+from veritymine.utils.accounting import get_company_settings, get_default_cost_center
 from veritymine.utils.inventory import create_mining_stock_entry, get_or_create_mineral_batch
 from veritymine.utils.security import validate_mine_hierarchy
 
@@ -32,6 +32,14 @@ class MineralProcessingLog(Document):
 
         if self.ownership_mode == "Third-Party Custody" and not self.custody_receipt:
             frappe.throw(_("Mineral Custody Receipt is required for Third-Party Custody processing."))
+
+        self.total_stage_cost = (
+            flt(self.labour_cost)
+            + flt(self.fuel_cost)
+            + flt(self.equipment_cost)
+            + flt(self.consumables_cost)
+            + flt(self.processing_cost)
+        )
 
     def on_submit(self):
         # Update Stockpile balances
@@ -110,6 +118,22 @@ class MineralProcessingLog(Document):
             )
 
         if se_items and any(i.get("s_warehouse") for i in se_items) and any(i.get("t_warehouse") for i in se_items):
+            additional_costs = []
+            if flt(self.total_stage_cost) > 0:
+                settings = get_company_settings(self.company, throw_if_missing=False)
+                clearing_acc = (
+                    (settings.production_cost_clearing_account or settings.mine_production_expense_account)
+                    if settings
+                    else None
+                )
+                if clearing_acc:
+                    additional_costs.append(
+                        {
+                            "expense_account": clearing_acc,
+                            "description": _("Processing Stage Cost ({0})").format(self.processing_stage),
+                            "amount": flt(self.total_stage_cost),
+                        }
+                    )
             se = create_mining_stock_entry(
                 company=self.company,
                 purpose="Repack",
@@ -121,6 +145,7 @@ class MineralProcessingLog(Document):
                 remarks=_("Mineral Processing Stage {0} ({1})").format(self.processing_stage, self.name),
                 source_doctype="Mineral Processing Log",
                 source_name=self.name,
+                additional_costs=additional_costs,
                 submit=True,
             )
             self.db_set("stock_entry", se.name)

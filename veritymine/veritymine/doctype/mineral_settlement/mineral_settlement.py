@@ -343,6 +343,9 @@ class MineralSettlement(Document):
         je.voucher_type = voucher_type
         je.company = self.company
         je.posting_date = self.settlement_date
+        if voucher_type == "Bank Entry":
+            je.cheque_no = self.name
+            je.cheque_date = self.settlement_date
         je.user_remark = user_remark
         if voucher_type == "Bank Entry":
             je.cheque_no = self.name

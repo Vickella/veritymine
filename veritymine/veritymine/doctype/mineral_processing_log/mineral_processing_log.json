@@ -32,7 +32,12 @@
   "total_output_qty",
   "measured_loss_qty",
   "column_break_res_2",
+  "labour_cost",
+  "fuel_cost",
+  "equipment_cost",
+  "consumables_cost",
   "processing_cost",
+  "total_stage_cost",
   "batch_status",
   "stock_entry",
   "observations",
@@ -211,9 +216,40 @@
   },
   {
    "default": "0",
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "fuel_cost",
+   "fieldtype": "Currency",
+   "label": "Fuel Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "equipment_cost",
+   "fieldtype": "Currency",
+   "label": "Equipment Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "consumables_cost",
+   "fieldtype": "Currency",
+   "label": "Consumables Cost"
+  },
+  {
+   "default": "0",
    "fieldname": "processing_cost",
    "fieldtype": "Currency",
-   "label": "Additional Processing Cost"
+   "label": "Other Processing Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_stage_cost",
+   "fieldtype": "Currency",
+   "label": "Total Stage Cost",
+   "read_only": 1
   },
   {
    "default": "Partial / WIP Carry-Forward",
