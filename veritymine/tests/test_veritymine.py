@@ -2001,6 +2001,74 @@ class TestVerityMine(FrappeTestCase):
         self.assertIn("operations", dash)
         self.assertIn("charts", dash)
 
+    def test_30_automated_gold_market_price_provider_and_sync(self):
+        from datetime import datetime
+        from veritymine.api.gold_prices import (
+            GoldAPIProvider,
+            refresh_gold_prices_now,
+            sync_gold_market_prices,
+        )
+        from veritymine.veritymine.doctype.gold_market_price.gold_market_price import get_latest_gold_prices
+
+        prov = GoldAPIProvider()
+        parsed = prov.parse_response(
+            {
+                "currency": "USD",
+                "symbol": "XAU",
+                "price": 3110.34768,
+                "updatedAt": "2026-12-28T20:00:00Z",
+            }
+        )
+        self.assertAlmostEqual(flt(parsed["price_per_gram"]), 100.0, places=4)
+        self.assertRaises(ValueError, prov.parse_response, {"symbol": "XAG", "price": 30.0})
+
+        class _StubProvider:
+            def __init__(self, price_oz, dt_str):
+                self.price_oz = price_oz
+                self.dt_str = dt_str
+
+            def fetch(self):
+                return prov.parse_response(
+                    {"currency": "USD", "symbol": "XAU", "price": self.price_oz, "updatedAt": self.dt_str}
+                )
+
+        # 1. Create first automated snapshot
+        r1 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2026-12-28T20:00:00Z"))
+        self.assertEqual(r1["status"], "created")
+
+        # 2. Duplicate prevention on identical timestamp + price
+        r2 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2026-12-28T20:00:00Z"))
+        self.assertEqual(r2["status"], "unchanged")
+
+        # 3. Second snapshot with updated price -> computes positive delta
+        r3 = sync_gold_market_prices(force=True, provider=_StubProvider(3421.382448, "2026-12-28T21:00:00Z"))
+        self.assertEqual(r3["status"], "created")
+
+        latest = [r for r in get_latest_gold_prices() if r.price_source == "International Spot"]
+        self.assertTrue(latest)
+        self.assertEqual(latest[0].entry_mode, "Automated")
+        self.assertAlmostEqual(flt(latest[0].price_per_gram), 110.0, places=3)
+        self.assertAlmostEqual(flt(latest[0].price_change), 10.0, places=3)
+        self.assertAlmostEqual(flt(latest[0].price_change_pct), 10.0, places=2)
+
+        # 4. Network failure retains last valid price
+        class _FailProvider:
+            def fetch(self):
+                raise RuntimeError("Simulated timeout")
+
+        r_err = sync_gold_market_prices(force=True, provider=_FailProvider())
+        self.assertEqual(r_err["status"], "error")
+        self.assertTrue(r_err.get("retained_last_valid"))
+        still_latest = [r for r in get_latest_gold_prices() if r.price_source == "International Spot"]
+        self.assertAlmostEqual(flt(still_latest[0].price_per_gram), 110.0, places=3)
+
+        # 5. Unauthorized user cannot call refresh_gold_prices_now
+        frappe.set_user("Guest")
+        try:
+            self.assertRaises(frappe.PermissionError, refresh_gold_prices_now)
+        finally:
+            frappe.set_user("Administrator")
+
 
 
 

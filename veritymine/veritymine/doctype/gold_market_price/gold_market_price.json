@@ -7,6 +7,8 @@
  "field_order": [
   "naming_series",
   "price_source",
+  "pricing_category",
+  "entry_mode",
   "price_date",
   "column_break_1",
   "currency",
@@ -15,6 +17,8 @@
   "column_break_2",
   "approval_status",
   "is_stale",
+  "provider_updated_at",
+  "retrieved_at",
   "source_reference"
  ],
  "fields": [
@@ -34,6 +38,23 @@
    "label": "Price Source",
    "options": "Fidelity Gold Refinery\nLBMA Benchmark AM\nLBMA Benchmark PM\nInternational Spot\nManual Approved",
    "reqd": 1
+  },
+  {
+   "default": "Spot",
+   "fieldname": "pricing_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Pricing Category",
+   "options": "Spot\nSpecific Gravity (90%+)\nSpecific Gravity (85-89.99%)\nSpecific Gravity (<85%)\nFire Assay\nBenchmark"
+  },
+  {
+   "default": "Manual",
+   "fieldname": "entry_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Entry Mode",
+   "options": "Automated\nManual",
+   "read_only": 1
   },
   {
    "default": "Now",
@@ -93,13 +114,25 @@
    "read_only": 1
   },
   {
+   "fieldname": "provider_updated_at",
+   "fieldtype": "Datetime",
+   "label": "Provider Publication Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retrieved_at",
+   "fieldtype": "Datetime",
+   "label": "Retrieved At",
+   "read_only": 1
+  },
+  {
    "fieldname": "source_reference",
    "fieldtype": "Data",
    "label": "Source URL / Bulletin Ref"
   }
  ],
  "links": [],
- "modified": "2026-12-28 18:35:00.000000",
+ "modified": "2026-12-28 23:35:00.000000",
  "modified_by": "Administrator",
  "module": "VerityMine",
  "name": "Gold Market Price",

@@ -5,8 +5,31 @@ frappe.pages["veritymine-dashboard"].on_page_load = function (wrapper) {
         single_column: true,
     });
 
-    page.set_primary_action(__("Update Gold Prices"), () => frappe.new_doc("Gold Market Price"));
+    page.set_primary_action(__("Refresh Gold Prices"), () => {
+        frappe.call({
+            method: "veritymine.api.gold_prices.refresh_gold_prices_now",
+            freeze: true,
+            freeze_message: __("Fetching live International Gold Spot price..."),
+            callback(r) {
+                const res = r.message || {};
+                if (res.status === "error") {
+                    frappe.msgprint({
+                        title: __("Gold Price Feed Unavailable"),
+                        indicator: "orange",
+                        message: __("Could not reach provider; retaining last valid price. Error: {0}", [res.error || "Unknown"]),
+                    });
+                } else {
+                    frappe.show_alert({
+                        message: __("Gold Spot updated: {0} / oz ({1})", [format_currency(res.price_per_troy_oz || 0, "USD"), res.status]),
+                        indicator: "green",
+                    });
+                }
+                load_dashboard();
+            },
+        });
+    });
     page.set_secondary_action(__("Refresh"), () => load_dashboard());
+    page.add_inner_button(__("Manual Gold Price Entry"), () => frappe.new_doc("Gold Market Price"));
     page.add_inner_button(__("Gold Price History"), () => frappe.set_route("List", "Gold Market Price"));
     page.add_inner_button(__("Resource Register"), () => frappe.set_route("List", "Mining Resource"));
     page.add_inner_button(__("Branch & BU P&L"), () => frappe.set_route("query-report", "Branch and BU Profitability"));
@@ -59,16 +82,24 @@ frappe.pages["veritymine-dashboard"].on_page_load = function (wrapper) {
                 const badge = gp.is_stale
                     ? `<span class="indicator-pill red">${__("Stale")}</span>`
                     : `<span class="indicator-pill green">${__("Current")}</span>`;
+                const modeBadge = `<span class="indicator-pill ${gp.entry_mode === "Automated" ? "blue" : "grey"}">${frappe.utils.escape_html(gp.entry_mode || "Manual")}</span>`;
+                const chg = flt(gp.price_change);
+                const chgPct = flt(gp.price_change_pct);
+                const deltaHtml = chg !== 0
+                    ? `<span class="${chg > 0 ? "text-success" : "text-danger"} small ml-2">${chg > 0 ? "▲" : "▼"} ${format_currency(Math.abs(chg), gp.currency || "USD")}/g (${chgPct.toFixed(2)}%)</span>`
+                    : `<span class="text-muted small ml-2">0.00%</span>`;
+                const catLabel = gp.pricing_category && gp.pricing_category !== "Spot" ? ` · ${frappe.utils.escape_html(gp.pricing_category)}` : "";
+                const retText = gp.retrieved_at ? ` · ${__("Synced")}: ${frappe.datetime.str_to_user(gp.retrieved_at)}` : "";
                 $gpRow.append(`
                     <div class="col-md-4 col-sm-6 mb-3">
                         <div class="frappe-card p-3 h-100" style="cursor:pointer;" onclick="frappe.set_route('List','Gold Market Price')">
                             <div class="d-flex justify-content-between align-items-center">
-                                <strong>${frappe.utils.escape_html(gp.price_source)}</strong>
-                                ${badge}
+                                <strong>${frappe.utils.escape_html(gp.price_source)}${catLabel}</strong>
+                                <div>${modeBadge} ${badge}</div>
                             </div>
-                            <div class="h4 mt-2 mb-1">${format_currency(gp.price_per_gram || 0, gp.currency || "USD")} <small class="text-muted">/ g</small></div>
+                            <div class="h4 mt-2 mb-1">${format_currency(gp.price_per_gram || 0, gp.currency || "USD")} <small class="text-muted">/ g</small>${deltaHtml}</div>
                             <div class="text-muted small">${format_currency(gp.price_per_troy_oz || 0, gp.currency || "USD")} / oz</div>
-                            <div class="text-muted small mt-1">${__("Date")}: ${frappe.utils.escape_html(gp.price_date || "")} · ${frappe.utils.escape_html(gp.entry_mode || "Manual")}</div>
+                            <div class="text-muted small mt-1">${__("Published")}: ${frappe.datetime.str_to_user(gp.provider_updated_at || gp.price_date || "")}${retText}</div>
                         </div>
                     </div>
                 `);
@@ -104,8 +135,23 @@ frappe.pages["veritymine-dashboard"].on_page_load = function (wrapper) {
         // 4. Analytical Charts
         $body.append(`<h5 class="mb-2 mt-2">${__("Analytical Charts")}</h5>`);
         const $chRow = $('<div class="row"></div>').appendTo($body);
+        const $c0 = $('<div class="col-md-12 mb-3"><div class="frappe-card p-3"><h6>' + __("Gold Market Price Trend (USD / g)") + '</h6><div class="vm-chart-gold"></div></div></div>').appendTo($chRow);
         const $c1 = $('<div class="col-md-6 mb-3"><div class="frappe-card p-3"><h6>' + __("Profitability by Branch") + '</h6><div class="vm-chart-branch"></div></div></div>').appendTo($chRow);
         const $c2 = $('<div class="col-md-6 mb-3"><div class="frappe-card p-3"><h6>' + __("Revenue by Business Unit") + '</h6><div class="vm-chart-bu"></div></div></div>').appendTo($chRow);
+
+        const gh = data.gold_history || [];
+        if (gh.length) {
+            new frappe.Chart($c0.find(".vm-chart-gold")[0], {
+                type: "line",
+                height: 220,
+                data: {
+                    labels: gh.map((r) => String(r.price_date || "").slice(0, 16)),
+                    datasets: [{ name: __("USD / Gram"), values: gh.map((r) => flt(r.price_per_gram, 4)) }],
+                },
+            });
+        } else {
+            $c0.find(".vm-chart-gold").html(`<p class="text-muted small">${__("No historical gold market prices recorded yet.")}</p>`);
+        }
 
         const br = (data.charts && data.charts.branch_profitability) || [];
         if (br.length) {

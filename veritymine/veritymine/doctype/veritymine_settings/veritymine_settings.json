@@ -36,7 +36,15 @@
   "column_break_ctrl_1",
   "default_reconciliation_tolerance_pct",
   "require_final_assay_for_settlement",
-  "enable_strict_segregation_of_duties"
+  "enable_strict_segregation_of_duties",
+  "gold_prices_tab",
+  "gold_prices_section",
+  "enable_auto_gold_price",
+  "gold_price_refresh_minutes",
+  "gold_spot_provider_url",
+  "column_break_gp_1",
+  "enable_lbma_feed",
+  "lbma_provider_url"
  ],
  "fields": [
   {
@@ -225,11 +233,55 @@
    "fieldname": "enable_strict_segregation_of_duties",
    "fieldtype": "Check",
    "label": "Enforce Segregation of Duties"
+  },
+  {
+   "fieldname": "gold_prices_tab",
+   "fieldtype": "Tab Break",
+   "label": "Gold Market Prices"
+  },
+  {
+   "fieldname": "gold_prices_section",
+   "fieldtype": "Section Break",
+   "label": "Automated Gold Price Feed Configuration"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_auto_gold_price",
+   "fieldtype": "Check",
+   "label": "Enable Automatic International Gold Spot Retrieval"
+  },
+  {
+   "default": "5",
+   "fieldname": "gold_price_refresh_minutes",
+   "fieldtype": "Int",
+   "label": "Refresh Interval (Minutes)"
+  },
+  {
+   "default": "https://api.gold-api.com/price/XAU",
+   "fieldname": "gold_spot_provider_url",
+   "fieldtype": "Data",
+   "label": "International Spot API Endpoint"
+  },
+  {
+   "fieldname": "column_break_gp_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_lbma_feed",
+   "fieldtype": "Check",
+   "label": "Enable Licensed LBMA Feed (Optional)"
+  },
+  {
+   "depends_on": "eval:doc.enable_lbma_feed",
+   "fieldname": "lbma_provider_url",
+   "fieldtype": "Data",
+   "label": "Licensed LBMA Provider Endpoint"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-23 11:30:00.000000",
+ "modified": "2026-12-28 23:35:00.000000",
  "modified_by": "Administrator",
  "module": "VerityMine",
  "name": "VerityMine Settings",

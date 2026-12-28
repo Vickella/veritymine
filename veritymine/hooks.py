@@ -78,6 +78,11 @@ scheduler_events = {
         "veritymine.api.scheduler.send_mine_diary_reminders",
         "veritymine.api.scheduler.mark_stale_gold_prices",
     ],
+    "cron": {
+        "*/5 * * * *": [
+            "veritymine.api.gold_prices.scheduled_sync_gold_prices",
+        ]
+    },
 }
 
 # Extension points for VerityCore ecosystem (optional integrations)
