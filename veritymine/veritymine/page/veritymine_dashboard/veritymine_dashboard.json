@@ -1,0 +1,28 @@
+{
+ "content": null,
+ "creation": "2026-12-28 22:50:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "dashboard",
+ "idx": 0,
+ "modified": "2026-12-28 22:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "veritymine-dashboard",
+ "owner": "Administrator",
+ "page_name": "veritymine-dashboard",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Mine Manager" },
+  { "role": "Mining Accountant" },
+  { "role": "Mining Viewer" },
+  { "role": "Settlement Officer" },
+  { "role": "Equipment Hire Officer" },
+  { "role": "Stores Officer" }
+ ],
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "VerityMine Dashboard"
+}

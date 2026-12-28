@@ -179,7 +179,35 @@ def apply_default_workspace_profile(force_reset=False):
 
     if settings.enable_mining_workspace_profile:
         _apply_rules_to_workspaces(settings.workspace_visibility_rules)
+    ensure_redesigned_workspace()
     adapt_veritymine_workspace_to_business_models(settings)
+
+
+def ensure_redesigned_workspace():
+    """Idempotently ensure the VerityMine Workspace in DB matches the redesigned Phase V layout."""
+    import json
+    import os
+
+    if not frappe.db.exists("Workspace", "VerityMine"):
+        return
+    ws_path = frappe.get_app_path("veritymine", "veritymine", "workspace", "veritymine", "veritymine.json")
+    if not os.path.exists(ws_path):
+        return
+    with open(ws_path, encoding="utf-8") as f:
+        data = json.load(f)
+
+    cur_content = frappe.db.get_value("Workspace", "VerityMine", "content") or ""
+    if "VerityMine Dashboard" in cur_content and "Mining Supplies & Inventory" in cur_content:
+        return
+
+    ws = frappe.get_doc("Workspace", "VerityMine")
+    ws.content = data.get("content")
+    ws.charts = []
+    ws.set("number_cards", data.get("number_cards", []))
+    ws.set("shortcuts", data.get("shortcuts", []))
+    ws.set("links", data.get("links", []))
+    ws.save(ignore_permissions=True)
+    frappe.clear_cache()
 
 
 def adapt_veritymine_workspace_to_business_models(settings=None):
@@ -193,8 +221,14 @@ def adapt_veritymine_workspace_to_business_models(settings=None):
     hidden_sections = set()
     if not settings.enable_own_mining and not settings.enable_contract_mining:
         hidden_sections.add("Mining Operations")
+    if not settings.enable_mineral_processing if hasattr(settings, "enable_mineral_processing") else (not settings.enable_own_mining and not settings.enable_third_party_processing and not settings.enable_mineral_trading):
+        hidden_sections.add("Mineral Processing")
     if not settings.enable_equipment_hire:
-        hidden_sections.add("Equipment & Hire")
+        hidden_sections.add("Resources & Equipment Hire")
+    if not settings.enable_consumables_trading and not settings.enable_own_mining:
+        hidden_sections.add("Mining Supplies & Inventory")
+    if not settings.enable_mineral_trading and not settings.enable_own_mining and not settings.enable_agency_settlement:
+        hidden_sections.add("Gold Sales & Custody")
     if not settings.enable_mining_support_recovery and not settings.enable_agency_settlement and not settings.enable_mineral_trading:
         hidden_sections.add("Mining Support & Settlements")
 

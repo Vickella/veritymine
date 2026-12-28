@@ -1959,6 +1959,49 @@ class TestVerityMine(FrappeTestCase):
         finally:
             frappe.set_user("Administrator")
 
+    def test_29_redesigned_workspace_and_dashboard_api(self):
+        from veritymine.setup.workspace_config import (
+            adapt_veritymine_workspace_to_business_models,
+            ensure_redesigned_workspace,
+        )
+        from veritymine.veritymine.page.veritymine_dashboard.veritymine_dashboard import get_dashboard_data
+
+        ensure_redesigned_workspace()
+        ensure_redesigned_workspace()  # Idempotency check
+        ws = frappe.get_doc("Workspace", "VerityMine")
+        self.assertIn("VerityMine Dashboard", ws.content or "")
+        self.assertIn("Mining Supplies & Inventory", ws.content or "")
+        self.assertIn("Gold Sales & Custody", ws.content or "")
+        self.assertLessEqual(len(ws.number_cards), 4)
+
+        link_targets = {l.link_to for l in ws.links if l.link_to}
+        for req in ("Mining Resource", "Gold Market Price", "Branch", "Business Unit", "Branch and BU Profitability", "Resource Profitability and Utilisation"):
+            self.assertIn(req, link_targets)
+
+        # Business model adaptability check
+        settings = frappe.get_doc("VerityMine Settings")
+        orig_own = settings.enable_own_mining
+        orig_contract = settings.enable_contract_mining
+        try:
+            settings.enable_own_mining = 0
+            settings.enable_contract_mining = 0
+            adapt_veritymine_workspace_to_business_models(settings)
+            ws.reload()
+            mines_link = [l for l in ws.links if l.link_to == "Mine"][0]
+            self.assertEqual(int(mines_link.hidden), 1)
+        finally:
+            settings.enable_own_mining = orig_own
+            settings.enable_contract_mining = orig_contract
+            adapt_veritymine_workspace_to_business_models(settings)
+
+        # Dedicated Dashboard API check
+        dash = get_dashboard_data(company=self.company)
+        self.assertIn("gold_prices", dash)
+        self.assertIn("financials", dash)
+        self.assertIn("operations", dash)
+        self.assertIn("charts", dash)
+
+
 
 
 
