@@ -53,7 +53,7 @@ def execute(filters=None):
             op_hrs = flt(
                 frappe.db.sql(
                     """
-                    SELECT SUM(actual_hours_or_distance)
+                    SELECT SUM(operating_units)
                     FROM `tabEquipment Operation Log`
                     WHERE equipment = %s AND docstatus = 1
                     """,
@@ -63,7 +63,7 @@ def execute(filters=None):
             hire_hrs = flt(
                 frappe.db.sql(
                     """
-                    SELECT SUM(billable_qty)
+                    SELECT SUM(billable_quantity)
                     FROM `tabEquipment Hire Log`
                     WHERE equipment = %s AND docstatus = 1
                     """,
