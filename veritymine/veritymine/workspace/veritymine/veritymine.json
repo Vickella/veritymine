@@ -48,7 +48,7 @@
   { "hidden": 0, "is_query_report": 0, "label": "Mineral Settlements", "link_to": "Mineral Settlement", "link_type": "DocType", "onboard": 0, "type": "Link" },
 
   { "hidden": 0, "is_query_report": 0, "label": "Reports & Analytics", "link_count": 16, "onboard": 0, "type": "Card Break" },
-  { "hidden": 0, "is_query_report": 1, "label": "Branch and Business Unit Profitability", "link_to": "Branch and Business Unit Profitability", "link_type": "Report", "onboard": 0, "type": "Link" },
+  { "hidden": 0, "is_query_report": 1, "label": "Branch and Business Unit Profitability", "link_to": "Branch and BU Profitability", "link_type": "Report", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 1, "label": "Resource Profitability and Utilisation", "link_to": "Resource Profitability and Utilisation", "link_type": "Report", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 1, "label": "Mine Production Summary", "link_to": "Mine Production Summary", "link_type": "Report", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 1, "label": "Production by Shaft", "link_to": "Production by Shaft", "link_type": "Report", "onboard": 0, "type": "Link" },
