@@ -12,10 +12,12 @@ def execute(filters=None):
         {"label": _("Type"), "fieldname": "resource_type", "fieldtype": "Data", "width": 100},
         {"label": _("Branch"), "fieldname": "owning_branch", "fieldtype": "Link", "options": "Branch", "width": 120},
         {"label": _("Business Unit"), "fieldname": "business_unit", "fieldtype": "Link", "options": "Business Unit", "width": 120},
-        {"label": _("Availability"), "fieldname": "availability_status", "fieldtype": "Data", "width": 110},
+        {"label": _("Availability"), "fieldname": "availability_status", "fieldtype": "Data", "width": 120},
+        {"label": _("Cycles"), "fieldname": "processing_cycles", "fieldtype": "Int", "width": 75},
+        {"label": _("Operating Hrs"), "fieldname": "operating_hours", "fieldtype": "Float", "width": 100},
         {"label": _("Direct Income (GL)"), "fieldname": "direct_income", "fieldtype": "Currency", "width": 130},
         {"label": _("Direct Expense (GL)"), "fieldname": "direct_expense", "fieldtype": "Currency", "width": 130},
-        {"label": _("Net Contribution"), "fieldname": "net_contribution", "fieldtype": "Currency", "width": 130},
+        {"label": _("Net Contribution (GL)"), "fieldname": "net_contribution", "fieldtype": "Currency", "width": 140},
     ]
 
     conditions = ["1=1"]
@@ -26,10 +28,13 @@ def execute(filters=None):
     if filters.get("owning_branch"):
         conditions.append("owning_branch = %(owning_branch)s")
         values["owning_branch"] = filters["owning_branch"]
+    if filters.get("resource_type"):
+        conditions.append("resource_type = %(resource_type)s")
+        values["resource_type"] = filters["resource_type"]
 
     resources = frappe.db.sql(
         f"""
-        SELECT name, resource_name, resource_type, owning_branch, business_unit, availability_status
+        SELECT name, resource_name, resource_type, owning_branch, business_unit, availability_status, source_doctype, source_document
         FROM `tabMining Resource`
         WHERE {" AND ".join(conditions)}
         ORDER BY resource_type ASC, resource_name ASC
@@ -40,6 +45,34 @@ def execute(filters=None):
 
     has_res_col = frappe.db.has_column("GL Entry", "resource")
     for r in resources:
+        r.processing_cycles = frappe.db.count(
+            "Mineral Processing Log", {"resource": r.name, "docstatus": 1}
+        )
+        op_hrs = 0.0
+        if r.source_doctype == "Equipment Register" and r.source_document:
+            op_hrs = flt(
+                frappe.db.sql(
+                    """
+                    SELECT SUM(actual_hours_or_distance)
+                    FROM `tabEquipment Operation Log`
+                    WHERE equipment = %s AND docstatus = 1
+                    """,
+                    (r.source_document,),
+                )[0][0]
+            )
+            hire_hrs = flt(
+                frappe.db.sql(
+                    """
+                    SELECT SUM(billable_qty)
+                    FROM `tabEquipment Hire Log`
+                    WHERE equipment = %s AND docstatus = 1
+                    """,
+                    (r.source_document,),
+                )[0][0]
+            )
+            op_hrs += hire_hrs
+        r.operating_hours = op_hrs
+
         if has_res_col:
             gl = frappe.db.sql(
                 """

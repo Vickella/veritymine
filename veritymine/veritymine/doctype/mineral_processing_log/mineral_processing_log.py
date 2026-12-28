@@ -77,6 +77,8 @@ class MineralProcessingLog(Document):
         if self.ownership_mode == "Company-Owned":
             self._post_company_stock_entry()
 
+        self._sync_resource_availability()
+
     def on_cancel(self):
         if self.stock_entry:
             se = frappe.get_doc("Stock Entry", self.stock_entry)
@@ -90,6 +92,21 @@ class MineralProcessingLog(Document):
             if row.stockpile:
                 sp = frappe.get_doc("Stockpile", row.stockpile)
                 sp.add_material(row.dry_qty, row.feed_grade)
+        self._sync_resource_availability()
+
+    def _sync_resource_availability(self):
+        if not self.resource or not frappe.db.exists("Mining Resource", self.resource):
+            return
+        active_wip = frappe.db.exists(
+            "Mineral Processing Log",
+            {
+                "resource": self.resource,
+                "docstatus": 1,
+                "batch_status": "Partial / WIP Carry-Forward",
+            },
+        )
+        new_status = "Occupied / Processing" if active_wip else "Available"
+        frappe.db.set_value("Mining Resource", self.resource, "availability_status", new_status, update_modified=False)
 
     def _post_company_stock_entry(self):
         plant = frappe.get_doc("Processing Plant", self.processing_plant)

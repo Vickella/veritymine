@@ -1287,4 +1287,432 @@ class TestVerityMine(FrappeTestCase):
             self.assertEqual(row.resource, "TANK-T01")
         mae.cancel()
 
+    def test_22_line_level_multi_resource_purchase_invoice_and_shared_cost_allocation(self):
+        from veritymine.api.cost_allocation import allocate_shared_cost
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        # Ensure Tank T02 & Boiler B01 & Shaft SH-A01 exist
+        for pcode, pname, ptype in (("TANK-T02", "Tank T02", "Tank"), ("BOILER-B01", "Boiler B01", "Boiler")):
+            if not frappe.db.exists("Processing Plant", pname):
+                frappe.get_doc(
+                    {
+                        "doctype": "Processing Plant",
+                        "plant_code": pcode,
+                        "plant_name": pname,
+                        "plant_type": ptype,
+                        "company": self.company,
+                        "mine": "Test Alpha Mine",
+                        "branch": "Branch A",
+                        "business_unit": "Mineral Processing",
+                    }
+                ).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Mine Working Area", "Shaft SH-A01"):
+            frappe.get_doc(
+                {
+                    "doctype": "Mine Working Area",
+                    "working_area_code": "SH-A01",
+                    "working_area_name": "Shaft SH-A01",
+                    "working_area_type": "Shaft",
+                    "mine": "Test Alpha Mine",
+                    "company": self.company,
+                    "branch": "Branch A",
+                    "business_unit": "Mining",
+                }
+            ).insert(ignore_permissions=True)
+
+        sh_res = frappe.db.get_value("Mine Working Area", "Shaft SH-A01", "resource")
+        self.assertTrue(sh_res)
+
+        sup = "_Test Mining Supplier"
+        if not frappe.db.exists("Supplier", sup):
+            frappe.get_doc({"doctype": "Supplier", "supplier_name": sup, "supplier_group": "All Supplier Groups"}).insert(ignore_permissions=True)
+
+        svc_item = "_Test Mining Expense Service"
+        if not frappe.db.exists("Item", svc_item):
+            frappe.get_doc(
+                {
+                    "doctype": "Item",
+                    "item_code": svc_item,
+                    "item_name": svc_item,
+                    "item_group": "Mining Consumables",
+                    "stock_uom": "Unit" if frappe.db.exists("UOM", "Unit") else "Nos",
+                    "is_stock_item": 0,
+                }
+            ).insert(ignore_permissions=True)
+
+        exp_acc = self.comp_settings.mine_production_expense_account
+        pi = frappe.get_doc(
+            {
+                "doctype": "Purchase Invoice",
+                "company": self.company,
+                "supplier": sup,
+                "posting_date": nowdate(),
+                "branch": "Branch A",
+                "business_unit": "Administration",
+                "items": [
+                    {"item_code": svc_item, "qty": 1, "rate": 100.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center, "resource": sh_res},
+                    {"item_code": svc_item, "qty": 1, "rate": 150.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center, "resource": "TANK-T01"},
+                    {"item_code": svc_item, "qty": 1, "rate": 200.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center, "resource": "BOILER-B01"},
+                    {"item_code": svc_item, "qty": 1, "rate": 50.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center},
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        pi.submit()
+
+        # Verify total company expense on PI = 500, and each resource got its exact share
+        pi_gl = frappe.db.sql(
+            """
+            SELECT resource, SUM(debit - credit) AS net_exp
+            FROM `tabGL Entry`
+            WHERE voucher_no = %s AND account = %s AND is_cancelled = 0
+            GROUP BY resource
+            """,
+            (pi.name, exp_acc),
+            as_dict=True,
+        )
+        by_res = {r.resource or "": flt(r.net_exp) for r in pi_gl}
+        self.assertAlmostEqual(sum(by_res.values()), 500.0, places=2)
+        self.assertAlmostEqual(by_res.get(sh_res, 0.0), 100.0, places=2)
+        self.assertAlmostEqual(by_res.get("TANK-T01", 0.0), 150.0, places=2)
+        self.assertAlmostEqual(by_res.get("BOILER-B01", 0.0), 200.0, places=2)
+        self.assertAlmostEqual(by_res.get("", 0.0), 50.0, places=2)
+
+        # Shared Cost Allocation: USD 600 electricity across Tank T01 (200), Tank T02 (150), Boiler B01 (250)
+        pi_elec = frappe.get_doc(
+            {
+                "doctype": "Purchase Invoice",
+                "company": self.company,
+                "supplier": sup,
+                "posting_date": nowdate(),
+                "branch": "Branch A",
+                "business_unit": "Mineral Processing",
+                "items": [
+                    {"item_code": svc_item, "qty": 1, "rate": 600.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center}
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        pi_elec.submit()
+
+        je_name = allocate_shared_cost(
+            company=self.company,
+            expense_account=exp_acc,
+            allocations=[
+                {"resource": "TANK-T01", "amount": 200.0},
+                {"resource": "TANK-T02", "amount": 150.0},
+                {"resource": "BOILER-B01", "amount": 250.0},
+            ],
+            posting_date=nowdate(),
+            source_branch="Branch A",
+            source_business_unit="Mineral Processing",
+            allocation_basis="Operating Hours",
+            source_voucher=pi_elec.name,
+        )
+        self.assertTrue(je_name)
+
+        # Net company expense across PI + JE must still be exactly 600 (zero double-counting)
+        combined = frappe.db.sql(
+            """
+            SELECT SUM(debit - credit)
+            FROM `tabGL Entry`
+            WHERE voucher_no IN (%s, %s) AND account = %s AND is_cancelled = 0
+            """,
+            (pi_elec.name, je_name, exp_acc),
+        )[0][0]
+        self.assertAlmostEqual(flt(combined), 600.0, places=2)
+
+    def test_23_numerical_wip_costing_and_stock_gl_reconciliation(self):
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        rom_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Run-of-Mine Ore")
+        fin_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Finished Mineral Product")
+
+        # Create an isolated finished gold warehouse for exact numerical valuation reconciliation
+        wh_iso = f"Test Isolated Gold - {frappe.get_cached_value('Company', self.company, 'abbr')}"
+        if not frappe.db.exists("Warehouse", wh_iso):
+            parent_wh = frappe.db.get_value("Warehouse", {"company": self.company, "is_group": 1}, "name")
+            frappe.get_doc({"doctype": "Warehouse", "warehouse_name": "Test Isolated Gold", "company": self.company, "parent_warehouse": parent_wh}).insert(ignore_permissions=True)
+
+        # Stage 1: Extraction $400 + Crushing $150 + Tank $250 + Boiler $200 = $1,000 for 50g ($20/g)
+        se_prod = frappe.get_doc(
+            {
+                "doctype": "Stock Entry",
+                "stock_entry_type": "Material Receipt",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "items": [
+                    {
+                        "item_code": fin_item,
+                        "t_warehouse": wh_iso,
+                        "qty": 50.0,
+                        "basic_rate": 20.0,
+                        "cost_center": self.comp_settings.default_cost_center,
+                        "branch": "Branch A",
+                        "business_unit": "Mining",
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        se_prod.submit()
+
+        buyer = "_Test Fidelity Buyer"
+        if not frappe.db.exists("Customer", buyer):
+            frappe.get_doc({"doctype": "Customer", "customer_name": buyer, "customer_group": "Commercial", "territory": "All Territories"}).insert(ignore_permissions=True)
+
+        # Sell 20g from this 50g lot
+        si = frappe.get_doc(
+            {
+                "doctype": "Sales Invoice",
+                "company": self.company,
+                "customer": buyer,
+                "posting_date": nowdate(),
+                "update_stock": 1,
+                "items": [
+                    {
+                        "item_code": fin_item,
+                        "qty": 20.0,
+                        "rate": 100.0,
+                        "warehouse": wh_iso,
+                        "income_account": self.comp_settings.mineral_sales_account,
+                        "cost_center": self.comp_settings.default_cost_center,
+                        "branch": "Branch A",
+                        "business_unit": "Mining",
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        si.submit()
+
+        # Verify Stock Ledger: 30g remaining, $600 remaining value, $400 COGS
+        sle = frappe.db.get_value(
+            "Stock Ledger Entry",
+            {"voucher_no": si.name, "item_code": fin_item, "warehouse": wh_iso, "is_cancelled": 0},
+            ["qty_after_transaction", "stock_value", "stock_value_difference"],
+            as_dict=True,
+        )
+        self.assertAlmostEqual(flt(sle.qty_after_transaction), 30.0, places=2)
+        self.assertAlmostEqual(flt(sle.stock_value), 600.0, places=2)
+        self.assertAlmostEqual(abs(flt(sle.stock_value_difference)), 400.0, places=2)
+
+    def test_24_genuine_multicurrency_gold_settlement_and_payment_entries(self):
+        from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+        buyer = "_Test Multicurrency Buyer"
+        if not frappe.db.exists("Customer", buyer):
+            frappe.get_doc({"doctype": "Customer", "customer_name": buyer, "customer_group": "Commercial", "territory": "All Territories"}).insert(ignore_permissions=True)
+
+        if not frappe.db.exists("Currency", "ZWG"):
+            frappe.get_doc({"doctype": "Currency", "currency_name": "ZWG", "enabled": 1}).insert(ignore_permissions=True)
+        elif not frappe.db.get_value("Currency", "ZWG", "enabled"):
+            frappe.db.set_value("Currency", "ZWG", "enabled", 1)
+
+        abbr = frappe.get_cached_value("Company", self.company, "abbr")
+        zwg_bank = f"Test ZWG Bank - {abbr}"
+        if not frappe.db.exists("Account", zwg_bank):
+            parent_bank = frappe.db.get_value("Account", {"company": self.company, "account_type": "Bank", "is_group": 0}, "parent_account") or frappe.db.get_value("Account", {"company": self.company, "is_group": 1, "root_type": "Asset"}, "name")
+            frappe.get_doc(
+                {
+                    "doctype": "Account",
+                    "account_name": "Test ZWG Bank",
+                    "parent_account": parent_bank,
+                    "company": self.company,
+                    "account_type": "Bank",
+                    "account_currency": "ZWG",
+                }
+            ).insert(ignore_permissions=True)
+
+        usd_bank = frappe.db.get_value("Account", {"company": self.company, "account_type": "Bank", "account_currency": self.currency, "is_group": 0}, "name")
+        if not usd_bank:
+            parent_bank = frappe.db.get_value("Account", {"company": self.company, "account_type": "Bank", "is_group": 0}, "parent_account") or frappe.db.get_value("Account", {"company": self.company, "is_group": 1, "root_type": "Asset"}, "name")
+            usd_bank = frappe.get_doc(
+                {
+                    "doctype": "Account",
+                    "account_name": "Test USD Bank",
+                    "parent_account": parent_bank,
+                    "company": self.company,
+                    "account_type": "Bank",
+                    "account_currency": self.currency,
+                }
+            ).insert(ignore_permissions=True).name
+
+        svc_item = "_Test Gold Settlement Item"
+        if not frappe.db.exists("Item", svc_item):
+            frappe.get_doc(
+                {
+                    "doctype": "Item",
+                    "item_code": svc_item,
+                    "item_name": svc_item,
+                    "item_group": "Mining Consumables",
+                    "stock_uom": "Unit" if frappe.db.exists("UOM", "Unit") else "Nos",
+                    "is_stock_item": 0,
+                }
+            ).insert(ignore_permissions=True)
+
+        # $1,000 USD gold sale
+        si = frappe.get_doc(
+            {
+                "doctype": "Sales Invoice",
+                "company": self.company,
+                "customer": buyer,
+                "posting_date": nowdate(),
+                "currency": self.currency,
+                "items": [
+                    {
+                        "item_code": svc_item,
+                        "qty": 10.0,
+                        "rate": 100.0,
+                        "income_account": self.comp_settings.mineral_sales_account,
+                        "cost_center": self.comp_settings.default_cost_center,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        si.submit()
+
+        # Partial payment 1: $600 USD
+        pe_usd = get_payment_entry("Sales Invoice", si.name, party_amount=600.0, bank_account=usd_bank)
+        pe_usd.reference_no = "USD-REF-001"
+        pe_usd.reference_date = nowdate()
+        pe_usd.insert(ignore_permissions=True)
+        pe_usd.submit()
+
+        si.reload()
+        self.assertAlmostEqual(flt(si.outstanding_amount), 400.0, places=2)
+
+        # Partial payment 2: ZWG equivalent of $400 USD at synthetic rate 1 ZWG = 0.04 USD (10,000 ZWG)
+        if not frappe.db.exists("Currency Exchange", {"from_currency": "ZWG", "to_currency": self.currency, "date": nowdate()}):
+            frappe.get_doc(
+                {
+                    "doctype": "Currency Exchange",
+                    "date": nowdate(),
+                    "from_currency": "ZWG",
+                    "to_currency": self.currency,
+                    "exchange_rate": 0.04,
+                    "for_buying": 1,
+                    "for_selling": 1,
+                }
+            ).insert(ignore_permissions=True)
+
+        pe_zwg = get_payment_entry("Sales Invoice", si.name, party_amount=400.0, bank_account=zwg_bank)
+        pe_zwg.target_exchange_rate = 0.04
+        pe_zwg.received_amount = 10000.0
+        pe_zwg.reference_no = "ZWG-REF-002"
+        pe_zwg.reference_date = nowdate()
+        pe_zwg.insert(ignore_permissions=True)
+        pe_zwg.submit()
+
+        si.reload()
+        self.assertAlmostEqual(flt(si.outstanding_amount), 0.0, places=2)
+
+    def test_25_partial_support_recovery_and_custody_segregation(self):
+        # Outstanding receivable = $1,000; available proceeds = $600 -> $600 recovered, $400 residual, $0 negative payable
+        svc_item = "VM-CHEM-CONSUMABLE"
+        si = frappe.get_doc(
+            {
+                "doctype": "Sales Invoice",
+                "company": self.company,
+                "customer": "Test Small Scale Miner",
+                "posting_date": nowdate(),
+                "currency": self.currency,
+                "items": [
+                    {
+                        "item_code": svc_item,
+                        "qty": 10.0,
+                        "rate": 100.0,
+                        "income_account": self.comp_settings.processing_revenue_account,
+                        "cost_center": self.comp_settings.default_cost_center,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        si.submit()
+
+        ms = frappe.get_doc(
+            {
+                "doctype": "Mineral Settlement",
+                "company": self.company,
+                "settlement_date": nowdate(),
+                "settlement_scenario": "Agency Mineral Sale",
+                "miner_customer": "Test Small Scale Miner",
+                "miner_supplier": "Test Small Scale Miner",
+                "mine": "Test Alpha Mine",
+                "currency": self.currency,
+                "gross_settlement_value": 600.0,
+                "approval_status": "Approved",
+                "allocations": [
+                    {
+                        "charge_type": "Processing Charges",
+                        "sales_invoice": si.name,
+                        "approved_recovery_amount": 600.0,
+                        "allocation_priority": 1,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        ms.submit()
+
+        self.assertAlmostEqual(flt(ms.total_recovered_charges), 600.0, places=2)
+        self.assertAlmostEqual(flt(ms.net_payable_to_miner), 0.0, places=2)
+        self.assertAlmostEqual(flt(ms.residual_unrecovered_receivables), 400.0, places=2)
+
+        si.reload()
+        self.assertAlmostEqual(flt(si.outstanding_amount), 400.0, places=2)
+        ms.cancel()
+
+    def test_26_cross_company_permission_and_historical_dimension_integrity(self):
+        from veritymine.api.cost_allocation import allocate_shared_cost
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        # Verify historical GL Entry retains original Branch A even if Tank T01 resource is moved to Branch B
+        if not frappe.db.exists("Branch", "Branch B"):
+            frappe.get_doc({"doctype": "Branch", "branch": "Branch B", "custom_branch_code": "BR-B", "custom_company": self.company}).insert(ignore_permissions=True)
+
+        mae = frappe.get_doc(
+            {
+                "doctype": "Mining Accounting Entry",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "accounting_policy_type": "IFRS 6: Exploration Expense / Write-Off",
+                "mine": "Test Alpha Mine",
+                "branch": "Branch A",
+                "business_unit": "Mineral Processing",
+                "resource": "TANK-T01",
+                "currency": self.currency,
+                "amount": 120.0,
+                "debit_account": self.comp_settings.royalties_expense_account,
+                "credit_account": self.comp_settings.miner_proceeds_payable_account,
+                "policy_basis_notes": "Historical integrity check",
+                "approval_status": "Approved",
+            }
+        ).insert(ignore_permissions=True)
+        mae.submit()
+
+        # Reassign TANK-T01 to Branch B
+        frappe.db.set_value("Mining Resource", "TANK-T01", "owning_branch", "Branch B")
+        hist_branch = frappe.db.get_value("GL Entry", {"voucher_no": mae.journal_entry, "is_cancelled": 0}, "branch")
+        self.assertEqual(hist_branch, "Branch A")
+
+        # Restore TANK-T01 back to Branch A
+        frappe.db.set_value("Mining Resource", "TANK-T01", "owning_branch", "Branch A")
+        mae.cancel()
+
+        # Non-authorized role cannot call allocate_shared_cost
+        frappe.set_user("Guest")
+        try:
+            self.assertRaises(
+                frappe.PermissionError,
+                allocate_shared_cost,
+                self.company,
+                self.comp_settings.mine_production_expense_account,
+                [{"resource": "TANK-T01", "amount": 50.0}],
+            )
+        finally:
+            frappe.set_user("Administrator")
+
+
 

@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from veritymine.utils.dimensions import propagate_native_mining_dimensions
 from veritymine.utils.security import validate_mine_hierarchy
 
 
@@ -14,13 +15,15 @@ def validate_mining_project(doc, method=None):
 
 
 def validate_mining_stock_entry(doc, method=None):
-    mine = getattr(doc, "custom_mine", None)
+    propagate_native_mining_dimensions(doc)
+    mine = getattr(doc, "custom_mine", None) or getattr(doc, "mine", None)
     if mine:
         validate_mine_hierarchy(company=doc.company, mine=mine, project=doc.project)
 
 
 def validate_mining_sales_invoice(doc, method=None):
-    mine = getattr(doc, "custom_mine", None)
+    propagate_native_mining_dimensions(doc)
+    mine = getattr(doc, "custom_mine", None) or getattr(doc, "mine", None)
     if mine:
         validate_mine_hierarchy(company=doc.company, mine=mine, project=doc.project)
 
@@ -44,9 +47,18 @@ def on_cancel_mining_sales_invoice(doc, method=None):
 
 
 def validate_mining_purchase_invoice(doc, method=None):
-    mine = getattr(doc, "custom_mine", None)
+    propagate_native_mining_dimensions(doc)
+    mine = getattr(doc, "custom_mine", None) or getattr(doc, "mine", None)
     if mine:
         validate_mine_hierarchy(company=doc.company, mine=mine, project=doc.project)
+
+
+def validate_native_mining_dimensions(doc, method=None):
+    """Generic validate hook for ERPNext transactions & Asset docs to propagate dimensions."""
+    propagate_native_mining_dimensions(doc)
+    mine = getattr(doc, "custom_mine", None) or getattr(doc, "mine", None)
+    if mine and getattr(doc, "company", None):
+        validate_mine_hierarchy(company=doc.company, mine=mine, project=getattr(doc, "project", None))
 
 
 def validate_mining_quality_inspection(doc, method=None):

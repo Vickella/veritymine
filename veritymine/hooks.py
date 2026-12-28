@@ -32,6 +32,39 @@ doc_events = {
     "Purchase Invoice": {
         "validate": "veritymine.api.validators.validate_mining_purchase_invoice",
     },
+    "Purchase Order": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Purchase Receipt": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Sales Order": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Delivery Note": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "POS Invoice": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Material Request": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Journal Entry": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Payment Entry": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Asset": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Asset Movement": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
+    "Asset Repair": {
+        "validate": "veritymine.api.validators.validate_native_mining_dimensions",
+    },
     "Quality Inspection": {
         "validate": "veritymine.api.validators.validate_mining_quality_inspection",
     },

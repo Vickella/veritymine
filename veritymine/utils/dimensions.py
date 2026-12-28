@@ -88,3 +88,74 @@ def apply_dimensions_to_target(target_doc, source_doc=None, overrides=None):
             for dim, val in vals.items():
                 if hasattr(row, dim) and not row.get(dim):
                     row.set(dim, val)
+
+
+def _resolve_from_resource(resource_name):
+    if not resource_name or not frappe.db.exists("Mining Resource", resource_name):
+        return {}
+    rvals = frappe.db.get_value(
+        "Mining Resource", resource_name, ["mine", "owning_branch", "business_unit"], as_dict=True
+    ) or {}
+    return {
+        "mine": rvals.get("mine"),
+        "branch": rvals.get("owning_branch"),
+        "business_unit": rvals.get("business_unit"),
+    }
+
+
+def _resolve_from_mine(mine_name):
+    if not mine_name or not frappe.db.exists("Mine", mine_name):
+        return {}
+    return frappe.db.get_value("Mine", mine_name, ["branch", "business_unit"], as_dict=True) or {}
+
+
+def propagate_native_mining_dimensions(doc):
+    """Inherit and propagate Branch, Business Unit, Mine, and Resource on native ERPNext documents.
+
+    Preserves line-level dimensions (e.g. a multi-resource Purchase Invoice) while filling
+    missing dimensions from each row's Resource/Mine first, then from the document header.
+    """
+    # 1. Header inheritance
+    hdr_res = doc.get("resource")
+    if hdr_res:
+        for dim, val in _resolve_from_resource(hdr_res).items():
+            if val and hasattr(doc, dim) and not doc.get(dim):
+                doc.set(dim, val)
+            if dim == "mine" and val and hasattr(doc, "custom_mine") and not doc.get("custom_mine"):
+                doc.set("custom_mine", val)
+
+    hdr_mine = doc.get("mine") or doc.get("custom_mine")
+    if hdr_mine:
+        if hasattr(doc, "mine") and not doc.get("mine"):
+            doc.set("mine", hdr_mine)
+        if hasattr(doc, "custom_mine") and not doc.get("custom_mine"):
+            doc.set("custom_mine", hdr_mine)
+        for dim, val in _resolve_from_mine(hdr_mine).items():
+            if val and hasattr(doc, dim) and not doc.get(dim):
+                doc.set(dim, val)
+
+    # 2. Line-level inheritance & fallback to header
+    hdr_vals = {
+        "branch": doc.get("branch"),
+        "business_unit": doc.get("business_unit"),
+        "mine": doc.get("mine") or doc.get("custom_mine"),
+        "resource": doc.get("resource"),
+    }
+
+    for child_table in ("items", "accounts", "assets"):
+        rows = doc.get(child_table) or []
+        for row in rows:
+            row_res = row.get("resource")
+            if row_res:
+                for dim, val in _resolve_from_resource(row_res).items():
+                    if val and hasattr(row, dim) and not row.get(dim):
+                        row.set(dim, val)
+            row_mine = row.get("mine")
+            if row_mine:
+                for dim, val in _resolve_from_mine(row_mine).items():
+                    if val and hasattr(row, dim) and not row.get(dim):
+                        row.set(dim, val)
+            for dim, val in hdr_vals.items():
+                if val and hasattr(row, dim) and not row.get(dim):
+                    row.set(dim, val)
+

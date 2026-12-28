@@ -11,6 +11,16 @@ frappe.ui.form.on("Mining Support Agreement", {
                     },
                 });
             }, __("Actions"));
+            frm.add_custom_button(__("Settle Miner Account"), () => {
+                frappe.new_doc("Mineral Settlement", {
+                    company: frm.doc.company,
+                    support_agreement: frm.doc.name,
+                    miner_customer: frm.doc.customer,
+                    miner_supplier: frm.doc.supplier,
+                    mine: frm.doc.mine,
+                    currency: frm.doc.currency,
+                });
+            }, __("Create"));
         }
     },
 });
