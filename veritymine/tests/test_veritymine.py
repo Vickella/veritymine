@@ -1714,5 +1714,251 @@ class TestVerityMine(FrappeTestCase):
         finally:
             frappe.set_user("Administrator")
 
+    def test_27_e2e_actual_cost_flow_from_expenses_to_cogs(self):
+        """Section 9.1: Actual stage-by-stage cost accumulation:
+        Extraction ($400) -> Crusher ($150) -> Tank ($250) -> Boiler ($200) = $1,000 for 50g ($20/g).
+        Sell 20g -> COGS = $400, Remaining 30g = $600.
+        """
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+        for pcode, pname, ptype in (("CRUSH-C01", "Crusher C01", "Crusher"), ("BOILER-B01", "Boiler B01", "Boiler")):
+            if not frappe.db.exists("Processing Plant", pname):
+                frappe.get_doc(
+                    {
+                        "doctype": "Processing Plant",
+                        "plant_code": pcode,
+                        "plant_name": pname,
+                        "plant_type": ptype,
+                        "company": self.company,
+                        "mine": "Test Alpha Mine",
+                        "branch": "Branch A",
+                        "business_unit": "Mineral Processing",
+                    }
+                ).insert(ignore_permissions=True)
+
+        from veritymine.veritymine.doctype.mineral.mineral import activate_mineral_items
+
+        activate_mineral_items("Gold", ["Run-of-Mine Ore", "Crushed Ore", "Intermediate Material", "Finished Mineral Product"])
+        gold = frappe.get_doc("Mineral", "Gold")
+        rom_item = gold.get_item_for_classification("Run-of-Mine Ore")
+        crushed_item = gold.get_item_for_classification("Crushed Ore")
+        inter_item = gold.get_item_for_classification("Intermediate Material")
+        fin_item = gold.get_item_for_classification("Finished Mineral Product")
+
+        abbr = frappe.get_cached_value("Company", self.company, "abbr")
+        parent_wh = frappe.db.get_value("Warehouse", {"company": self.company, "is_group": 1}, "name")
+        iso_whs = {}
+        for key, label in (("ore", "P5 Ore"), ("wip", "P5 WIP"), ("fin", "P5 Fin")):
+            wname = f"{label} - {abbr}"
+            if not frappe.db.exists("Warehouse", wname):
+                frappe.get_doc({"doctype": "Warehouse", "warehouse_name": label, "company": self.company, "parent_warehouse": parent_wh}).insert(ignore_permissions=True)
+            iso_whs[key] = wname
+
+        # Stage 0: Extraction ($400 for 10t ROM @ $40/t)
+        se_ext = frappe.get_doc(
+            {
+                "doctype": "Stock Entry",
+                "stock_entry_type": "Material Receipt",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "items": [{"item_code": rom_item, "t_warehouse": iso_whs["ore"], "qty": 10.0, "basic_rate": 40.0, "cost_center": self.comp_settings.default_cost_center}],
+            }
+        ).insert(ignore_permissions=True)
+        se_ext.submit()
+
+        # Stage 1: Crushing ($150 stage cost -> $550 total WIP)
+        p_crush = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Crusher C01",
+                "resource": "CRUSH-C01",
+                "processing_stage": "Crushing",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Completed",
+                "equipment_cost": 150.0,
+                "inputs": [{"item_code": rom_item, "warehouse": iso_whs["ore"], "input_qty": 10.0}],
+                "outputs": [{"output_type": "Intermediate / WIP", "item_code": crushed_item, "warehouse": iso_whs["wip"], "output_qty": 10.0}],
+            }
+        ).insert(ignore_permissions=True)
+        p_crush.submit()
+        p_crush.reload()
+
+        # Stage 2: Tank Leaching ($250 stage cost -> $800 total WIP)
+        p_tank = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Tank T01",
+                "resource": "TANK-T01",
+                "processing_stage": "Tank Leaching",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Completed",
+                "consumables_cost": 150.0,
+                "equipment_cost": 100.0,
+                "inputs": [{"item_code": crushed_item, "warehouse": iso_whs["wip"], "batch_no": p_crush.outputs[0].batch_no, "input_qty": 10.0}],
+                "outputs": [{"output_type": "Intermediate / WIP", "item_code": inter_item, "warehouse": iso_whs["wip"], "output_qty": 10.0}],
+            }
+        ).insert(ignore_permissions=True)
+        p_tank.submit()
+        p_tank.reload()
+
+        # Stage 3: Boiler Recovery ($200 stage cost -> $1,000 total for 50g Finished Gold = $20/g)
+        p_boiler = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Boiler B01",
+                "resource": "BOILER-B01",
+                "processing_stage": "Smelting",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Completed",
+                "fuel_cost": 120.0,
+                "labour_cost": 80.0,
+                "inputs": [{"item_code": inter_item, "warehouse": iso_whs["wip"], "batch_no": p_tank.outputs[0].batch_no, "input_qty": 10.0}],
+                "outputs": [{"output_type": "Primary Product", "item_code": fin_item, "warehouse": iso_whs["fin"], "output_qty": 50.0}],
+            }
+        ).insert(ignore_permissions=True)
+        p_boiler.submit()
+        p_boiler.reload()
+
+        fin_batch = p_boiler.outputs[0].batch_no
+        sle_in = frappe.db.get_value(
+            "Stock Ledger Entry",
+            {"voucher_no": p_boiler.stock_entry, "item_code": fin_item, "warehouse": iso_whs["fin"], "is_cancelled": 0},
+            ["qty_after_transaction", "stock_value", "valuation_rate"],
+            as_dict=True,
+        )
+        self.assertAlmostEqual(flt(sle_in.qty_after_transaction), 50.0, places=2)
+        self.assertAlmostEqual(flt(sle_in.stock_value), 1000.0, places=2)
+        self.assertAlmostEqual(flt(sle_in.valuation_rate), 20.0, places=2)
+
+        # Sell 20g -> COGS = $400, Remaining 30g = $600
+        buyer = "_Test Fidelity Buyer"
+        if not frappe.db.exists("Customer", buyer):
+            frappe.get_doc({"doctype": "Customer", "customer_name": buyer, "customer_group": "Commercial", "territory": "All Territories"}).insert(ignore_permissions=True)
+
+        si = frappe.get_doc(
+            {
+                "doctype": "Sales Invoice",
+                "company": self.company,
+                "customer": buyer,
+                "posting_date": nowdate(),
+                "update_stock": 1,
+                "items": [
+                    {
+                        "item_code": fin_item,
+                        "qty": 20.0,
+                        "rate": 100.0,
+                        "warehouse": iso_whs["fin"],
+                        "batch_no": fin_batch,
+                        "use_serial_batch_fields": 1,
+                        "income_account": self.comp_settings.mineral_sales_account,
+                        "cost_center": self.comp_settings.default_cost_center,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        si.submit()
+
+        sle_out = frappe.db.get_value(
+            "Stock Ledger Entry",
+            {"voucher_no": si.name, "item_code": fin_item, "warehouse": iso_whs["fin"], "is_cancelled": 0},
+            ["qty_after_transaction", "stock_value", "stock_value_difference"],
+            as_dict=True,
+        )
+        self.assertAlmostEqual(flt(sle_out.qty_after_transaction), 30.0, places=2)
+        self.assertAlmostEqual(flt(sle_out.stock_value), 600.0, places=2)
+        self.assertAlmostEqual(abs(flt(sle_out.stock_value_difference)), 400.0, places=2)
+
+    def test_28_individual_roles_and_negative_security(self):
+        from veritymine.api.cost_allocation import allocate_shared_cost
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        # 1. Shared Cost Allocation guardrails: prevent duplicate allocation and over-allocation
+        sup = "_Test Mining Supplier"
+        if not frappe.db.exists("Supplier", sup):
+            frappe.get_doc({"doctype": "Supplier", "supplier_name": sup, "supplier_group": "All Supplier Groups"}).insert(ignore_permissions=True)
+        svc_item = "_Test Mining Expense Service"
+        if not frappe.db.exists("Item", svc_item):
+            frappe.get_doc({"doctype": "Item", "item_code": svc_item, "item_name": svc_item, "item_group": "Mining Consumables", "stock_uom": "Unit" if frappe.db.exists("UOM", "Unit") else "Nos", "is_stock_item": 0}).insert(ignore_permissions=True)
+
+        exp_acc = self.comp_settings.mine_production_expense_account
+        pi = frappe.get_doc(
+            {
+                "doctype": "Purchase Invoice",
+                "company": self.company,
+                "supplier": sup,
+                "posting_date": nowdate(),
+                "items": [{"item_code": svc_item, "qty": 1, "rate": 100.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center}],
+            }
+        ).insert(ignore_permissions=True)
+        pi.submit()
+
+        # Over-allocation (> $100) must fail
+        self.assertRaises(
+            frappe.ValidationError,
+            allocate_shared_cost,
+            self.company,
+            exp_acc,
+            [{"resource": "TANK-T01", "amount": 150.0}],
+            source_voucher=pi.name,
+        )
+
+        # Valid allocation ($100) succeeds, then duplicate allocation of same PI must fail
+        je_name = allocate_shared_cost(
+            self.company,
+            exp_acc,
+            [{"resource": "TANK-T01", "amount": 100.0}],
+            source_voucher=pi.name,
+        )
+        self.assertTrue(je_name)
+        self.assertRaises(
+            frappe.ValidationError,
+            allocate_shared_cost,
+            self.company,
+            exp_acc,
+            [{"resource": "TANK-T01", "amount": 100.0}],
+            source_voucher=pi.name,
+        )
+
+        # 2. Individual role negative permissions: Mining Viewer cannot create Production Log or allocate costs
+        viewer_email = "_test_mining_viewer@veritycore.co.zw"
+        if not frappe.db.exists("User", viewer_email):
+            frappe.get_doc(
+                {
+                    "doctype": "User",
+                    "email": viewer_email,
+                    "first_name": "Test Mining Viewer",
+                    "enabled": 1,
+                    "send_welcome_email": 0,
+                    "roles": [{"role": "Mining Viewer"}],
+                }
+            ).insert(ignore_permissions=True)
+
+        frappe.set_user(viewer_email)
+        try:
+            self.assertTrue(frappe.has_permission("Mining Resource", "read"))
+            self.assertFalse(frappe.has_permission("Mine Production Log", "create"))
+            self.assertFalse(frappe.has_permission("Mineral Settlement", "create"))
+            self.assertRaises(
+                frappe.PermissionError,
+                allocate_shared_cost,
+                self.company,
+                exp_acc,
+                [{"resource": "TANK-T01", "amount": 10.0}],
+            )
+        finally:
+            frappe.set_user("Administrator")
+
+
 
 

@@ -1,0 +1,4 @@
+plant_name,plant_code,plant_type,company,mine,branch,business_unit,capacity,capacity_uom
+Tank T01,TANK-T01,Tank,VerityMine Operations,Alpha Mine,Branch A,Mineral Processing,50,Tonne
+Boiler B01,BOILER-B01,Boiler,VerityMine Operations,Alpha Mine,Branch A,Mineral Processing,20,Tonne
+Crusher C01,CRUSH-C01,Crusher,VerityMine Operations,Alpha Mine,Branch A,Mineral Processing,30,Tonne

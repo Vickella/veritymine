@@ -105,6 +105,8 @@ def create_mining_stock_entry(
             item_row.use_serial_batch_fields = 1
         if row.get("basic_rate") is not None:
             item_row.basic_rate = flt(row["basic_rate"])
+        if row.get("is_finished_item"):
+            item_row.is_finished_item = 1
         if row.get("allow_zero_valuation_rate"):
             item_row.allow_zero_valuation_rate = 1
         item_row.cost_center = row.get("cost_center") or cost_center

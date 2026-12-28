@@ -1,0 +1,2 @@
+agreement_number,company,customer,supplier,mine,currency,approved_support_limit,recovery_method,approval_status
+MSA-SAMPLE-001,VerityMine Operations,Sample Miner Ltd,Sample Miner Ltd,Alpha Mine,USD,5000.00,Deduct from Mineral Proceeds,Approved

@@ -42,6 +42,34 @@ def allocate_shared_cost(
     if acc_company != company:
         frappe.throw(_("Expense Account {0} does not belong to Company {1}.").format(expense_account, company))
 
+    source_limit = None
+    if source_voucher:
+        # Prevent repeated allocation of the same source voucher
+        already = frappe.db.sql(
+            """
+            SELECT name FROM `tabJournal Entry`
+            WHERE company = %s AND docstatus = 1 AND user_remark LIKE %s
+            LIMIT 1
+            """,
+            (company, f"%Source: {source_voucher}%"),
+        )
+        if already:
+            frappe.throw(
+                _("Source voucher {0} has already been allocated in Journal Entry {1}. Cancel that entry before re-allocating.").format(
+                    source_voucher, already[0][0]
+                )
+            )
+        for src_dt in ("Purchase Invoice", "Journal Entry"):
+            if frappe.db.exists(src_dt, source_voucher):
+                src = frappe.db.get_value(src_dt, source_voucher, ["company", "docstatus"], as_dict=True)
+                if src.company != company:
+                    frappe.throw(_("Source voucher {0} belongs to {1}, not {2}.").format(source_voucher, src.company, company))
+                if src.docstatus != 1:
+                    frappe.throw(_("Source voucher {0} must be submitted before allocation.").format(source_voucher))
+                if src_dt == "Purchase Invoice":
+                    source_limit = flt(frappe.db.get_value("Purchase Invoice", source_voucher, "base_net_total"))
+                break
+
     je = frappe.new_doc("Journal Entry")
     je.voucher_type = "Journal Entry"
     je.company = company
@@ -81,6 +109,13 @@ def allocate_shared_cost(
         }
         je.append("accounts", line)
         total_allocated += amt
+
+    if source_limit is not None and total_allocated > source_limit + 0.01:
+        frappe.throw(
+            _("Total allocated amount ({0}) exceeds source voucher {1} net total ({2}).").format(
+                total_allocated, source_voucher, source_limit
+            )
+        )
 
     # Credit the unallocated source dimension so net company expense is never doubled
     credit_line = {

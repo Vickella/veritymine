@@ -1,0 +1,3 @@
+item_code,warehouse,qty,valuation_rate,branch,business_unit
+CYANIDE-20L,Branch A Equipment and Chemicals - VMO,10,120.00,Branch A,Mining Supplies
+DIESEL-BULK,Branch A Equipment and Chemicals - VMO,500,1.45,Branch A,Mining Supplies

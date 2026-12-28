@@ -146,13 +146,15 @@ class MineralProcessingLog(Document):
             )
             if not row.batch_no and batch_no:
                 row.db_set("batch_no", batch_no)
+            is_primary = row.output_type in ("Primary Product", "Intermediate / WIP")
             se_items.append(
                 {
                     "item_code": row.item_code,
                     "qty": flt(row.output_qty),
                     "t_warehouse": t_wh,
                     "batch_no": batch_no,
-                    "allow_zero_valuation_rate": 1,
+                    "is_finished_item": 1 if is_primary else 0,
+                    "allow_zero_valuation_rate": 0 if is_primary else 1,
                     "cost_center": cost_center,
                 }
             )
