@@ -8,12 +8,12 @@
   "naming_series",
   "plan_title",
   "company",
-  "column_break_1",
   "mine",
+  "column_break_1",
   "project",
   "working_area",
-  "column_break_2",
   "mineral",
+  "column_break_2",
   "period_start",
   "period_end",
   "status",
@@ -21,12 +21,12 @@
   "target_ore_tonnes",
   "estimated_grade",
   "expected_recoverable_mineral",
-  "column_break_tgt_1",
   "target_waste_tonnes",
+  "column_break_tgt_1",
   "planned_labour_hours",
   "planned_equipment_hours",
-  "column_break_tgt_2",
   "planned_expenditure",
+  "column_break_tgt_2",
   "currency",
   "actual_ore_tonnes",
   "variance_tonnes",
@@ -58,16 +58,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "mine",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mine",
    "options": "Mine",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "project",
@@ -82,16 +82,16 @@
    "options": "Mine Working Area"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "mineral",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mineral",
    "options": "Mineral",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "period_start",
@@ -135,13 +135,13 @@
    "label": "Expected Recoverable Mineral"
   },
   {
-   "fieldname": "column_break_tgt_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "target_waste_tonnes",
    "fieldtype": "Float",
    "label": "Target Waste Movement (Tonnes)"
+  },
+  {
+   "fieldname": "column_break_tgt_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "planned_labour_hours",
@@ -154,14 +154,14 @@
    "label": "Planned Equipment Hours"
   },
   {
-   "fieldname": "column_break_tgt_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "planned_expenditure",
    "fieldtype": "Currency",
    "label": "Planned Expenditure",
    "options": "currency"
+  },
+  {
+   "fieldname": "column_break_tgt_2",
+   "fieldtype": "Column Break"
   },
   {
    "fetch_from": "company.default_currency",
@@ -238,6 +238,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "plan_title"
+ "title_field": "plan_title",
+ "show_title_field_in_link": 1
 }
-

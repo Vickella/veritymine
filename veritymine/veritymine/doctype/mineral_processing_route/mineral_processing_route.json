@@ -8,8 +8,8 @@
   "route_name",
   "route_code",
   "company",
-  "column_break_1",
   "mineral",
+  "column_break_1",
   "default_plant",
   "version_no",
   "is_active",
@@ -42,16 +42,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "mineral",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mineral",
    "options": "Mineral",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "default_plant",
@@ -132,6 +132,6 @@
  "sort_field": "route_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "route_name"
+ "title_field": "route_name",
+ "show_title_field_in_link": 1
 }
-

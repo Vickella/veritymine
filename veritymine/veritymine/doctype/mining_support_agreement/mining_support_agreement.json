@@ -8,13 +8,13 @@
   "naming_series",
   "agreement_title",
   "company",
-  "column_break_1",
   "customer",
+  "column_break_1",
   "supplier",
   "mine",
   "project",
-  "column_break_2",
   "primary_mineral",
+  "column_break_2",
   "commencement_date",
   "expiry_date",
   "status",
@@ -65,16 +65,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Miner (Customer)",
    "options": "Customer",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "supplier",
@@ -95,14 +95,14 @@
    "options": "Project"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "primary_mineral",
    "fieldtype": "Link",
    "label": "Primary Mineral",
    "options": "Mineral"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "commencement_date",
@@ -308,5 +308,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "agreement_title",
+ "show_title_field_in_link": 1,
+ "search_fields": "agreement_title,customer,mine,mineral"
 }

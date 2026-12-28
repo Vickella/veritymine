@@ -9,15 +9,15 @@
   "equipment_name",
   "equipment_type",
   "company",
-  "column_break_1",
   "ownership_status",
   "asset",
+  "column_break_1",
   "manufacturer",
   "model",
   "serial_or_registration",
-  "column_break_2",
   "current_mine",
   "owning_branch",
+  "column_break_2",
   "business_unit",
   "resource",
   "current_project",
@@ -26,8 +26,8 @@
   "meters_section",
   "meter_type",
   "current_hour_meter",
-  "column_break_m_1",
   "current_odometer",
+  "column_break_m_1",
   "responsible_operator",
   "maintenance_status"
  ],
@@ -64,10 +64,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Owned",
    "fieldname": "ownership_status",
    "fieldtype": "Select",
@@ -79,6 +75,10 @@
    "fieldtype": "Link",
    "label": "Native ERPNext Asset",
    "options": "Asset"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "manufacturer",
@@ -96,10 +96,6 @@
    "label": "Serial / Registration No."
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "current_mine",
    "fieldtype": "Link",
    "label": "Current Mine",
@@ -110,6 +106,10 @@
    "fieldtype": "Link",
    "label": "Owning Branch",
    "options": "Branch"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Equipment Hire",
@@ -165,14 +165,14 @@
    "label": "Current Hour Meter"
   },
   {
-   "fieldname": "column_break_m_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "current_odometer",
    "fieldtype": "Float",
    "label": "Current Odometer (km)"
+  },
+  {
+   "fieldname": "column_break_m_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "responsible_operator",
@@ -231,6 +231,6 @@
  "sort_field": "equipment_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "equipment_name"
+ "title_field": "equipment_name",
+ "show_title_field_in_link": 1
 }
-

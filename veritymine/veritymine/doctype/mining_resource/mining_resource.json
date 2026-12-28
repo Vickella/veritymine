@@ -8,21 +8,21 @@
   "resource_code",
   "resource_name",
   "resource_type",
-  "column_break_1",
   "company",
+  "column_break_1",
   "owning_branch",
   "business_unit",
   "mine",
-  "column_break_2",
   "parent_resource",
+  "column_break_2",
   "ownership_arrangement",
   "operational_status",
   "availability_status",
   "operations_section",
   "current_operating_location",
   "responsible_handler",
-  "column_break_op_1",
   "capacity",
+  "column_break_op_1",
   "capacity_uom",
   "asset",
   "links_section",
@@ -55,16 +55,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "company",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Company",
    "options": "Company",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "owning_branch",
@@ -86,14 +86,14 @@
    "options": "Mine"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "parent_resource",
    "fieldtype": "Link",
    "label": "Parent Resource / Facility",
    "options": "Mining Resource"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Owned",
@@ -134,14 +134,14 @@
    "options": "User"
   },
   {
-   "fieldname": "column_break_op_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "capacity",
    "fieldtype": "Float",
    "label": "Capacity"
+  },
+  {
+   "fieldname": "column_break_op_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Tonne",
@@ -181,17 +181,61 @@
  "name": "Mining Resource",
  "owner": "Administrator",
  "permissions": [
-  { "create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1 },
-  { "create": 1, "read": 1, "report": 1, "role": "Mining Administrator", "write": 1 },
-  { "create": 1, "read": 1, "report": 1, "role": "Mine Manager", "write": 1 },
-  { "create": 1, "read": 1, "report": 1, "role": "Equipment Manager", "write": 1 },
-  { "create": 1, "read": 1, "report": 1, "role": "Processing Plant Manager", "write": 1 },
-  { "read": 1, "report": 1, "role": "Mining Supervisor" },
-  { "read": 1, "report": 1, "role": "Mining Accountant" },
-  { "read": 1, "report": 1, "role": "Mining Viewer" }
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Mine Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Equipment Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Processing Plant Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Mining Supervisor"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Mining Accountant"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Mining Viewer"
+  }
  ],
  "sort_field": "resource_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "resource_name"
+ "title_field": "resource_name",
+ "show_title_field_in_link": 1
 }

@@ -23,12 +23,12 @@
   "gross_weight",
   "tare_weight",
   "net_weight",
-  "column_break_wt_1",
   "weight_uom",
+  "column_break_wt_1",
   "moisture_pct",
   "dry_weight",
-  "column_break_wt_2",
   "operator",
+  "column_break_wt_2",
   "external_scale_reference",
   "manual_override",
   "override_reason",
@@ -37,7 +37,8 @@
   "linked_document",
   "column_break_lnk_1",
   "supporting_attachment",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -158,16 +159,16 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_wt_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Tonne",
    "fieldname": "weight_uom",
    "fieldtype": "Link",
    "label": "Weight UOM",
    "options": "UOM",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_wt_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -184,14 +185,14 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_wt_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "operator",
    "fieldtype": "Link",
    "label": "Weighbridge Operator",
    "options": "User"
+  },
+  {
+   "fieldname": "column_break_wt_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "external_scale_reference",
@@ -245,6 +246,14 @@
    "options": "Weighbridge Ticket",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
@@ -294,5 +303,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,vehicle_number,mine,ticket_date"
 }

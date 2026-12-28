@@ -177,5 +177,6 @@
  "sort_field": "stockpile_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "stockpile_name"
+ "title_field": "stockpile_name",
+ "show_title_field_in_link": 1
 }

@@ -23,17 +23,18 @@
   "laboratory_name",
   "test_reference",
   "test_date",
-  "column_break_lab_1",
   "analysis_method",
+  "column_break_lab_1",
   "grade_result",
   "grade_uom",
-  "column_break_lab_2",
   "purity_pct",
   "moisture_pct",
+  "column_break_lab_2",
   "quality_inspection",
   "certificate_attachment",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -150,15 +151,15 @@
    "label": "Test Date"
   },
   {
-   "fieldname": "column_break_lab_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Fire Assay",
    "fieldname": "analysis_method",
    "fieldtype": "Select",
    "label": "Analysis Method",
    "options": "Fire Assay\nAAS\nICP-OES\nXRF\nGravimetric\nTitration\nOther"
+  },
+  {
+   "fieldname": "column_break_lab_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -175,10 +176,6 @@
    "label": "Grade UOM"
   },
   {
-   "fieldname": "column_break_lab_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "purity_pct",
    "fieldtype": "Percent",
@@ -189,6 +186,10 @@
    "fieldname": "moisture_pct",
    "fieldtype": "Percent",
    "label": "Moisture (%)"
+  },
+  {
+   "fieldname": "column_break_lab_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "quality_inspection",
@@ -213,6 +214,14 @@
    "no_copy": 1,
    "options": "Mineral Assay",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -268,6 +277,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,sample_id,mine,mineral,sampling_date"
 }
-

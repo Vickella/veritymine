@@ -18,8 +18,8 @@
   "opening_mass_tonnes",
   "received_mass_tonnes",
   "processed_or_dispatched_tonnes",
-  "column_break_mb_1",
   "approved_mass_adjustments",
+  "column_break_mb_1",
   "expected_closing_mass",
   "physical_closing_mass",
   "mass_variance_tonnes",
@@ -28,20 +28,21 @@
   "feed_dry_tonnes",
   "average_feed_grade",
   "estimated_feed_content",
-  "column_break_cr_1",
   "verified_recovered_content",
   "byproduct_content",
+  "column_break_cr_1",
   "closing_wip_content",
   "tailings_residue_content",
-  "column_break_cr_2",
   "verified_losses_content",
   "unexplained_variance_content",
   "variance_pct",
+  "column_break_cr_2",
   "recovery_pct",
   "tolerance_pct",
   "within_tolerance",
   "investigation_notes",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -130,14 +131,14 @@
    "label": "Processed / Dispatched"
   },
   {
-   "fieldname": "column_break_mb_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "approved_mass_adjustments",
    "fieldtype": "Float",
    "label": "Approved Adjustments (+/-)"
+  },
+  {
+   "fieldname": "column_break_mb_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -190,10 +191,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_cr_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "verified_recovered_content",
    "fieldtype": "Float",
@@ -206,6 +203,10 @@
    "label": "By-Product Content"
   },
   {
+   "fieldname": "column_break_cr_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "0",
    "fieldname": "closing_wip_content",
    "fieldtype": "Float",
@@ -216,10 +217,6 @@
    "fieldname": "tailings_residue_content",
    "fieldtype": "Float",
    "label": "Tailings & Residue Content"
-  },
-  {
-   "fieldname": "column_break_cr_2",
-   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -240,6 +237,10 @@
    "fieldtype": "Percent",
    "label": "Variance (%)",
    "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cr_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -274,6 +275,14 @@
    "no_copy": 1,
    "options": "Mineral Reconciliation",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -324,6 +333,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,mine,mineral,reconciliation_date"
 }
-

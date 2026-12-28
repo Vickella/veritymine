@@ -201,5 +201,6 @@
  "sort_field": "claim_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "claim_name"
+ "title_field": "claim_name",
+ "show_title_field_in_link": 1
 }

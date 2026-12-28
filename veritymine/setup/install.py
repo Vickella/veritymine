@@ -58,6 +58,39 @@ MINING_ITEM_GROUPS = [
 REQUIRED_UOMS = ["Tonne", "Gram", "Kg", "Carat", "Hour", "Day", "Km"]
 
 
+def _apply_link_presentation_and_backfill():
+    """Ensure human-readable Link presentation and backfill VerityMine titles."""
+    from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+    from veritymine.utils.title_service import set_human_readable_title
+
+    for dt, tf, sf in (
+        ("Customer", "customer_name", "customer_name,customer_group,territory"),
+        ("Supplier", "supplier_name", "supplier_name,supplier_group"),
+        ("Employee", "employee_name", "employee_name,company,branch"),
+        ("Project", "project_name", "project_name,customer,status"),
+    ):
+        if frappe.db.exists("DocType", dt):
+            make_property_setter(dt, None, "title_field", tf, "Data", for_doctype=True)
+            make_property_setter(dt, None, "show_title_field_in_link", "1", "Check", for_doctype=True)
+            make_property_setter(dt, None, "search_fields", sf, "Data", for_doctype=True)
+
+    for dt in (
+        "Mine Production Log", "Mineral Processing Log", "Mineral Assay",
+        "Mineral Dispatch", "Mineral Custody Receipt", "Mineral Settlement",
+        "Equipment Hire Agreement", "Equipment Hire Log", "Equipment Operation Log",
+        "Gold Market Price", "Mineral Movement", "Mineral Reconciliation",
+        "Mining Accounting Entry", "Mining Compliance Record", "Mining Incident",
+        "Weighbridge Ticket",
+    ):
+        if not frappe.db.exists("DocType", dt) or not frappe.db.has_column(dt, "title"):
+            continue
+        for name in frappe.get_all(dt, filters={"title": ["in", ["", None]]}, pluck="name", limit=500):
+            doc = frappe.get_doc(dt, name)
+            set_human_readable_title(doc)
+            if doc.title:
+                frappe.db.set_value(dt, name, "title", doc.title, update_modified=False)
+
+
 def after_install():
     """Idempotent post-install configuration. Never creates financial or demo transactions."""
     ensure_uoms()
@@ -71,6 +104,7 @@ def after_install():
     ensure_accounting_dimension()
     ensure_default_settings()
     apply_default_workspace_profile()
+    _apply_link_presentation_and_backfill()
     frappe.db.commit()
 
 
@@ -86,6 +120,7 @@ def after_migrate():
     apply_custom_fields()
     ensure_accounting_dimension()
     apply_default_workspace_profile()
+    _apply_link_presentation_and_backfill()
 
 
 def before_uninstall():

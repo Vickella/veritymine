@@ -33,8 +33,8 @@
   "equipment_hire_revenue_account",
   "processing_revenue_account",
   "agency_commission_revenue_account",
-  "column_break_comm_acc",
   "miner_proceeds_payable_account",
+  "column_break_comm_acc",
   "rental_security_deposit_account",
   "settlement_clearing_account",
   "royalties_payable_account",
@@ -43,8 +43,8 @@
   "accounting_policies_section",
   "exploration_accounting_policy",
   "stripping_accounting_policy",
-  "column_break_pol_1",
   "inventory_valuation_policy",
+  "column_break_pol_1",
   "equipment_lease_classification_policy",
   "notes"
  ],
@@ -214,14 +214,14 @@
    "options": "Account"
   },
   {
-   "fieldname": "column_break_comm_acc",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "miner_proceeds_payable_account",
    "fieldtype": "Link",
    "label": "Miner Proceeds Payable",
    "options": "Account"
+  },
+  {
+   "fieldname": "column_break_comm_acc",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "rental_security_deposit_account",
@@ -272,15 +272,15 @@
    "options": "Inventory Cost Allocation\nStripping Activity Asset\nExpense as Incurred"
   },
   {
-   "fieldname": "column_break_pol_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Lower of Cost and NRV (IAS 2)",
    "fieldname": "inventory_valuation_policy",
    "fieldtype": "Select",
    "label": "Mineral Inventory Policy (IAS 2)",
    "options": "Lower of Cost and NRV (IAS 2)\nWeighted Average Cost"
+  },
+  {
+   "fieldname": "column_break_pol_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Contract-by-Contract Review",
@@ -336,4 +336,3 @@
  "sort_order": "DESC",
  "states": []
 }
-

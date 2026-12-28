@@ -10,8 +10,8 @@
   "branch",
   "business_unit",
   "dispatch_date",
-  "dispatch_type",
   "column_break_1",
+  "dispatch_type",
   "mine",
   "project",
   "mineral",
@@ -33,16 +33,17 @@
   "dispatch_quantity",
   "uom",
   "grade_or_purity",
-  "column_break_pr_1",
   "pricing_method",
+  "column_break_pr_1",
   "unit_price",
   "currency",
   "expected_gross_value",
-  "column_break_pr_2",
   "sales_invoice",
+  "column_break_pr_2",
   "delivery_note",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -83,6 +84,10 @@
    "reqd": 1
   },
   {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "Sale of Own Minerals",
    "fieldname": "dispatch_type",
    "fieldtype": "Select",
@@ -90,10 +95,6 @@
    "label": "Dispatch Type",
    "options": "Sale of Own Minerals\nThird-Party Agency Dispatch\nReturn to Mineral Owner\nExternal Processing Transfer",
    "reqd": 1
-  },
-  {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "mine",
@@ -219,15 +220,15 @@
    "label": "Grade / Purity"
   },
   {
-   "fieldname": "column_break_pr_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Buyer-Confirmed Settlement Price",
    "fieldname": "pricing_method",
    "fieldtype": "Select",
    "label": "Pricing Method",
    "options": "Fixed Price per Tonne\nFixed Price per Gram\nFine Gold Content Pricing\nPrice per Kilogram\nQuality-Adjusted Pricing\nManually Approved Market Reference\nBuyer-Confirmed Settlement Price"
+  },
+  {
+   "fieldname": "column_break_pr_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -252,15 +253,15 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_pr_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "sales_invoice",
    "fieldtype": "Link",
    "label": "Sales Invoice (Own Sale)",
    "options": "Sales Invoice",
    "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pr_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "delivery_note",
@@ -281,6 +282,14 @@
    "no_copy": 1,
    "options": "Mineral Dispatch",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -336,6 +345,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,customer,mine,mineral,dispatch_date"
 }
-

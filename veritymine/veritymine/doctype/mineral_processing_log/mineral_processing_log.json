@@ -10,14 +10,14 @@
   "branch",
   "business_unit",
   "mine",
+  "column_break_1",
   "resource",
   "project",
-  "column_break_1",
   "processing_plant",
   "processing_route",
   "processing_stage",
-  "ownership_mode",
   "column_break_2",
+  "ownership_mode",
   "processing_date",
   "shift",
   "operator",
@@ -30,21 +30,22 @@
   "labour_hours",
   "equipment_hours",
   "electricity_kwh",
-  "column_break_res_1",
   "total_input_dry_qty",
   "total_output_qty",
   "measured_loss_qty",
-  "column_break_res_2",
+  "column_break_res_1",
   "labour_cost",
   "fuel_cost",
   "equipment_cost",
   "consumables_cost",
   "processing_cost",
+  "column_break_res_2",
   "total_stage_cost",
   "batch_status",
   "stock_entry",
   "observations",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -85,6 +86,10 @@
    "reqd": 1
   },
   {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "description": "Tank, Boiler, Crusher, Roundmill, or Processing Facility",
    "fieldname": "resource",
    "fieldtype": "Link",
@@ -97,10 +102,6 @@
    "fieldtype": "Link",
    "label": "Project",
    "options": "Project"
-  },
-  {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "processing_plant",
@@ -124,16 +125,16 @@
    "reqd": 1
   },
   {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "Company-Owned",
    "fieldname": "ownership_mode",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Ownership Mode",
    "options": "Company-Owned\nThird-Party Custody"
-  },
-  {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
   },
   {
    "default": "Today",
@@ -211,10 +212,6 @@
    "label": "Electricity (kWh)"
   },
   {
-   "fieldname": "column_break_res_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "total_input_dry_qty",
    "fieldtype": "Float",
@@ -235,7 +232,7 @@
    "label": "Measured Losses"
   },
   {
-   "fieldname": "column_break_res_2",
+   "fieldname": "column_break_res_1",
    "fieldtype": "Column Break"
   },
   {
@@ -267,6 +264,10 @@
    "fieldname": "processing_cost",
    "fieldtype": "Currency",
    "label": "Other Processing Cost"
+  },
+  {
+   "fieldname": "column_break_res_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -301,6 +302,14 @@
    "no_copy": 1,
    "options": "Mineral Processing Log",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -357,6 +366,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,processing_plant,mine,mineral,processing_date"
 }
-

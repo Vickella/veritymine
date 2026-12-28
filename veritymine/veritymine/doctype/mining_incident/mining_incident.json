@@ -23,7 +23,8 @@
   "immediate_response",
   "investigation_findings",
   "actions_section",
-  "corrective_actions"
+  "corrective_actions",
+  "title"
  ],
  "fields": [
   {
@@ -144,6 +145,14 @@
    "fieldtype": "Table",
    "label": "Corrective Actions",
    "options": "Mining Incident Action"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "links": [],
@@ -191,5 +200,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,incident_title,mine,incident_date"
 }

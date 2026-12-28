@@ -9,15 +9,15 @@
   "company",
   "posting_date",
   "accounting_policy_type",
-  "column_break_1",
   "mine",
+  "column_break_1",
   "branch",
   "business_unit",
   "resource",
   "project",
   "mineral",
-  "approval_status",
   "column_break_2",
+  "approval_status",
   "currency",
   "amount",
   "debit_account",
@@ -29,7 +29,8 @@
   "column_break_pd_1",
   "journal_entry",
   "supporting_attachment",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -66,15 +67,15 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "mine",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mine",
    "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fetch_from": "mine.branch",
@@ -111,16 +112,16 @@
    "options": "Mineral"
   },
   {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "Draft",
    "fieldname": "approval_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Approval Status",
    "options": "Draft\nPending Approval\nApproved\nRejected"
-  },
-  {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
   },
   {
    "fetch_from": "company.default_currency",
@@ -200,6 +201,14 @@
    "options": "Mining Accounting Entry",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
@@ -243,5 +252,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,company,mine,posting_date"
 }

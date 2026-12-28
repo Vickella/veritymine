@@ -7,18 +7,18 @@
  "field_order": [
   "mineral_name",
   "mineral_code",
-  "column_break_1",
   "classification",
+  "column_break_1",
   "is_active",
-  "column_break_2",
   "default_ore_uom",
+  "column_break_2",
   "final_product_uom",
   "grade_measurement_uom",
   "quality_and_moisture_section",
   "requires_moisture_measurement",
   "default_moisture_pct",
-  "column_break_qm_1",
   "requires_assay",
+  "column_break_qm_1",
   "description",
   "quality_parameters",
   "item_mappings_section",
@@ -41,16 +41,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Precious Metal",
    "fieldname": "classification",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Classification",
    "options": "Precious Metal\nBase Metal\nEnergy Mineral\nIndustrial Mineral\nGemstone\nBattery / Critical Mineral\nAggregate & Construction\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "1",
@@ -60,16 +60,16 @@
    "label": "Active"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Tonne",
    "fieldname": "default_ore_uom",
    "fieldtype": "Link",
    "label": "Default Ore UOM",
    "options": "UOM",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Gram",
@@ -104,14 +104,14 @@
    "label": "Reference Moisture (%)"
   },
   {
-   "fieldname": "column_break_qm_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "1",
    "fieldname": "requires_assay",
    "fieldtype": "Check",
    "label": "Requires Assay / Laboratory Verification"
+  },
+  {
+   "fieldname": "column_break_qm_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "description",
@@ -180,4 +180,3 @@
  "sort_order": "ASC",
  "states": []
 }
-

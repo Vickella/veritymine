@@ -8,14 +8,14 @@
   "plant_name",
   "plant_code",
   "company",
-  "column_break_1",
   "mine",
+  "column_break_1",
   "branch",
   "business_unit",
   "resource",
   "plant_type",
-  "status",
   "column_break_2",
+  "status",
   "input_warehouse",
   "wip_warehouse",
   "output_warehouse",
@@ -51,15 +51,15 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "mine",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mine",
    "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fetch_from": "mine.branch",
@@ -91,16 +91,16 @@
    "options": "Crushing & Screening\nGravity & Milling\nFlotation\nCIL / CIP Gold Plant\nSmelter / Refinery\nWashing & Sorting\nTank\nBoiler\nCrusher\nRoundmill\nMulti-Stage Plant"
   },
   {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "Active",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
    "options": "Active\nUnder Maintenance\nCommissioning\nDecommissioned"
-  },
-  {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "input_warehouse",
@@ -195,5 +195,6 @@
  "sort_field": "plant_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "plant_name"
+ "title_field": "plant_name",
+ "show_title_field_in_link": 1
 }

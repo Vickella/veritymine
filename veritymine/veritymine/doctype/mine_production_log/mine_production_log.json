@@ -10,14 +10,14 @@
   "branch",
   "business_unit",
   "mine",
+  "column_break_1",
   "resource",
   "project",
-  "column_break_1",
   "production_date",
   "shift",
   "supervisor",
-  "production_plan",
   "column_break_2",
+  "production_plan",
   "working_area",
   "mineral",
   "destination_stockpile",
@@ -26,13 +26,13 @@
   "planned_quantity",
   "estimated_quantity",
   "weighed_quantity",
-  "column_break_qty_1",
   "moisture_pct",
+  "column_break_qty_1",
   "dry_quantity",
   "accepted_quantity",
   "uom",
-  "column_break_qty_2",
   "waste_quantity",
+  "column_break_qty_2",
   "estimated_grade",
   "recognise_inventory",
   "stock_entry",
@@ -41,11 +41,12 @@
   "resources_section",
   "labour_hours",
   "equipment_hours",
-  "column_break_res_1",
   "downtime_hours",
+  "column_break_res_1",
   "unit_production_cost",
   "observations",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -86,6 +87,10 @@
    "reqd": 1
   },
   {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "resource",
    "fieldtype": "Link",
    "label": "Resource",
@@ -96,10 +101,6 @@
    "fieldtype": "Link",
    "label": "Mining Project",
    "options": "Project"
-  },
-  {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
   },
   {
    "default": "Today",
@@ -123,14 +124,14 @@
    "options": "User"
   },
   {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "production_plan",
    "fieldtype": "Link",
    "label": "Production Plan",
    "options": "Mine Production Plan"
-  },
-  {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "working_area",
@@ -184,14 +185,14 @@
    "label": "Weighed Quantity"
   },
   {
-   "fieldname": "column_break_qty_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "moisture_pct",
    "fieldtype": "Percent",
    "label": "Moisture (%)"
+  },
+  {
+   "fieldname": "column_break_qty_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -216,14 +217,14 @@
    "options": "UOM"
   },
   {
-   "fieldname": "column_break_qty_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "waste_quantity",
    "fieldtype": "Float",
    "label": "Waste Removed"
+  },
+  {
+   "fieldname": "column_break_qty_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -273,14 +274,14 @@
    "label": "Equipment Hours"
   },
   {
-   "fieldname": "column_break_res_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "downtime_hours",
    "fieldtype": "Float",
    "label": "Downtime Hours"
+  },
+  {
+   "fieldname": "column_break_res_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -301,6 +302,14 @@
    "no_copy": 1,
    "options": "Mine Production Log",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -364,6 +373,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,mine,working_area,mineral,production_date"
 }
-

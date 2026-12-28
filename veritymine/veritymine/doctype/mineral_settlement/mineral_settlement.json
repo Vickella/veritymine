@@ -9,8 +9,8 @@
   "company",
   "settlement_date",
   "settlement_scenario",
-  "column_break_1",
   "support_agreement",
+  "column_break_1",
   "miner_customer",
   "miner_supplier",
   "mine",
@@ -25,8 +25,8 @@
   "mineral",
   "final_accepted_quantity",
   "uom",
-  "column_break_md_1",
   "final_grade_or_purity",
+  "column_break_md_1",
   "currency",
   "company_currency",
   "exchange_rate",
@@ -48,13 +48,14 @@
   "bank_account",
   "record_bank_receipt_on_submit",
   "remit_net_payable_on_submit",
-  "column_break_acc_1",
   "receipt_journal_entry",
   "recovery_journal_entry",
+  "column_break_acc_1",
   "remittance_journal_entry",
   "royalty_journal_entry",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -91,14 +92,14 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "support_agreement",
    "fieldtype": "Link",
    "label": "Mining Support Agreement",
    "options": "Mining Support Agreement"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "miner_customer",
@@ -192,14 +193,14 @@
    "options": "UOM"
   },
   {
-   "fieldname": "column_break_md_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "final_grade_or_purity",
    "fieldtype": "Float",
    "label": "Final Grade / Purity"
+  },
+  {
+   "fieldname": "column_break_md_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "currency",
@@ -343,10 +344,6 @@
    "label": "Post Net Payable Remittance on Submit"
   },
   {
-   "fieldname": "column_break_acc_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "receipt_journal_entry",
    "fieldtype": "Link",
    "label": "Proceeds Receipt Journal Entry",
@@ -359,6 +356,10 @@
    "label": "Cost Recovery / Set-Off Journal Entry",
    "options": "Journal Entry",
    "read_only": 1
+  },
+  {
+   "fieldname": "column_break_acc_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "remittance_journal_entry",
@@ -386,6 +387,14 @@
    "no_copy": 1,
    "options": "Mineral Settlement",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -441,6 +450,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,miner_customer,mine,settlement_date"
 }
-

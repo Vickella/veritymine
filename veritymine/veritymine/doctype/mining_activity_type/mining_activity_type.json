@@ -7,8 +7,8 @@
  "field_order": [
   "activity_name",
   "activity_code",
-  "column_break_1",
   "activity_category",
+  "column_break_1",
   "is_active",
   "description"
  ],
@@ -29,16 +29,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Extraction",
    "fieldname": "activity_category",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Category",
    "options": "Exploration\nDevelopment\nExtraction\nHaulage\nProcessing\nAssay & Quality\nMaintenance\nSafety & Compliance\nAdministration"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "1",

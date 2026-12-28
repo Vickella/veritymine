@@ -25,7 +25,8 @@
   "column_break_roy_1",
   "source_reference",
   "responsible_officer",
-  "attachment"
+  "attachment",
+  "title"
  ],
  "fields": [
   {
@@ -153,6 +154,14 @@
    "fieldname": "attachment",
    "fieldtype": "Attach",
    "label": "Supporting Document"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "links": [],
@@ -192,5 +201,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,compliance_title,mine,expiry_date,status"
 }

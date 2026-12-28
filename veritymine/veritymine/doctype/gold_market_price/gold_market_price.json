@@ -14,12 +14,13 @@
   "currency",
   "price_per_troy_oz",
   "price_per_gram",
-  "column_break_2",
   "approval_status",
+  "column_break_2",
   "is_stale",
   "provider_updated_at",
   "retrieved_at",
-  "source_reference"
+  "source_reference",
+  "title"
  ],
  "fields": [
   {
@@ -95,16 +96,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Approved",
    "fieldname": "approval_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Approval Status",
    "options": "Draft\nApproved\nSuperseded"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -129,6 +130,14 @@
    "fieldname": "source_reference",
    "fieldtype": "Data",
    "label": "Source URL / Bulletin Ref"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "links": [],
@@ -138,14 +147,44 @@
  "name": "Gold Market Price",
  "owner": "Administrator",
  "permissions": [
-  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mining Sales Officer", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mining Accountant", "write": 1 },
-  { "read": 1, "role": "Mine Manager" },
-  { "read": 1, "role": "Mining Viewer" }
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Administrator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Sales Officer",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Mining Accountant",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Mine Manager"
+  },
+  {
+   "read": 1,
+   "role": "Mining Viewer"
+  }
  ],
  "sort_field": "price_date",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,price_source,currency,price_date"
 }

@@ -68,6 +68,22 @@ doc_events = {
     "Quality Inspection": {
         "validate": "veritymine.api.validators.validate_mining_quality_inspection",
     },
+    "Mine Production Log": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Processing Log": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Assay": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Dispatch": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Custody Receipt": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Settlement": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Equipment Hire Agreement": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Equipment Hire Log": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Equipment Operation Log": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Gold Market Price": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Movement": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mineral Reconciliation": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mining Accounting Entry": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mining Compliance Record": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Mining Incident": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
+    "Weighbridge Ticket": {"before_save": "veritymine.utils.title_service.set_human_readable_title"},
 }
 
 # Scheduled Tasks

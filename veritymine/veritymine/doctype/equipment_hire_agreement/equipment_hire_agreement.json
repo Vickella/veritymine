@@ -9,13 +9,13 @@
   "company",
   "customer",
   "customer_mining_operation",
-  "column_break_1",
   "agreement_date",
+  "column_break_1",
   "commencement_date",
   "expected_return_date",
   "actual_return_date",
-  "column_break_2",
   "currency",
+  "column_break_2",
   "status",
   "mine",
   "project",
@@ -26,18 +26,19 @@
   "security_deposit_amount",
   "mobilisation_charge",
   "credit_terms",
-  "column_break_tm_1",
   "fuel_responsibility",
   "maintenance_responsibility",
   "damage_responsibility",
   "settlement_method",
+  "column_break_tm_1",
   "lease_classification",
   "deposit_journal_entry",
   "handover_condition",
   "return_condition",
   "damage_rebill_amount",
   "contract_attachment",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -70,15 +71,15 @@
    "label": "Customer Mining Operation / Site"
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Today",
    "fieldname": "agreement_date",
    "fieldtype": "Date",
    "label": "Agreement Date",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "commencement_date",
@@ -100,15 +101,15 @@
    "label": "Actual Return Date"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "currency",
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Draft",
@@ -174,10 +175,6 @@
    "options": "Payment Terms Template"
   },
   {
-   "fieldname": "column_break_tm_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Hirer (Customer)",
    "fieldname": "fuel_responsibility",
    "fieldtype": "Select",
@@ -203,6 +200,10 @@
    "fieldtype": "Select",
    "label": "Settlement Method",
    "options": "Cash / Advance\nDirect Invoice\nMineral Support Recovery"
+  },
+  {
+   "fieldname": "column_break_tm_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Operating Lease / Short-Term",
@@ -248,6 +249,14 @@
    "no_copy": 1,
    "options": "Equipment Hire Agreement",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -303,6 +312,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,customer,mine,agreement_date,status"
 }
-

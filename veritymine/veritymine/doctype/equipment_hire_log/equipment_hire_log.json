@@ -23,12 +23,13 @@
   "opening_reading",
   "closing_reading",
   "billable_quantity",
-  "column_break_us_1",
   "non_billable_quantity",
+  "column_break_us_1",
   "rate_snapshot",
   "billable_amount",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -159,14 +160,14 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_us_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "non_billable_quantity",
    "fieldtype": "Float",
    "label": "Approved Non-Billable Qty"
+  },
+  {
+   "fieldname": "column_break_us_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -197,6 +198,14 @@
    "no_copy": 1,
    "options": "Equipment Hire Log",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -247,6 +256,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,hire_agreement,equipment,customer,usage_date"
 }
-

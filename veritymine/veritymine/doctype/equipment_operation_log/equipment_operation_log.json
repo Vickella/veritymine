@@ -9,13 +9,13 @@
   "company",
   "equipment",
   "operation_date",
-  "column_break_1",
   "shift",
+  "column_break_1",
   "mine",
   "project",
   "operator",
-  "column_break_2",
   "opening_meter",
+  "column_break_2",
   "closing_meter",
   "operating_units",
   "idle_hours",
@@ -24,11 +24,12 @@
   "fuel_item",
   "fuel_warehouse",
   "fuel_issued_qty",
-  "column_break_f_1",
   "production_quantity",
+  "column_break_f_1",
   "fuel_stock_entry",
   "maintenance_observations",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -64,16 +65,16 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "Day Shift",
    "fieldname": "shift",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Shift",
    "options": "Day Shift\nNight Shift\nAfternoon Shift\nFull Day"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "mine",
@@ -94,15 +95,15 @@
    "options": "User"
   },
   {
-   "fieldname": "column_break_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "opening_meter",
    "fieldtype": "Float",
    "label": "Opening Meter",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -155,14 +156,14 @@
    "label": "Fuel Issued Qty"
   },
   {
-   "fieldname": "column_break_f_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "production_quantity",
    "fieldtype": "Float",
    "label": "Production Output Qty"
+  },
+  {
+   "fieldname": "column_break_f_1",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "fuel_stock_entry",
@@ -183,6 +184,14 @@
    "no_copy": 1,
    "options": "Equipment Operation Log",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -236,6 +245,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,equipment,mine,operation_date"
 }
-

@@ -9,8 +9,8 @@
   "mine_code",
   "company",
   "branch",
-  "business_unit",
   "column_break_1",
+  "business_unit",
   "mine_type",
   "ownership_arrangement",
   "mining_status",
@@ -65,15 +65,15 @@
    "options": "Branch"
   },
   {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "default": "Mining",
    "fieldname": "business_unit",
    "fieldtype": "Link",
    "label": "Business Unit",
    "options": "Business Unit"
-  },
-  {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
   },
   {
    "default": "Underground",
@@ -234,6 +234,6 @@
  "sort_field": "mine_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "mine_name"
+ "title_field": "mine_name",
+ "show_title_field_in_link": 1
 }
-

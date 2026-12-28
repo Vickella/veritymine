@@ -20,17 +20,18 @@
   "transfer_section",
   "source_stockpile",
   "destination_stockpile",
-  "column_break_tr_1",
   "quantity",
   "uom",
+  "column_break_tr_1",
   "moisture_pct",
   "dry_quantity",
-  "column_break_tr_2",
   "grade",
   "weighbridge_ticket",
+  "column_break_tr_2",
   "stock_entry",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "title"
  ],
  "fields": [
   {
@@ -134,10 +135,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_tr_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "quantity",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -150,6 +147,10 @@
    "fieldtype": "Link",
    "label": "UOM",
    "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_tr_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -165,10 +166,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_tr_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "default": "0",
    "fieldname": "grade",
    "fieldtype": "Float",
@@ -179,6 +176,10 @@
    "fieldtype": "Link",
    "label": "Weighbridge Ticket",
    "options": "Weighbridge Ticket"
+  },
+  {
+   "fieldname": "column_break_tr_2",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "stock_entry",
@@ -199,6 +200,14 @@
    "no_copy": 1,
    "options": "Mineral Movement",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Summary",
+   "no_copy": 1,
    "read_only": 1
   }
  ],
@@ -253,6 +262,8 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,mine,mineral,movement_date"
 }
-

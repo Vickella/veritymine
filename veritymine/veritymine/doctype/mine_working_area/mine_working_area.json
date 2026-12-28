@@ -8,9 +8,9 @@
   "working_area_name",
   "working_area_code",
   "working_area_type",
-  "column_break_1",
   "company",
   "mine",
+  "column_break_1",
   "branch",
   "business_unit",
   "resource",
@@ -24,8 +24,8 @@
   "operations_section",
   "responsible_supervisor",
   "cost_center",
-  "column_break_op_1",
   "configured_capacity",
+  "column_break_op_1",
   "capacity_uom",
   "location_reference"
  ],
@@ -54,10 +54,6 @@
    "options": "Shaft\nPit\nLevel\nTunnel\nDrive\nStope\nCut\nMining Block\nFace\nSection\nQuarry\nOther"
   },
   {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "company",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -72,6 +68,10 @@
    "label": "Mine",
    "options": "Mine",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
   },
   {
    "fetch_from": "mine.branch",
@@ -155,13 +155,13 @@
    "options": "Cost Center"
   },
   {
-   "fieldname": "column_break_op_1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "configured_capacity",
    "fieldtype": "Float",
    "label": "Configured Production Capacity"
+  },
+  {
+   "fieldname": "column_break_op_1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "Tonne",
@@ -219,6 +219,6 @@
  "sort_field": "working_area_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "working_area_name"
+ "title_field": "working_area_name",
+ "show_title_field_in_link": 1
 }
-
