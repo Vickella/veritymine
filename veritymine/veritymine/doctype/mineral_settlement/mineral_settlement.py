@@ -8,11 +8,13 @@ from veritymine.utils.accounting import (
     get_default_cost_center,
     get_validated_exchange_rate,
 )
+from veritymine.utils.dimensions import apply_dimensions_to_target, inherit_mining_dimensions
 from veritymine.utils.security import assert_same_company, require_roles, validate_mine_hierarchy
 
 
 class MineralSettlement(Document):
     def validate(self):
+        inherit_mining_dimensions(self)
         validate_mine_hierarchy(company=self.company, mine=self.mine)
         assert_same_company(
             self.company,
@@ -347,9 +349,6 @@ class MineralSettlement(Document):
             je.cheque_no = self.name
             je.cheque_date = self.settlement_date
         je.user_remark = user_remark
-        if voucher_type == "Bank Entry":
-            je.cheque_no = self.name
-            je.cheque_date = self.settlement_date
         if frappe.db.has_column("Journal Entry", "custom_mine") and self.mine:
             je.custom_mine = self.mine
         if frappe.db.has_column("Journal Entry", "custom_mineral_settlement"):
@@ -378,6 +377,7 @@ class MineralSettlement(Document):
                         acc_curr, self.company_currency, self.settlement_date
                     )
 
+        apply_dimensions_to_target(je, source_doc=self)
         je.insert()
         je.submit()
         return je

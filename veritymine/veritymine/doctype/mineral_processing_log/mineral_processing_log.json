@@ -7,7 +7,10 @@
  "field_order": [
   "naming_series",
   "company",
+  "branch",
+  "business_unit",
   "mine",
+  "resource",
   "project",
   "column_break_1",
   "processing_plant",
@@ -61,12 +64,33 @@
    "reqd": 1
   },
   {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "default": "Mineral Processing",
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
+  },
+  {
    "fieldname": "mine",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Mine",
    "options": "Mine",
    "reqd": 1
+  },
+  {
+   "description": "Tank, Boiler, Crusher, Roundmill, or Processing Facility",
+   "fieldname": "resource",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Processing Resource (Tank / Boiler / Mill)",
+   "options": "Mining Resource"
   },
   {
    "fieldname": "project",

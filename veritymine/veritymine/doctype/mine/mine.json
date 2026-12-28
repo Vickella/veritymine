@@ -8,6 +8,8 @@
   "mine_name",
   "mine_code",
   "company",
+  "branch",
+  "business_unit",
   "column_break_1",
   "mine_type",
   "ownership_arrangement",
@@ -54,6 +56,20 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "default": "Mining",
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
   },
   {
    "fieldname": "column_break_1",

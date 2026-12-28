@@ -3,12 +3,14 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 from veritymine.utils.accounting import get_default_cost_center
+from veritymine.utils.dimensions import inherit_mining_dimensions
 from veritymine.utils.inventory import create_mining_stock_entry, get_or_create_mineral_batch
 from veritymine.utils.security import validate_mine_hierarchy
 
 
 class MineProductionLog(Document):
     def validate(self):
+        inherit_mining_dimensions(self)
         validate_mine_hierarchy(
             company=self.company,
             mine=self.mine,
@@ -137,6 +139,9 @@ class MineProductionLog(Document):
                 posting_date=self.production_date,
                 items=items_to_post,
                 mine=self.mine,
+                branch=self.branch,
+                business_unit=self.business_unit,
+                resource=self.resource,
                 project=self.project,
                 cost_center=cost_center,
                 remarks=_("Ore production recognised from {0}").format(self.name),

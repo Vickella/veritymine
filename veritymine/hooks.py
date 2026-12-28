@@ -43,6 +43,7 @@ scheduler_events = {
         "veritymine.api.scheduler.check_compliance_deadlines",
         "veritymine.api.scheduler.check_overdue_equipment_hires",
         "veritymine.api.scheduler.send_mine_diary_reminders",
+        "veritymine.api.scheduler.mark_stale_gold_prices",
     ],
 }
 

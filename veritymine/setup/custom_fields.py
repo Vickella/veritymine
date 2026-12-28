@@ -4,6 +4,80 @@ from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 def get_custom_fields():
     return {
+        "Branch": [
+            {
+                "fieldname": "custom_verity_branch_section",
+                "fieldtype": "Section Break",
+                "label": "Branch Operations & Warehouses",
+                "insert_after": "branch",
+            },
+            {
+                "fieldname": "custom_branch_code",
+                "fieldtype": "Data",
+                "label": "Branch Code",
+                "insert_after": "custom_verity_branch_section",
+            },
+            {
+                "fieldname": "custom_company",
+                "fieldtype": "Link",
+                "label": "Company",
+                "options": "Company",
+                "insert_after": "custom_branch_code",
+            },
+            {
+                "fieldname": "custom_physical_location",
+                "fieldtype": "Data",
+                "label": "Physical Location",
+                "insert_after": "custom_company",
+            },
+            {
+                "fieldname": "custom_branch_col_1",
+                "fieldtype": "Column Break",
+                "insert_after": "custom_physical_location",
+            },
+            {
+                "fieldname": "custom_responsible_manager",
+                "fieldtype": "Link",
+                "label": "Responsible Manager",
+                "options": "User",
+                "insert_after": "custom_branch_col_1",
+            },
+            {
+                "fieldname": "custom_default_cost_center",
+                "fieldtype": "Link",
+                "label": "Default Cost Center",
+                "options": "Cost Center",
+                "insert_after": "custom_responsible_manager",
+            },
+            {
+                "fieldname": "custom_operational_status",
+                "fieldtype": "Select",
+                "label": "Operational Status",
+                "options": "Active\nCommissioning\nSuspended\nClosed",
+                "default": "Active",
+                "insert_after": "custom_default_cost_center",
+            },
+            {
+                "fieldname": "custom_branch_wh_section",
+                "fieldtype": "Section Break",
+                "label": "Primary Branch Warehouses",
+                "insert_after": "custom_operational_status",
+            },
+            {
+                "fieldname": "custom_equipment_chemicals_warehouse",
+                "fieldtype": "Link",
+                "label": "Equipment and Chemicals Warehouse",
+                "options": "Warehouse",
+                "insert_after": "custom_branch_wh_section",
+            },
+            {
+                "fieldname": "custom_gold_storage_warehouse",
+                "fieldtype": "Link",
+                "label": "Gold Storage and Dispatch Warehouse",
+                "options": "Warehouse",
+                "insert_after": "custom_equipment_chemicals_warehouse",
+            },
+        ],
         "Project": [
             {
                 "fieldname": "custom_veritymine_section",

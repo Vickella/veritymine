@@ -66,6 +66,23 @@ def send_mine_diary_reminders():
             )
 
 
+def mark_stale_gold_prices():
+    """Flag approved Gold Market Prices older than 24 hours as stale."""
+    if not frappe.db.table_exists("tabGold Market Price"):
+        return
+    cutoff = add_days(nowdate(), -1)
+    frappe.db.sql(
+        """
+        UPDATE `tabGold Market Price`
+        SET is_stale = 1
+        WHERE approval_status = 'Approved'
+          AND DATE(price_date) < %s
+          AND is_stale = 0
+        """,
+        (cutoff,),
+    )
+
+
 def _create_system_notification_log(subject, document_type, document_name, message, for_user=None):
     user = for_user or "Administrator"
     if not frappe.db.exists("User", user):

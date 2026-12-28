@@ -1,0 +1,197 @@
+{
+ "actions": [],
+ "autoname": "field:resource_code",
+ "creation": "2026-12-28 18:21:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "resource_code",
+  "resource_name",
+  "resource_type",
+  "column_break_1",
+  "company",
+  "owning_branch",
+  "business_unit",
+  "mine",
+  "column_break_2",
+  "parent_resource",
+  "ownership_arrangement",
+  "operational_status",
+  "availability_status",
+  "operations_section",
+  "current_operating_location",
+  "responsible_handler",
+  "column_break_op_1",
+  "capacity",
+  "capacity_uom",
+  "asset",
+  "links_section",
+  "source_doctype",
+  "source_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "resource_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Resource Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "resource_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Resource Name",
+   "reqd": 1
+  },
+  {
+   "default": "Shaft",
+   "fieldname": "resource_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Resource Type",
+   "options": "Shaft\nMining Pit\nMining Block\nTank\nBoiler\nCrusher\nRoundmill\nBall Mill\nPump\nGenerator\nCompressor\nExcavator\nTruck\nProcessing Facility\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "owning_branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Owning Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
+  },
+  {
+   "fieldname": "mine",
+   "fieldtype": "Link",
+   "label": "Mine",
+   "options": "Mine"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parent_resource",
+   "fieldtype": "Link",
+   "label": "Parent Resource / Facility",
+   "options": "Mining Resource"
+  },
+  {
+   "default": "Owned",
+   "fieldname": "ownership_arrangement",
+   "fieldtype": "Select",
+   "label": "Ownership Arrangement",
+   "options": "Owned\nRental Fleet\nHired-In\nContractor Operated\nJoint Venture"
+  },
+  {
+   "default": "Active",
+   "fieldname": "operational_status",
+   "fieldtype": "Select",
+   "label": "Operational Status",
+   "options": "Active\nCommissioning\nUnder Maintenance\nSuspended\nDecommissioned"
+  },
+  {
+   "default": "Available",
+   "fieldname": "availability_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Availability",
+   "options": "Available\nIn Use\nReserved\nOccupied / Processing\nOn Hire\nUnder Maintenance\nUnavailable"
+  },
+  {
+   "fieldname": "operations_section",
+   "fieldtype": "Section Break",
+   "label": "Location, Capacity & Asset Link"
+  },
+  {
+   "fieldname": "current_operating_location",
+   "fieldtype": "Data",
+   "label": "Current Operating Location"
+  },
+  {
+   "fieldname": "responsible_handler",
+   "fieldtype": "Link",
+   "label": "Responsible Handler / Supervisor",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_op_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "capacity",
+   "fieldtype": "Float",
+   "label": "Capacity"
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "capacity_uom",
+   "fieldtype": "Link",
+   "label": "Capacity UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Linked ERPNext Asset",
+   "options": "Asset"
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Canonical Source Record"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Data",
+   "label": "Source Document",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 18:21:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Mining Resource",
+ "owner": "Administrator",
+ "permissions": [
+  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mine Manager", "write": 1 },
+  { "create": 1, "read": 1, "role": "Equipment Manager", "write": 1 },
+  { "create": 1, "read": 1, "role": "Processing Plant Manager", "write": 1 },
+  { "read": 1, "role": "Mining Supervisor" },
+  { "read": 1, "role": "Mining Accountant" },
+  { "read": 1, "role": "Mining Viewer" }
+ ],
+ "sort_field": "resource_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "resource_name"
+}

@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "autoname": "field:business_unit_name",
+ "creation": "2026-12-28 18:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "business_unit_name",
+  "business_unit_code",
+  "column_break_1",
+  "company",
+  "is_active",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "business_unit_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Business Unit Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "business_unit_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company (Optional)",
+   "options": "Company"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 18:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Business Unit",
+ "owner": "Administrator",
+ "permissions": [
+  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
+  { "read": 1, "role": "Mine Manager" },
+  { "read": 1, "role": "Mining Accountant" },
+  { "read": 1, "role": "Mining Viewer" }
+ ],
+ "quick_entry": 1,
+ "sort_field": "business_unit_name",
+ "sort_order": "ASC",
+ "states": []
+}

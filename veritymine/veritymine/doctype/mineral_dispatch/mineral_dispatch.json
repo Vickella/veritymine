@@ -7,6 +7,8 @@
  "field_order": [
   "naming_series",
   "company",
+  "branch",
+  "business_unit",
   "dispatch_date",
   "dispatch_type",
   "column_break_1",
@@ -58,6 +60,19 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "default": "Mining",
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
   },
   {
    "default": "Today",
@@ -212,7 +227,7 @@
    "fieldname": "pricing_method",
    "fieldtype": "Select",
    "label": "Pricing Method",
-   "options": "Fixed Price per Tonne\nFixed Price per Gram\nPrice per Kilogram\nQuality-Adjusted Pricing\nManually Approved Market Reference\nBuyer-Confirmed Settlement Price"
+   "options": "Fixed Price per Tonne\nFixed Price per Gram\nFine Gold Content Pricing\nPrice per Kilogram\nQuality-Adjusted Pricing\nManually Approved Market Reference\nBuyer-Confirmed Settlement Price"
   },
   {
    "default": "0",

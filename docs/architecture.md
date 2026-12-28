@@ -14,3 +14,10 @@ This hierarchy is enforced server-side via `veritymine.utils.security.validate_m
 ## Optional Ecosystem Extension Points
 `veritymine.api.integrations` provides documented hooks for `VerityAI`, `VerityGuard`, `VerityTax`, `VerityPayroll`, and authenticated weighbridge hardware adapters without requiring those apps at runtime.
 
+## Organisational Structure & Accounting Dimensions (Phase III)
+- **Company**: Native ERPNext `Company` (legal reporting entity).
+- **Branch**: Native `Branch` extended with branch code, company, physical location, manager, default cost center, operational status, and paired operational warehouses (`<Branch> Equipment and Chemicals` and `<Branch> Gold Storage and Dispatch`).
+- **Business Unit**: `Business Unit` DocType (`Mining`, `Mining Supplies`, `Equipment Hire`, `Mineral Processing`, `Administration`), registered as an Accounting Dimension.
+- **Mining Resource (`Resource`)**: Canonical `Mining Resource` DocType unifying `Mine Working Area` (Shafts/Pits), `Processing Plant` (Tanks/Boilers/Crushers/Roundmills), and `Equipment Register` via `sync_canonical_resource()`, registered as an Accounting Dimension (`Resource`).
+- **Shared Contract**: Compatible with `VerityLogistics` and `VerityHotel` via shared `Branch`, `Business Unit`, `Mine`, and `Mining Resource` Accounting Dimensions, while remaining standalone when sibling apps are not installed.
+

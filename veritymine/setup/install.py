@@ -64,6 +64,7 @@ def after_install():
     ensure_roles()
     ensure_native_role_permissions()
     ensure_item_groups()
+    ensure_business_units()
     ensure_activity_types()
     ensure_mineral_reference_data()
     apply_custom_fields()
@@ -79,6 +80,7 @@ def after_migrate():
     ensure_roles()
     ensure_native_role_permissions()
     ensure_item_groups()
+    ensure_business_units()
     ensure_activity_types()
     ensure_mineral_reference_data()
     apply_custom_fields()
@@ -156,16 +158,28 @@ def ensure_native_role_permissions():
         ("Item", "Stores Officer", 1, 1),
         ("Number Card", "Mine Manager", 0, 0),
         ("Dashboard Chart", "Mine Manager", 0, 0),
+        ("Branch", "Mine Manager", 1, 0),
+        ("Branch", "Mining Accountant", 0, 0),
+        ("Branch", "Stores Officer", 0, 0),
+        ("Branch", "Equipment Hire Officer", 0, 0),
     ]
     for doctype, role, allow_create, allow_write in mappings:
         if not frappe.db.exists("DocType", doctype) or not frappe.db.exists("Role", role):
             continue
-        if not frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+        existing = frappe.db.get_value(
+            "Custom DocPerm",
+            {"parent": doctype, "role": role, "permlevel": 0},
+            ["name", "read", "create", "write"],
+            as_dict=True,
+        )
+        if not existing:
             add_permission(doctype, role, 0)
-        update_permission_property(doctype, role, 0, "read", 1)
-        if allow_create:
+            existing = frappe._dict(read=0, create=0, write=0)
+        if not existing.read:
+            update_permission_property(doctype, role, 0, "read", 1)
+        if allow_create and not existing.create:
             update_permission_property(doctype, role, 0, "create", 1)
-        if allow_write:
+        if allow_write and not existing.write:
             update_permission_property(doctype, role, 0, "write", 1)
 
 
@@ -217,14 +231,50 @@ def ensure_mineral_reference_data():
 
 
 def ensure_accounting_dimension():
-    """Register Mine as an ERPNext Accounting Dimension for mine-level P&L traceability."""
-    if not frappe.db.exists("DocType", "Mine"):
+    """Register Branch, Business Unit, Mine, and Mining Resource as ERPNext Accounting Dimensions."""
+    from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
+        make_dimension_in_accounting_doctypes,
+    )
+
+    dims = [
+        ("Branch", "Branch", "branch"),
+        ("Business Unit", "Business Unit", "business_unit"),
+        ("Mine", "Mine", "mine"),
+        ("Mining Resource", "Resource", "resource"),
+    ]
+    for doctype, label, fieldname in dims:
+        if not frappe.db.exists("DocType", doctype):
+            continue
+        dim_name = frappe.db.get_value("Accounting Dimension", {"document_type": doctype}, "name")
+        if not dim_name:
+            dim = frappe.new_doc("Accounting Dimension")
+            dim.document_type = doctype
+            dim.label = label
+            dim.insert(ignore_permissions=True)
+        else:
+            dim = frappe.get_doc("Accounting Dimension", dim_name)
+        if not frappe.db.has_column("GL Entry", fieldname):
+            make_dimension_in_accounting_doctypes(dim)
+
+
+def ensure_business_units():
+    """Seed standard configurable Business Units idempotently."""
+    if not frappe.db.exists("DocType", "Business Unit"):
         return
-    if not frappe.db.exists("Accounting Dimension", {"document_type": "Mine"}):
-        dim = frappe.new_doc("Accounting Dimension")
-        dim.document_type = "Mine"
-        dim.label = "Mine"
-        dim.insert(ignore_permissions=True)
+    defaults = [
+        ("Mining", "MIN"),
+        ("Mining Supplies", "SUP"),
+        ("Equipment Hire", "HIR"),
+        ("Mineral Processing", "PRC"),
+        ("Administration", "ADM"),
+    ]
+    for name, code in defaults:
+        if not frappe.db.exists("Business Unit", name):
+            doc = frappe.new_doc("Business Unit")
+            doc.business_unit_name = name
+            doc.business_unit_code = code
+            doc.is_active = 1
+            doc.insert(ignore_permissions=True)
 
 
 def ensure_default_settings():

@@ -17,6 +17,9 @@
   "serial_or_registration",
   "column_break_2",
   "current_mine",
+  "owning_branch",
+  "business_unit",
+  "resource",
   "current_project",
   "availability_status",
   "condition_status",
@@ -49,8 +52,8 @@
    "fieldname": "equipment_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Equipment Type",
-   "options": "Truck\nExcavator\nLoader\nCompressor\nGenerator\nCrusher\nMill\nPump\nDrill Rig\nLight Vehicle\nOther"
+   "label": "Equipment / Resource Type",
+   "options": "Truck\nExcavator\nLoader\nCompressor\nGenerator\nCrusher\nRoundmill\nBall Mill\nTank\nBoiler\nMill\nPump\nDrill Rig\nLight Vehicle\nOther"
   },
   {
    "fieldname": "company",
@@ -101,6 +104,26 @@
    "fieldtype": "Link",
    "label": "Current Mine",
    "options": "Mine"
+  },
+  {
+   "fieldname": "owning_branch",
+   "fieldtype": "Link",
+   "label": "Owning Branch",
+   "options": "Branch"
+  },
+  {
+   "default": "Equipment Hire",
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
+  },
+  {
+   "fieldname": "resource",
+   "fieldtype": "Link",
+   "label": "Canonical Resource",
+   "options": "Mining Resource",
+   "read_only": 1
   },
   {
    "fieldname": "current_project",

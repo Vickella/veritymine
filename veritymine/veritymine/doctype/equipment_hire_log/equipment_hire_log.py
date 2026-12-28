@@ -95,6 +95,16 @@ def create_hire_sales_invoice(hire_log_names, submit=0):
     if frappe.db.has_column("Sales Invoice", "custom_mining_support_agreement") and eha.mining_support_agreement:
         si.custom_mining_support_agreement = eha.mining_support_agreement
 
+    from veritymine.utils.dimensions import apply_dimensions_to_target
+    eq_res = frappe.db.get_value("Equipment Register", first.equipment, "resource")
+    eq_branch = frappe.db.get_value("Equipment Register", first.equipment, "owning_branch")
+    eq_bu = frappe.db.get_value("Equipment Register", first.equipment, "business_unit") or "Equipment Hire"
+    apply_dimensions_to_target(
+        si,
+        source_doc=eha,
+        overrides={"branch": eq_branch, "business_unit": eq_bu, "resource": eq_res},
+    )
+
     for log in logs:
         log_eha = frappe.get_doc("Equipment Hire Agreement", log.hire_agreement)
         service_item = next(

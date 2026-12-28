@@ -2,11 +2,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from veritymine.utils.dimensions import apply_dimensions_to_target, inherit_mining_dimensions
 from veritymine.utils.security import validate_mine_hierarchy
 
 
 class MineralDispatch(Document):
     def validate(self):
+        inherit_mining_dimensions(self)
         validate_mine_hierarchy(
             company=self.company,
             mine=self.mine,
@@ -15,7 +17,11 @@ class MineralDispatch(Document):
         )
         if flt(self.dispatch_quantity) <= 0:
             frappe.throw(_("Dispatch Quantity must be greater than zero."))
-        self.expected_gross_value = flt(self.dispatch_quantity) * flt(self.unit_price)
+        if self.pricing_method == "Fine Gold Content Pricing" and flt(self.grade_or_purity) > 0:
+            fine_grams = flt(self.dispatch_quantity) * flt(self.grade_or_purity) / 100.0
+            self.expected_gross_value = fine_grams * flt(self.unit_price)
+        else:
+            self.expected_gross_value = flt(self.dispatch_quantity) * flt(self.unit_price)
 
         if self.dispatch_type in ("Third-Party Agency Dispatch", "Return to Mineral Owner"):
             if not self.custody_receipt and not self.source_stockpile:
@@ -94,7 +100,10 @@ def create_own_mineral_sales_invoice(dispatch_name, submit=0):
 
     row = si.append("items", {})
     row.item_code = doc.item_code
-    row.qty = flt(doc.dispatch_quantity)
+    if doc.pricing_method == "Fine Gold Content Pricing" and flt(doc.grade_or_purity) > 0:
+        row.qty = flt(doc.dispatch_quantity) * flt(doc.grade_or_purity) / 100.0
+    else:
+        row.qty = flt(doc.dispatch_quantity)
     row.rate = flt(doc.unit_price)
     if warehouse:
         row.warehouse = warehouse
@@ -105,6 +114,7 @@ def create_own_mineral_sales_invoice(dispatch_name, submit=0):
     if cost_center:
         row.cost_center = cost_center
 
+    apply_dimensions_to_target(si, source_doc=doc)
     si.insert()
     if int(submit):
         si.submit()

@@ -1,0 +1,26 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-28 18:36:00.000000",
+ "disable_prepared_report": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-28 18:36:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Resource Profitability and Utilisation",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Mining Resource",
+ "report_name": "Resource Profitability and Utilisation",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Mining Administrator" },
+  { "role": "Mine Manager" },
+  { "role": "Equipment Manager" },
+  { "role": "Processing Plant Manager" },
+  { "role": "Mining Accountant" },
+  { "role": "Mining Auditor" }
+ ]
+}

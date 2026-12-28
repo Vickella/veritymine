@@ -11,6 +11,9 @@
   "accounting_policy_type",
   "column_break_1",
   "mine",
+  "branch",
+  "business_unit",
+  "resource",
   "project",
   "mineral",
   "approval_status",
@@ -72,6 +75,28 @@
    "in_list_view": 1,
    "label": "Mine",
    "options": "Mine"
+  },
+  {
+   "fetch_from": "mine.branch",
+   "fetch_if_empty": 1,
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fetch_from": "mine.business_unit",
+   "fetch_if_empty": 1,
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
+  },
+  {
+   "fieldname": "resource",
+   "fieldtype": "Link",
+   "label": "Resource",
+   "options": "Mining Resource"
   },
   {
    "fieldname": "project",

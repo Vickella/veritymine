@@ -10,6 +10,9 @@
   "company",
   "column_break_1",
   "mine",
+  "branch",
+  "business_unit",
+  "resource",
   "plant_type",
   "status",
   "column_break_2",
@@ -59,11 +62,33 @@
    "options": "Mine"
   },
   {
+   "fetch_from": "mine.branch",
+   "fetch_if_empty": 1,
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "default": "Mineral Processing",
+   "fieldname": "business_unit",
+   "fieldtype": "Link",
+   "label": "Business Unit",
+   "options": "Business Unit"
+  },
+  {
+   "fieldname": "resource",
+   "fieldtype": "Link",
+   "label": "Canonical Resource",
+   "options": "Mining Resource",
+   "read_only": 1
+  },
+  {
    "default": "CIL / CIP Gold Plant",
    "fieldname": "plant_type",
    "fieldtype": "Select",
-   "label": "Plant Type",
-   "options": "Crushing & Screening\nGravity & Milling\nFlotation\nCIL / CIP Gold Plant\nSmelter / Refinery\nWashing & Sorting\nMulti-Stage Plant"
+   "label": "Plant / Facility Type",
+   "options": "Crushing & Screening\nGravity & Milling\nFlotation\nCIL / CIP Gold Plant\nSmelter / Refinery\nWashing & Sorting\nTank\nBoiler\nCrusher\nRoundmill\nMulti-Stage Plant"
   },
   {
    "default": "Active",

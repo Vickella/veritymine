@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-28 18:35:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "price_source",
+  "price_date",
+  "column_break_1",
+  "currency",
+  "price_per_troy_oz",
+  "price_per_gram",
+  "column_break_2",
+  "approval_status",
+  "is_stale",
+  "source_reference"
+ ],
+ "fields": [
+  {
+   "default": "VM-GLD-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VM-GLD-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "default": "Fidelity Gold Refinery",
+   "fieldname": "price_source",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Price Source",
+   "options": "Fidelity Gold Refinery\nLBMA Benchmark AM\nLBMA Benchmark PM\nInternational Spot\nManual Approved",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "price_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Publication Date & Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "USD",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "price_per_troy_oz",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price per Troy Oz",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_per_gram",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price per Gram",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Approved",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Approval Status",
+   "options": "Draft\nApproved\nSuperseded"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_stale",
+   "fieldtype": "Check",
+   "label": "Stale (>24h Old)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_reference",
+   "fieldtype": "Data",
+   "label": "Source URL / Bulletin Ref"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 18:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "VerityMine",
+ "name": "Gold Market Price",
+ "owner": "Administrator",
+ "permissions": [
+  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mining Sales Officer", "write": 1 },
+  { "create": 1, "read": 1, "role": "Mining Accountant", "write": 1 },
+  { "read": 1, "role": "Mine Manager" },
+  { "read": 1, "role": "Mining Viewer" }
+ ],
+ "sort_field": "price_date",
+ "sort_order": "DESC",
+ "states": []
+}

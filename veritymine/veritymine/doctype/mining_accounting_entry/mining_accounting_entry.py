@@ -3,11 +3,13 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 from veritymine.utils.accounting import get_default_cost_center, validate_account_company_and_type
+from veritymine.utils.dimensions import apply_dimensions_to_target, inherit_mining_dimensions
 from veritymine.utils.security import validate_mine_hierarchy
 
 
 class MiningAccountingEntry(Document):
     def validate(self):
+        inherit_mining_dimensions(self)
         validate_mine_hierarchy(company=self.company, mine=self.mine, project=self.project)
         if flt(self.amount) <= 0:
             frappe.throw(_("Amount must be greater than zero."))
@@ -31,6 +33,7 @@ class MiningAccountingEntry(Document):
             je.custom_mine = self.mine
         je.append("accounts", {"account": self.debit_account, "debit_in_account_currency": flt(self.amount), "cost_center": cost_center, "project": self.project})
         je.append("accounts", {"account": self.credit_account, "credit_in_account_currency": flt(self.amount), "cost_center": cost_center, "project": self.project})
+        apply_dimensions_to_target(je, source_doc=self)
         je.insert()
         je.submit()
         self.db_set("journal_entry", je.name)

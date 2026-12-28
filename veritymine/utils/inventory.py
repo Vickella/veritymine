@@ -57,6 +57,9 @@ def create_mining_stock_entry(
     posting_date,
     items,
     mine=None,
+    branch=None,
+    business_unit=None,
+    resource=None,
     project=None,
     cost_center=None,
     remarks=None,
@@ -66,6 +69,7 @@ def create_mining_stock_entry(
     submit=True,
 ):
     """Create a native ERPNext Stock Entry with mining dimensions and traceability."""
+    from veritymine.utils.dimensions import apply_dimensions_to_target
     if not items:
         frappe.throw(_("At least one stock item row is required."))
 
@@ -98,6 +102,7 @@ def create_mining_stock_entry(
             item_row.t_warehouse = row["t_warehouse"]
         if row.get("batch_no"):
             item_row.batch_no = row["batch_no"]
+            item_row.use_serial_batch_fields = 1
         if row.get("basic_rate") is not None:
             item_row.basic_rate = flt(row["basic_rate"])
         if row.get("allow_zero_valuation_rate"):
@@ -117,6 +122,16 @@ def create_mining_stock_entry(
                         "amount": flt(cost["amount"]),
                     },
                 )
+
+    apply_dimensions_to_target(
+        se,
+        overrides={
+            "mine": mine,
+            "branch": branch,
+            "business_unit": business_unit,
+            "resource": resource,
+        },
+    )
 
     se.insert()
     if submit:

@@ -3,18 +3,39 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 from veritymine.utils.accounting import get_company_settings, get_default_cost_center
+from veritymine.utils.dimensions import inherit_mining_dimensions
 from veritymine.utils.inventory import create_mining_stock_entry, get_or_create_mineral_batch
 from veritymine.utils.security import validate_mine_hierarchy
 
 
 class MineralProcessingLog(Document):
     def validate(self):
+        inherit_mining_dimensions(self)
         validate_mine_hierarchy(
             company=self.company,
             mine=self.mine,
             project=self.project,
             processing_plant=self.processing_plant,
         )
+        # Prevent incompatible simultaneous assignments to the same Tank or Boiler
+        if self.resource:
+            res_type = frappe.db.get_value("Mining Resource", self.resource, "resource_type")
+            if res_type in ("Tank", "Boiler"):
+                active = frappe.db.exists(
+                    "Mineral Processing Log",
+                    {
+                        "resource": self.resource,
+                        "docstatus": 1,
+                        "batch_status": "Partial / WIP Carry-Forward",
+                        "name": ["!=", self.name],
+                    },
+                )
+                if active:
+                    frappe.throw(
+                        _("{0} {1} is currently occupied by active processing batch {2}.").format(
+                            res_type, self.resource, active
+                        )
+                    )
         total_in = 0.0
         for row in self.inputs:
             if flt(row.input_qty) <= 0:
@@ -106,6 +127,8 @@ class MineralProcessingLog(Document):
                 mine=self.mine,
                 grade=row.output_grade,
             )
+            if not row.batch_no and batch_no:
+                row.db_set("batch_no", batch_no)
             se_items.append(
                 {
                     "item_code": row.item_code,
@@ -140,6 +163,9 @@ class MineralProcessingLog(Document):
                 posting_date=self.processing_date,
                 items=se_items,
                 mine=self.mine,
+                branch=self.branch,
+                business_unit=self.business_unit,
+                resource=self.resource,
                 project=self.project,
                 cost_center=cost_center,
                 remarks=_("Mineral Processing Stage {0} ({1})").format(self.processing_stage, self.name),

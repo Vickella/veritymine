@@ -803,3 +803,488 @@ class TestVerityMine(FrappeTestCase):
             [("Mine", "Mine", "Test Alpha Mine")],
         )
 
+    def test_16_branch_bu_resource_dimensions_and_gl_pnl(self):
+        from veritymine.setup.company_setup import provision_branch_warehouses
+        from veritymine.veritymine.report.branch_and_bu_profitability.branch_and_bu_profitability import execute as bu_pnl
+        from veritymine.veritymine.report.resource_profitability_and_utilisation.resource_profitability_and_utilisation import execute as res_pnl
+
+        if not frappe.db.exists("Branch", "Branch A"):
+            frappe.get_doc({"doctype": "Branch", "branch": "Branch A", "custom_company": self.company}).insert(ignore_permissions=True)
+        wh_map = provision_branch_warehouses("Branch A")
+        self.assertTrue(frappe.db.exists("Warehouse", wh_map["custom_equipment_chemicals_warehouse"]))
+        self.assertTrue(frappe.db.exists("Warehouse", wh_map["custom_gold_storage_warehouse"]))
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            frappe.get_doc(
+                {
+                    "doctype": "Processing Plant",
+                    "plant_name": "Tank T01",
+                    "plant_code": "TANK-T01",
+                    "company": self.company,
+                    "mine": "Test Alpha Mine",
+                    "branch": "Branch A",
+                    "business_unit": "Mineral Processing",
+                    "plant_type": "Tank",
+                    "daily_capacity_tonnes": 50.0,
+                }
+            ).insert(ignore_permissions=True)
+
+        res_name = frappe.db.get_value("Processing Plant", "Tank T01", "resource")
+        self.assertEqual(res_name, "TANK-T01")
+
+        # Post a Sales Invoice with Branch, Business Unit, and Resource dimensions
+        si = frappe.new_doc("Sales Invoice")
+        si.company = self.company
+        si.customer = "Test Small Scale Miner"
+        si.currency = self.currency
+        si.posting_date = nowdate()
+        si.branch = "Branch A"
+        si.business_unit = "Mineral Processing"
+        si.resource = "TANK-T01"
+        si.append(
+            "items",
+            {
+                "item_code": "VM-HIRE-SERVICE",
+                "qty": 1,
+                "rate": 1200.0,
+                "income_account": self.comp_settings.processing_revenue_account,
+                "cost_center": self.comp_settings.default_cost_center,
+                "branch": "Branch A",
+                "business_unit": "Mineral Processing",
+                "resource": "TANK-T01",
+            },
+        )
+        si.insert(ignore_permissions=True)
+        si.submit()
+
+        _, bu_rows = bu_pnl({"company": self.company})
+        match_bu = [r for r in bu_rows if r.branch == "Branch A" and r.business_unit == "Mineral Processing"]
+        self.assertTrue(match_bu)
+        self.assertGreaterEqual(flt(match_bu[0].total_income), 1200.0)
+
+        _, res_rows = res_pnl({"company": self.company, "owning_branch": "Branch A"})
+        match_res = [r for r in res_rows if r.name == "TANK-T01"]
+        self.assertTrue(match_res)
+        self.assertGreaterEqual(flt(match_res[0].direct_income), 1200.0)
+
+    def test_17_tank_occupancy_and_batch_genealogy(self):
+        from veritymine.api.traceability import get_batch_genealogy
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        rom_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Run-of-Mine Ore")
+        fin_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Finished Mineral Product")
+
+        # Seed ROM stock
+        prod = frappe.get_doc(
+            {
+                "doctype": "Mine Production Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "production_date": nowdate(),
+                "mineral": "Gold",
+                "destination_stockpile": "Test ROM Stockpile",
+                "approval_status": "Approved",
+                "accepted_quantity": 10.0,
+                "recognise_inventory": 1,
+                "unit_production_cost": 20.0,
+            }
+        ).insert(ignore_permissions=True)
+        prod.submit()
+
+        p1 = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Tank T01",
+                "resource": "TANK-T01",
+                "processing_stage": "Tank Leaching",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Partial / WIP Carry-Forward",
+                "inputs": [{"item_code": rom_item, "warehouse": self.comp_settings.default_ore_warehouse, "input_qty": 5.0}],
+                "outputs": [{"output_type": "Intermediate / WIP", "item_code": fin_item, "warehouse": self.comp_settings.default_wip_warehouse, "output_qty": 5.0}],
+            }
+        ).insert(ignore_permissions=True)
+        p1.submit()
+
+        # Simultaneous assignment to occupied Tank T01 must be rejected
+        p2 = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Tank T01",
+                "resource": "TANK-T01",
+                "processing_stage": "Tank Leaching",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Completed",
+                "inputs": [{"item_code": rom_item, "warehouse": self.comp_settings.default_ore_warehouse, "input_qty": 5.0}],
+                "outputs": [{"output_type": "Primary Product", "item_code": fin_item, "warehouse": self.comp_settings.default_wip_warehouse, "output_qty": 5.0}],
+            }
+        )
+        self.assertRaises(frappe.ValidationError, p2.insert)
+
+        out_batch = p1.outputs[0].batch_no
+        if out_batch:
+            gen = get_batch_genealogy(out_batch)
+            self.assertTrue(gen["upstream"])
+        p1.cancel()
+
+    def test_18_gold_market_price_and_fine_gold_pricing(self):
+        from veritymine.veritymine.doctype.gold_market_price.gold_market_price import get_latest_gold_prices
+
+        gmp = frappe.get_doc(
+            {
+                "doctype": "Gold Market Price",
+                "price_source": "Fidelity Gold Refinery",
+                "price_date": nowdate(),
+                "currency": "USD",
+                "price_per_troy_oz": 3110.34768,
+                "approval_status": "Approved",
+            }
+        ).insert(ignore_permissions=True)
+        self.assertAlmostEqual(flt(gmp.price_per_gram), 100.0, places=4)
+        self.assertTrue(get_latest_gold_prices())
+
+        # Fine Gold Content Pricing: 50g gross * 90% purity = 45g fine * $100/g = $4,500
+        disp = frappe.get_doc(
+            {
+                "doctype": "Mineral Dispatch",
+                "company": self.company,
+                "dispatch_date": nowdate(),
+                "dispatch_type": "Sale of Own Minerals",
+                "mine": "Test Alpha Mine",
+                "mineral": "Gold",
+                "dispatch_quantity": 50.0,
+                "uom": "Gram",
+                "grade_or_purity": 90.0,
+                "pricing_method": "Fine Gold Content Pricing",
+                "unit_price": 100.0,
+                "currency": self.currency,
+            }
+        ).insert(ignore_permissions=True)
+        self.assertAlmostEqual(flt(disp.expected_gross_value), 4500.0, places=2)
+
+    def test_19_multi_shaft_combined_processing_split_sales_and_reconciliation(self):
+        from veritymine.api.traceability import get_batch_genealogy
+
+        if not frappe.db.exists("Processing Plant", "Tank T01"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        rom_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Run-of-Mine Ore")
+        fin_item = frappe.get_doc("Mineral", "Gold").get_item_for_classification("Finished Mineral Product")
+
+        # Create 2 shafts if not present
+        wa_names = []
+        for code in ("SH-A01", "SH-A02"):
+            wa_name = f"Shaft {code}"
+            if not frappe.db.exists("Mine Working Area", wa_name):
+                wa_doc = frappe.get_doc(
+                    {
+                        "doctype": "Mine Working Area",
+                        "working_area_code": code,
+                        "working_area_name": wa_name,
+                        "working_area_type": "Shaft",
+                        "mine": "Test Alpha Mine",
+                        "company": self.company,
+                        "branch": "Branch A",
+                        "business_unit": "Mining",
+                    }
+                ).insert(ignore_permissions=True)
+                wa_names.append(wa_doc.name)
+            else:
+                wa_names.append(wa_name)
+
+        # Two shaft production logs
+        p_a = frappe.get_doc(
+            {
+                "doctype": "Mine Production Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "working_area": wa_names[0],
+                "production_date": nowdate(),
+                "mineral": "Gold",
+                "destination_stockpile": "Test ROM Stockpile",
+                "approval_status": "Approved",
+                "accepted_quantity": 6.0,
+                "recognise_inventory": 1,
+                "unit_production_cost": 10.0,
+            }
+        ).insert(ignore_permissions=True)
+        p_a.submit()
+
+        p_b = frappe.get_doc(
+            {
+                "doctype": "Mine Production Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "working_area": wa_names[1],
+                "production_date": nowdate(),
+                "mineral": "Gold",
+                "destination_stockpile": "Test ROM Stockpile",
+                "approval_status": "Approved",
+                "accepted_quantity": 4.0,
+                "recognise_inventory": 1,
+                "unit_production_cost": 15.0,
+            }
+        ).insert(ignore_permissions=True)
+        p_b.submit()
+
+        batch_a = frappe.db.get_value("Stock Entry Detail", {"parent": p_a.stock_entry}, "batch_no")
+        batch_b = frappe.db.get_value("Stock Entry Detail", {"parent": p_b.stock_entry}, "batch_no")
+        self.assertTrue(batch_a)
+        self.assertTrue(batch_b)
+
+        # Combined Tank Leaching producing 50g Fine Gold lot
+        proc = frappe.get_doc(
+            {
+                "doctype": "Mineral Processing Log",
+                "company": self.company,
+                "mine": "Test Alpha Mine",
+                "processing_plant": "Tank T01",
+                "resource": "TANK-T01",
+                "processing_stage": "Tank Leaching",
+                "ownership_mode": "Company-Owned",
+                "processing_date": nowdate(),
+                "batch_status": "Completed",
+                "inputs": [
+                    {
+                        "item_code": rom_item,
+                        "warehouse": self.comp_settings.default_ore_warehouse,
+                        "batch_no": batch_a,
+                        "input_qty": 6.0,
+                    },
+                    {
+                        "item_code": rom_item,
+                        "warehouse": self.comp_settings.default_ore_warehouse,
+                        "batch_no": batch_b,
+                        "input_qty": 4.0,
+                    },
+                ],
+                "outputs": [
+                    {
+                        "output_type": "Primary Product",
+                        "item_code": fin_item,
+                        "warehouse": self.comp_settings.default_finished_mineral_warehouse,
+                        "output_qty": 50.0,
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        proc.submit()
+        gold_batch = proc.outputs[0].batch_no
+        self.assertTrue(gold_batch)
+
+        # Forward & backward genealogy checks
+        gen_gold = get_batch_genealogy(gold_batch)
+        upstream_batches = {r.get("input_batch") for r in gen_gold["upstream"]}
+        self.assertIn(batch_a, upstream_batches)
+        self.assertIn(batch_b, upstream_batches)
+
+        # Split sales: two partial Sales Invoices from the single gold batch
+        buyer = "_Test Fidelity Buyer"
+        if not frappe.db.exists("Customer", buyer):
+            frappe.get_doc({"doctype": "Customer", "customer_name": buyer, "customer_group": "Commercial", "territory": "All Territories"}).insert(ignore_permissions=True)
+
+        total_sales_rev = 0.0
+        for qty, rate in ((20.0, 100.0), (30.0, 102.0)):
+            si = frappe.get_doc(
+                {
+                    "doctype": "Sales Invoice",
+                    "company": self.company,
+                    "customer": buyer,
+                    "posting_date": nowdate(),
+                    "update_stock": 1,
+                    "items": [
+                        {
+                            "item_code": fin_item,
+                            "qty": qty,
+                            "rate": rate,
+                            "warehouse": self.comp_settings.default_finished_mineral_warehouse,
+                            "batch_no": gold_batch,
+                            "use_serial_batch_fields": 1,
+                            "income_account": self.comp_settings.mineral_sales_account,
+                            "cost_center": self.comp_settings.default_cost_center,
+                            "branch": "Branch A",
+                            "business_unit": "Mining",
+                        }
+                    ],
+                }
+            ).insert(ignore_permissions=True)
+            si.submit()
+            total_sales_rev += flt(si.grand_total)
+
+        self.assertAlmostEqual(total_sales_rev, 5060.0, places=2)
+
+        # Verify Trial Balance (debits == credits) for company
+        tb = frappe.db.sql(
+            """
+            SELECT SUM(debit) AS total_debit, SUM(credit) AS total_credit
+            FROM `tabGL Entry`
+            WHERE company = %s AND is_cancelled = 0
+            """,
+            self.company,
+            as_dict=True,
+        )[0]
+        self.assertAlmostEqual(flt(tb.total_debit), flt(tb.total_credit), places=2)
+
+    def test_20_consumables_cash_credit_and_branch_transfer(self):
+        from veritymine.setup.company_setup import provision_branch_warehouses
+
+        if not frappe.db.exists("Branch", "Branch A"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+        if not frappe.db.exists("Branch", "Branch B"):
+            frappe.get_doc(
+                {
+                    "doctype": "Branch",
+                    "branch": "Branch B",
+                    "custom_branch_code": "BR-B",
+                    "custom_company": self.company,
+                }
+            ).insert(ignore_permissions=True)
+
+        wh_a = provision_branch_warehouses("Branch A")
+        wh_b = provision_branch_warehouses("Branch B")
+        wh_a_eq = wh_a.get("custom_equipment_chemicals_warehouse")
+        wh_b_eq = wh_b.get("custom_equipment_chemicals_warehouse")
+        self.assertTrue(wh_a_eq)
+        self.assertTrue(wh_b_eq)
+
+        chem_item = "_Test Cyanide Drum"
+        if not frappe.db.exists("Item", chem_item):
+            frappe.get_doc(
+                {
+                    "doctype": "Item",
+                    "item_code": chem_item,
+                    "item_name": chem_item,
+                    "item_group": "Mining Consumables",
+                    "stock_uom": "Litre",
+                    "is_stock_item": 1,
+                }
+            ).insert(ignore_permissions=True)
+
+        # Receive consumables into Branch A Equipment & Chemicals Warehouse
+        se_in = frappe.get_doc(
+            {
+                "doctype": "Stock Entry",
+                "stock_entry_type": "Material Receipt",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "items": [
+                    {
+                        "item_code": chem_item,
+                        "t_warehouse": wh_a_eq,
+                        "qty": 100.0,
+                        "basic_rate": 10.0,
+                        "cost_center": self.comp_settings.default_cost_center,
+                        "branch": "Branch A",
+                        "business_unit": "Mining Supplies",
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        se_in.submit()
+
+        # Branch-to-branch Material Transfer (Branch A -> Branch B)
+        se_xfer = frappe.get_doc(
+            {
+                "doctype": "Stock Entry",
+                "stock_entry_type": "Material Transfer",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "items": [
+                    {
+                        "item_code": chem_item,
+                        "s_warehouse": wh_a_eq,
+                        "t_warehouse": wh_b_eq,
+                        "qty": 40.0,
+                        "cost_center": self.comp_settings.default_cost_center,
+                        "branch": "Branch B",
+                        "business_unit": "Mining Supplies",
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        se_xfer.submit()
+
+        qty_a = frappe.db.get_value("Bin", {"item_code": chem_item, "warehouse": wh_a_eq}, "actual_qty")
+        qty_b = frappe.db.get_value("Bin", {"item_code": chem_item, "warehouse": wh_b_eq}, "actual_qty")
+        self.assertAlmostEqual(flt(qty_a), 60.0, places=2)
+        self.assertAlmostEqual(flt(qty_b), 40.0, places=2)
+
+        # Credit sale from Branch B with Business Unit = Mining Supplies
+        cust = "_Test Chemical Buyer"
+        if not frappe.db.exists("Customer", cust):
+            frappe.get_doc({"doctype": "Customer", "customer_name": cust, "customer_group": "Commercial", "territory": "All Territories"}).insert(ignore_permissions=True)
+
+        si = frappe.get_doc(
+            {
+                "doctype": "Sales Invoice",
+                "company": self.company,
+                "customer": cust,
+                "posting_date": nowdate(),
+                "update_stock": 1,
+                "items": [
+                    {
+                        "item_code": chem_item,
+                        "qty": 10.0,
+                        "rate": 18.0,
+                        "warehouse": wh_b_eq,
+                        "income_account": self.comp_settings.mineral_sales_account,
+                        "cost_center": self.comp_settings.default_cost_center,
+                        "branch": "Branch B",
+                        "business_unit": "Mining Supplies",
+                    }
+                ],
+            }
+        ).insert(ignore_permissions=True)
+        si.submit()
+        gl_bu = frappe.db.get_value(
+            "GL Entry",
+            {"voucher_no": si.name, "account": self.comp_settings.mineral_sales_account, "is_cancelled": 0},
+            "business_unit",
+        )
+        self.assertEqual(gl_bu, "Mining Supplies")
+
+    def test_21_multicurrency_settlement_and_accounting_entry_dimensions(self):
+        if not frappe.db.exists("Branch", "Branch A"):
+            self.test_16_branch_bu_resource_dimensions_and_gl_pnl()
+
+        mae = frappe.get_doc(
+            {
+                "doctype": "Mining Accounting Entry",
+                "company": self.company,
+                "posting_date": nowdate(),
+                "accounting_policy_type": "IFRS 6: Exploration Expense / Write-Off",
+                "mine": "Test Alpha Mine",
+                "branch": "Branch A",
+                "business_unit": "Mining",
+                "resource": "TANK-T01",
+                "currency": self.currency,
+                "amount": 250.0,
+                "debit_account": self.comp_settings.royalties_expense_account,
+                "credit_account": self.comp_settings.miner_proceeds_payable_account,
+                "policy_basis_notes": "Phase III dimension propagation test",
+                "approval_status": "Approved",
+            }
+        ).insert(ignore_permissions=True)
+        mae.submit()
+        self.assertTrue(mae.journal_entry)
+
+        gl_rows = frappe.get_all(
+            "GL Entry",
+            filters={"voucher_no": mae.journal_entry, "is_cancelled": 0},
+            fields=["branch", "business_unit", "resource"],
+        )
+        self.assertTrue(gl_rows)
+        for row in gl_rows:
+            self.assertEqual(row.branch, "Branch A")
+            self.assertEqual(row.business_unit, "Mining")
+            self.assertEqual(row.resource, "TANK-T01")
+        mae.cancel()
+
+

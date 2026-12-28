@@ -86,6 +86,45 @@ def provision_company_setup(company):
     return settings.name
 
 
+@frappe.whitelist()
+def provision_branch_warehouses(branch_name):
+    """Create the two primary branch operational warehouses:
+    1. <Branch> Equipment and Chemicals
+    2. <Branch> Gold Storage and Dispatch
+    """
+    require_roles(["Mining Administrator", "Mine Manager"], _("provisioning branch warehouses"))
+    branch = frappe.get_doc("Branch", branch_name)
+    company = getattr(branch, "custom_company", None) or frappe.db.get_value("Company", {}, "name")
+    if not company:
+        frappe.throw(_("Company is required on Branch {0} to provision warehouses.").format(branch_name))
+    abbr = frappe.get_cached_value("Company", company, "abbr")
+    parent_wh = frappe.db.get_value("Warehouse", {"company": company, "is_group": 1}, "name")
+
+    specs = [
+        ("custom_equipment_chemicals_warehouse", f"{branch.name} Equipment and Chemicals"),
+        ("custom_gold_storage_warehouse", f"{branch.name} Gold Storage and Dispatch"),
+    ]
+    created = {}
+    for field, label in specs:
+        existing = branch.get(field)
+        if existing and frappe.db.exists("Warehouse", existing):
+            created[field] = existing
+            continue
+        wh_name = f"{label} - {abbr}"
+        if not frappe.db.exists("Warehouse", wh_name):
+            wh = frappe.new_doc("Warehouse")
+            wh.warehouse_name = label
+            wh.company = company
+            wh.parent_warehouse = parent_wh
+            if frappe.db.has_column("Warehouse", "custom_is_mining_warehouse"):
+                wh.custom_is_mining_warehouse = 1
+            wh.insert(ignore_permissions=True)
+            wh_name = wh.name
+        branch.db_set(field, wh_name)
+        created[field] = wh_name
+    return created
+
+
 def _get_or_create_account(company, abbr, currency, account_name, root_type, account_type, parent_candidates):
     full_name = f"{account_name} - {abbr}"
     if frappe.db.exists("Account", full_name):
