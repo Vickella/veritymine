@@ -29,6 +29,7 @@ RETAIN_WORKSPACE_NAMES = {
     "VerityLogistics Freight",
     "VerityHotel",
     "POSNext",
+    "VerityPOS",
     "Cash Book",
     "Verity Payroll",
     "Fiscalisation",
