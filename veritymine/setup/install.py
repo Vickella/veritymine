@@ -181,6 +181,10 @@ def ensure_native_role_permissions():
             update_permission_property(doctype, role, 0, "create", 1)
         if allow_write and not existing.write:
             update_permission_property(doctype, role, 0, "write", 1)
+        if doctype == "Branch" and not frappe.db.get_value(
+            "Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}, "report"
+        ):
+            update_permission_property(doctype, role, 0, "report", 1)
 
 
 def ensure_item_groups():

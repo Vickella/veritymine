@@ -181,14 +181,14 @@
  "name": "Mining Resource",
  "owner": "Administrator",
  "permissions": [
-  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mine Manager", "write": 1 },
-  { "create": 1, "read": 1, "role": "Equipment Manager", "write": 1 },
-  { "create": 1, "read": 1, "role": "Processing Plant Manager", "write": 1 },
-  { "read": 1, "role": "Mining Supervisor" },
-  { "read": 1, "role": "Mining Accountant" },
-  { "read": 1, "role": "Mining Viewer" }
+  { "create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "read": 1, "report": 1, "role": "Mining Administrator", "write": 1 },
+  { "create": 1, "read": 1, "report": 1, "role": "Mine Manager", "write": 1 },
+  { "create": 1, "read": 1, "report": 1, "role": "Equipment Manager", "write": 1 },
+  { "create": 1, "read": 1, "report": 1, "role": "Processing Plant Manager", "write": 1 },
+  { "read": 1, "report": 1, "role": "Mining Supervisor" },
+  { "read": 1, "report": 1, "role": "Mining Accountant" },
+  { "read": 1, "report": 1, "role": "Mining Viewer" }
  ],
  "sort_field": "resource_name",
  "sort_order": "ASC",

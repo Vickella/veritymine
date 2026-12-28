@@ -19,6 +19,7 @@
   { "role": "Mining Administrator" },
   { "role": "Mining Accountant" },
   { "role": "Mine Manager" },
+  { "role": "Mine Manager" },
   { "role": "Mining Auditor" }
  ]
 }

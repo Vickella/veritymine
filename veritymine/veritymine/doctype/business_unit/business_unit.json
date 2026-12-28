@@ -59,11 +59,11 @@
  "name": "Business Unit",
  "owner": "Administrator",
  "permissions": [
-  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
-  { "create": 1, "read": 1, "role": "Mining Administrator", "write": 1 },
-  { "read": 1, "role": "Mine Manager" },
-  { "read": 1, "role": "Mining Accountant" },
-  { "read": 1, "role": "Mining Viewer" }
+  { "create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "read": 1, "report": 1, "role": "Mining Administrator", "write": 1 },
+  { "read": 1, "report": 1, "role": "Mine Manager" },
+  { "read": 1, "report": 1, "role": "Mining Accountant" },
+  { "read": 1, "report": 1, "role": "Mining Viewer" }
  ],
  "quick_entry": 1,
  "sort_field": "business_unit_name",
