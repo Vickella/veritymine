@@ -102,12 +102,12 @@ class MiningResource(Document):
                 self.source_document if self.source_doctype == "Processing Plant" else None
             ) or frappe.db.get_value("Processing Plant", {"resource": self.name}, "name")
             plant_type_map = {
-                "Tank": "Leach / CIL Tank",
-                "Boiler": "Elution / Boiler",
-                "Crusher": "Crushing Circuit",
+                "Tank": "Tank",
+                "Boiler": "Boiler",
+                "Crusher": "Crusher",
                 "Roundmill": "Roundmill",
-                "Ball Mill": "Ball Mill",
-                "Processing Facility": "Complete Processing Plant",
+                "Ball Mill": "Gravity & Milling",
+                "Processing Facility": "Multi-Stage Plant",
             }
             if not pp_name or not frappe.db.exists("Processing Plant", pp_name):
                 pp = frappe.get_doc({
