@@ -64,7 +64,7 @@ def execute(filters=None):
     for r in resources:
         proc_stats = frappe.db.sql(
             """
-            SELECT COUNT(*) AS cnt, COALESCE(SUM(total_input_qty), 0) AS qty
+            SELECT COUNT(*) AS cnt, COALESCE(SUM(total_input_dry_qty), 0) AS qty
             FROM `tabMineral Processing Log`
             WHERE resource = %s AND docstatus = 1
             """,
