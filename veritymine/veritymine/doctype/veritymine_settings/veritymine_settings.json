@@ -28,6 +28,9 @@
   "enable_mineral_trading",
   "enable_mining_support_recovery",
   "enable_agency_settlement",
+  "company_config_tab",
+  "company_config_section",
+  "company_configurations",
   "controls_tab",
   "controls_section",
   "require_weighbridge_for_ore_receipt",
@@ -183,6 +186,22 @@
    "fieldname": "enable_agency_settlement",
    "fieldtype": "Check",
    "label": "Agency & Mineral Settlement"
+  },
+  {
+   "fieldname": "company_config_tab",
+   "fieldtype": "Tab Break",
+   "label": "Company Configuration"
+  },
+  {
+   "fieldname": "company_config_section",
+   "fieldtype": "Section Break",
+   "label": "Per-Company Cost Centers, Warehouses, Accounts & IFRS Policies"
+  },
+  {
+   "fieldname": "company_configurations",
+   "fieldtype": "Table",
+   "label": "Company Configurations",
+   "options": "VerityMine Company Profile"
   },
   {
    "fieldname": "controls_tab",

@@ -23,7 +23,8 @@ def generate_demo_data(company=None):
         frappe.throw(_("No Company found for demo data generation."))
 
     provision_company_setup(company)
-    comp_settings = frappe.get_doc("Mine Company Settings", company)
+    from veritymine.utils.accounting import get_company_settings
+    comp_settings = get_company_settings(company)
 
     for m_name in ("Gold", "Chrome"):
         activate_mineral_items(m_name)

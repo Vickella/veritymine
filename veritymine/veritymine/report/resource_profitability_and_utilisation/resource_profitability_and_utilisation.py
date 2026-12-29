@@ -24,6 +24,8 @@ def execute(filters=None):
         {"label": _("Direct Expense (GL)"), "fieldname": "direct_expense", "fieldtype": "Currency", "width": 125},
         {"label": _("Net Contribution (GL)"), "fieldname": "net_contribution", "fieldtype": "Currency", "width": 135},
         {"label": _("Margin (%)"), "fieldname": "margin_pct", "fieldtype": "Percent", "width": 85},
+        {"label": _("Rev / Unit"), "fieldname": "rev_per_unit", "fieldtype": "Currency", "width": 100},
+        {"label": _("Cost / Unit"), "fieldname": "cost_per_unit", "fieldtype": "Currency", "width": 100},
     ]
 
     conditions = ["1=1"]
@@ -125,5 +127,7 @@ def execute(filters=None):
             r.direct_expense = 0.0
         r.net_contribution = flt(r.direct_income - r.direct_expense, 2)
         r.margin_pct = flt((r.net_contribution / r.direct_income) * 100.0, 1) if r.direct_income else 0.0
+        r.rev_per_unit = flt(r.direct_income / r.qty_handled, 2) if r.qty_handled else 0.0
+        r.cost_per_unit = flt(r.direct_expense / r.qty_handled, 2) if r.qty_handled else 0.0
 
     return columns, resources

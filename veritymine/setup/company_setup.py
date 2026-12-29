@@ -16,12 +16,10 @@ def provision_company_setup(company):
     abbr = frappe.get_cached_value("Company", company, "abbr")
     currency = frappe.get_cached_value("Company", company, "default_currency")
 
-    settings_name = frappe.db.get_value("Mine Company Settings", {"company": company}, "name")
-    if settings_name:
-        settings = frappe.get_doc("Mine Company Settings", settings_name)
-    else:
-        settings = frappe.new_doc("Mine Company Settings")
-        settings.company = company
+    vms = frappe.get_doc("VerityMine Settings")
+    settings = next((r for r in (vms.company_configurations or []) if r.company == company), None)
+    if not settings:
+        settings = vms.append("company_configurations", {"company": company})
 
     # 1. Default Cost Center
     if not settings.default_cost_center:
@@ -82,8 +80,9 @@ def provision_company_setup(company):
                 settings.set(field, acc_name)
 
     settings.is_configured = 1
-    settings.save(ignore_permissions=True)
-    return settings.name
+    vms.save(ignore_permissions=True)
+    frappe.clear_cache(doctype="VerityMine Settings")
+    return company
 
 
 @frappe.whitelist()

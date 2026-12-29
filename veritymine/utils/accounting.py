@@ -5,21 +5,25 @@ from erpnext.setup.utils import get_exchange_rate
 
 
 def get_company_settings(company, throw_if_missing=True):
-    """Fetch Mine Company Settings for the given company."""
+    """Fetch company-specific configuration from consolidated VerityMine Settings."""
     if not company:
         if throw_if_missing:
-            frappe.throw(_("Company is required to load Mine Company Settings."))
+            frappe.throw(_("Company is required to load VerityMine Settings."))
         return None
-    name = frappe.db.get_value("Mine Company Settings", {"company": company}, "name")
-    if not name:
-        if throw_if_missing:
-            frappe.throw(
-                _("Mine Company Settings not configured for company {0}. Please run Company Setup first.").format(
-                    company
-                )
+    vms = frappe.get_cached_doc("VerityMine Settings")
+    for row in vms.get("company_configurations") or []:
+        if row.company == company:
+            return row
+    # Pre-patch fallback if Mine Company Settings still exists
+    if frappe.db.exists("DocType", "Mine Company Settings") and frappe.db.exists("Mine Company Settings", company):
+        return frappe.get_cached_doc("Mine Company Settings", company)
+    if throw_if_missing:
+        frappe.throw(
+            _("Company Configuration not found for {0} in VerityMine Settings. Please run Provision Company Defaults first.").format(
+                company
             )
-        return None
-    return frappe.get_cached_doc("Mine Company Settings", name)
+        )
+    return None
 
 
 def get_company_currency(company):

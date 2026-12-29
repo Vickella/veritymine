@@ -181,7 +181,7 @@ def post_security_deposit(agreement_name, bank_account):
     settings = get_company_settings(doc.company, throw_if_missing=True)
     dep_acc = settings.rental_security_deposit_account
     if not dep_acc:
-        frappe.throw(_("Rental Security Deposits account must be configured in Mine Company Settings."))
+        frappe.throw(_("Rental Security Deposits account must be configured for {0} in VerityMine Settings.").format(doc.company))
     cost_center = get_default_cost_center(doc.company, doc.mine, doc.project)
 
     je = frappe.new_doc("Journal Entry")

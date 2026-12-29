@@ -231,6 +231,7 @@ CANONICAL_SIDEBAR_ORDER = [
     ("Accounting", 10.0),
     ("Payables", 10.1),
     ("Receivables", 10.2),
+    ("Cash Book", 10.25),
     ("Financial Reports", 10.3),
     ("Buying", 11.0),
     ("Selling", 12.0),

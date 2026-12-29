@@ -57,9 +57,8 @@
   { "hidden": 0, "is_query_report": 1, "label": "Compliance & Expiry Register", "link_to": "Mining Compliance and Expiry Register", "link_type": "Report", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 0, "label": "Mining Incidents", "link_to": "Mining Incident", "link_type": "DocType", "onboard": 0, "type": "Link" },
 
-  { "hidden": 0, "is_query_report": 0, "label": "Configuration", "link_count": 5, "onboard": 0, "type": "Card Break" },
+  { "hidden": 0, "is_query_report": 0, "label": "Configuration", "link_count": 4, "onboard": 0, "type": "Card Break" },
   { "hidden": 0, "is_query_report": 0, "label": "VerityMine Settings", "link_to": "VerityMine Settings", "link_type": "DocType", "onboard": 0, "type": "Link" },
-  { "hidden": 0, "is_query_report": 0, "label": "Mine Company Settings", "link_to": "Mine Company Settings", "link_type": "DocType", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 0, "label": "Branches", "link_to": "Branch", "link_type": "DocType", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 0, "label": "Business Units", "link_to": "Business Unit", "link_type": "DocType", "onboard": 0, "type": "Link" },
   { "hidden": 0, "is_query_report": 0, "label": "Minerals", "link_to": "Mineral", "link_type": "DocType", "onboard": 0, "type": "Link" }

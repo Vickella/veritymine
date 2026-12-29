@@ -38,7 +38,8 @@ class TestVerityMine(FrappeTestCase):
         )
         cls.currency = frappe.get_cached_value("Company", cls.company, "default_currency")
         provision_company_setup(cls.company)
-        cls.comp_settings = frappe.get_doc("Mine Company Settings", cls.company)
+        from veritymine.utils.accounting import get_company_settings
+        cls.comp_settings = get_company_settings(cls.company)
         activate_mineral_items("Gold")
 
         cls.bank_account = (
@@ -178,7 +179,9 @@ class TestVerityMine(FrappeTestCase):
         self.assertTrue(frappe.db.exists("Mineral", "Lithium"))
         self.assertTrue(frappe.db.exists("Role", "Settlement Officer"))
         self.assertTrue(frappe.db.exists("Workspace", "VerityMine"))
-        self.assertTrue(frappe.db.exists("Mine Company Settings", self.company))
+        from veritymine.utils.accounting import get_company_settings
+        cfg = get_company_settings(self.company)
+        self.assertTrue(cfg and cfg.is_configured)
 
     def test_02_weighted_average_grade(self):
         # 100t @ 3 g/t + 200t @ 6 g/t = 5.0 g/t (NOT 4.5 g/t)
@@ -2227,6 +2230,16 @@ class TestVerityMine(FrappeTestCase):
         names_80 = {r["name"] for r in rows_80}
         self.assertIn("T34-TNK-80", names_80)
         self.assertNotIn("T34-TNK-30", names_80)
+
+    def test_35_settings_consolidation_and_multi_company_isolation(self):
+        """Verify Mine Company Settings is retired and VerityMine Settings isolates per-company profiles."""
+        from veritymine.utils.accounting import get_company_settings
+
+        self.assertFalse(frappe.db.exists("DocType", "Mine Company Settings"))
+        cfg = get_company_settings(self.company)
+        self.assertEqual(cfg.company, self.company)
+        self.assertTrue(cfg.mineral_sales_account)
+        self.assertTrue(cfg.miner_proceeds_payable_account)
 
 
 

@@ -28,7 +28,12 @@ frappe.query_reports["Resource Profitability and Utilisation"] = {
         if (data && data.name && ["direct_income", "direct_expense", "net_contribution"].includes(column.fieldname)) {
             const comp = encodeURIComponent(frappe.query_report.get_filter_value("company") || "");
             const res = encodeURIComponent(data.name);
-            return `<a href="/app/query-report/General%20Ledger?company=${comp}&resource=${res}">${value}</a>`;
+            const fd = encodeURIComponent(frappe.query_report.get_filter_value("from_date") || "");
+            const td = encodeURIComponent(frappe.query_report.get_filter_value("to_date") || "");
+            if (column.fieldname === "direct_expense") {
+                return `<a href="/app/query-report/Expense%20Analysis?company=${comp}&resource=${res}&from_date=${fd}&to_date=${td}">${value}</a>`;
+            }
+            return `<a href="/app/query-report/General%20Ledger?company=${comp}&resource=${res}&from_date=${fd}&to_date=${td}">${value}</a>`;
         }
         return value;
     },

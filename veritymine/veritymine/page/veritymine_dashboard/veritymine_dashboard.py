@@ -82,13 +82,9 @@ def get_dashboard_data(
     total_rev = flt(totals.total_revenue)
     total_exp = flt(totals.total_expenses)
 
-    # Account-level breakdown if Mine Company Settings configured
-    comp_cfg = frappe.db.get_value(
-        "Mine Company Settings",
-        company,
-        ["mineral_sales_account", "equipment_hire_revenue_account", "processing_revenue_account", "miner_proceeds_payable_account"],
-        as_dict=True,
-    ) if company and frappe.db.exists("Mine Company Settings", company) else frappe._dict()
+    # Account-level breakdown from consolidated VerityMine Settings
+    from veritymine.utils.accounting import get_company_settings
+    comp_cfg = get_company_settings(company, throw_if_missing=False) or frappe._dict()
 
     def _acc_net(acc_name, root="Income"):
         if not acc_name:

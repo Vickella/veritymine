@@ -1,4 +1,4 @@
 [pre_model_sync]
 
 [post_model_sync]
-
+veritymine.patches.consolidate_mine_company_settings

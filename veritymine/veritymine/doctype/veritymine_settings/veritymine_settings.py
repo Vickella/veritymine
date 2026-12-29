@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 from frappe.model.document import Document
 from veritymine.setup.workspace_config import (
     _apply_rules_to_workspaces,
@@ -7,6 +8,19 @@ from veritymine.setup.workspace_config import (
 
 
 class VerityMineSettings(Document):
+    def validate(self):
+        seen_companies = set()
+        for row in self.get("company_configurations") or []:
+            if not row.company:
+                frappe.throw(_("Company is required in Company Configurations."))
+            if row.company in seen_companies:
+                frappe.throw(_("Duplicate Company Configuration for {0}.").format(row.company))
+            seen_companies.add(row.company)
+            if row.default_cost_center:
+                cc_co = frappe.db.get_value("Cost Center", row.default_cost_center, "company")
+                if cc_co and cc_co != row.company:
+                    frappe.throw(_("Cost Center {0} belongs to {1}, not {2}.").format(row.default_cost_center, cc_co, row.company))
+
     def on_update(self):
         if self.enable_mining_workspace_profile and self.workspace_visibility_rules:
             _apply_rules_to_workspaces(self.workspace_visibility_rules)

@@ -175,7 +175,7 @@ class MineralSettlement(Document):
         settings = get_company_settings(self.company, throw_if_missing=True)
         proceeds_payable_acc = settings.miner_proceeds_payable_account
         if not proceeds_payable_acc:
-            frappe.throw(_("Miner Proceeds Payable Account must be configured in Mine Company Settings."))
+            frappe.throw(_("Miner Proceeds Payable Account must be configured for {0} in VerityMine Settings.").format(self.company))
 
         cost_center = get_default_cost_center(self.company, self.mine)
         gross_proceeds = flt(self.gross_settlement_value) - flt(self.buyer_deductions)
