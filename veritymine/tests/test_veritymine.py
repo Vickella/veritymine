@@ -1970,8 +1970,8 @@ class TestVerityMine(FrappeTestCase):
         ensure_redesigned_workspace()  # Idempotency check
         ws = frappe.get_doc("Workspace", "VerityMine")
         self.assertIn("VerityMine Dashboard", ws.content or "")
-        self.assertIn("Mining Supplies & Inventory", ws.content or "")
-        self.assertIn("Gold Sales & Custody", ws.content or "")
+        self.assertIn("Mining Supplies", ws.content or "")
+        self.assertIn("Gold & Settlements", ws.content or "")
         self.assertLessEqual(len(ws.number_cards), 4)
 
         link_targets = {l.link_to for l in ws.links if l.link_to}
@@ -2098,8 +2098,8 @@ class TestVerityMine(FrappeTestCase):
                 "resource_code": code,
                 "resource_name": "Test 80T Tank 01",
                 "resource_type": "Tank",
-                "company": self.company_a,
-                "mine": self.mine_a1,
+                "company": self.company,
+                "mine": self.mine,
                 "capacity_category": "80 Tonne",
                 "hire_eligible": 1,
                 "service_item": "Test Tank Hire Service",
@@ -2118,13 +2118,13 @@ class TestVerityMine(FrappeTestCase):
 
         eha = frappe.get_doc({
             "doctype": "Equipment Hire Agreement",
-            "company": self.company_a,
-            "customer": self.cust_a,
-            "mine": self.mine_a1,
+            "company": self.company,
+            "customer": self.customer,
+            "mine": self.mine,
             "agreement_date": nowdate(),
             "commencement_date": nowdate(),
             "expected_return_date": add_days(nowdate(), 5),
-            "currency": self.currency_a,
+            "currency": "USD",
             "equipment_lines": [{"resource": res.name, "expected_usage": 5}],
         }).insert(ignore_permissions=True)
         eha.submit()
