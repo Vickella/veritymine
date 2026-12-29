@@ -550,11 +550,15 @@ class TestVerityMine(FrappeTestCase):
         after_migrate()
         self.assertEqual(frappe.db.get_value("Workspace", "Website", "is_hidden"), 0)
 
-        # Restore default visibility
+        # Restore default visibility (must match recorded pre-VerityMine previous_is_hidden)
+        expected_build_prev = next(
+            (int(r.previous_is_hidden or 0) for r in settings.workspace_visibility_rules if r.workspace == "Build"),
+            0,
+        )
         restore_default_workspace_visibility()
         settings.reload()
         self.assertEqual(settings.enable_mining_workspace_profile, 0)
-        self.assertEqual(frappe.db.get_value("Workspace", "Build", "is_hidden"), 0)
+        self.assertEqual(frappe.db.get_value("Workspace", "Build", "is_hidden"), expected_build_prev)
 
         # Re-apply mining profile cleanly
         apply_default_workspace_profile(force_reset=True)
@@ -1351,6 +1355,7 @@ class TestVerityMine(FrappeTestCase):
             {
                 "doctype": "Purchase Invoice",
                 "company": self.company,
+                "currency": self.currency,
                 "supplier": sup,
                 "posting_date": nowdate(),
                 "branch": "Branch A",
@@ -1899,6 +1904,7 @@ class TestVerityMine(FrappeTestCase):
             {
                 "doctype": "Purchase Invoice",
                 "company": self.company,
+                "currency": self.currency,
                 "supplier": sup,
                 "posting_date": nowdate(),
                 "items": [{"item_code": svc_item, "qty": 1, "rate": 100.0, "expense_account": exp_acc, "cost_center": self.comp_settings.default_cost_center}],
@@ -2035,16 +2041,16 @@ class TestVerityMine(FrappeTestCase):
                     {"currency": "USD", "symbol": "XAU", "price": self.price_oz, "updatedAt": self.dt_str}
                 )
 
-        # 1. Create first automated snapshot
-        r1 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2026-12-28T20:00:00Z"))
+        # 1. Create first automated snapshot (use deterministic future date so live market prices don't shadow it)
+        r1 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2099-12-28T20:00:00Z"))
         self.assertEqual(r1["status"], "created")
 
         # 2. Duplicate prevention on identical timestamp + price
-        r2 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2026-12-28T20:00:00Z"))
+        r2 = sync_gold_market_prices(force=True, provider=_StubProvider(3110.34768, "2099-12-28T20:00:00Z"))
         self.assertEqual(r2["status"], "unchanged")
 
         # 3. Second snapshot with updated price -> computes positive delta
-        r3 = sync_gold_market_prices(force=True, provider=_StubProvider(3421.382448, "2026-12-28T21:00:00Z"))
+        r3 = sync_gold_market_prices(force=True, provider=_StubProvider(3421.382448, "2099-12-28T21:00:00Z"))
         self.assertEqual(r3["status"], "created")
 
         latest = [r for r in get_latest_gold_prices() if r.price_source == "International Spot"]

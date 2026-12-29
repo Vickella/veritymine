@@ -2,3 +2,4 @@
 
 [post_model_sync]
 veritymine.patches.consolidate_mine_company_settings
+veritymine.patches.ensure_settings_consolidation_followup
