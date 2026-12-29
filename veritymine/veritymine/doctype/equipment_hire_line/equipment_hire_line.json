@@ -4,6 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "resource",
   "equipment",
   "service_item",
   "billing_basis",
@@ -13,6 +14,13 @@
   "operator_included"
  ],
  "fields": [
+  {
+   "fieldname": "resource",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mining Resource",
+   "options": "Mining Resource"
+  },
   {
    "fieldname": "equipment",
    "fieldtype": "Link",

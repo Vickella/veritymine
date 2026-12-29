@@ -24,10 +24,35 @@
   "capacity",
   "column_break_op_1",
   "capacity_uom",
+  "capacity_category",
   "asset",
+  "shaft_section",
+  "mining_claim",
+  "primary_mineral",
+  "col_shaft_1",
+  "production_capacity",
+  "production_capacity_uom",
+  "equipment_section",
+  "equipment_type",
+  "meter_type",
+  "col_eq_1",
+  "maintenance_status",
+  "processing_facility",
+  "pricing_section",
+  "hire_eligible",
+  "service_item",
+  "default_billing_basis",
+  "col_price_1",
+  "price_list",
+  "standard_rate",
+  "default_income_account",
   "links_section",
   "source_doctype",
-  "source_document"
+  "source_document",
+  "linked_working_area",
+  "col_links_1",
+  "linked_processing_plant",
+  "linked_equipment"
  ],
  "fields": [
   {
@@ -50,6 +75,7 @@
    "fieldname": "resource_type",
    "fieldtype": "Select",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Resource Type",
    "options": "Shaft\nMining Pit\nMining Block\nTank\nBoiler\nCrusher\nRoundmill\nBall Mill\nPump\nGenerator\nCompressor\nExcavator\nTruck\nProcessing Facility\nOther",
    "reqd": 1
@@ -58,6 +84,7 @@
    "fieldname": "company",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Company",
    "options": "Company",
    "reqd": 1
@@ -70,6 +97,7 @@
    "fieldname": "owning_branch",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Owning Branch",
    "options": "Branch"
   },
@@ -82,6 +110,7 @@
   {
    "fieldname": "mine",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Mine",
    "options": "Mine"
   },
@@ -114,6 +143,7 @@
    "fieldname": "availability_status",
    "fieldtype": "Select",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Availability",
    "options": "Available\nIn Use\nReserved\nOccupied / Processing\nOn Hire\nUnder Maintenance\nUnavailable"
   },
@@ -151,31 +181,189 @@
    "options": "UOM"
   },
   {
+   "depends_on": "eval:['Tank','Boiler','Crusher','Roundmill','Ball Mill','Processing Facility'].includes(doc.resource_type)",
+   "fieldname": "capacity_category",
+   "fieldtype": "Select",
+   "label": "Capacity Category",
+   "options": "\n30 Tonne\n50 Tonne\n80 Tonne\nStandard\nCustom"
+  },
+  {
    "fieldname": "asset",
    "fieldtype": "Link",
    "label": "Linked ERPNext Asset",
    "options": "Asset"
   },
   {
+   "depends_on": "eval:['Shaft','Mining Pit','Mining Block'].includes(doc.resource_type)",
+   "fieldname": "shaft_section",
+   "fieldtype": "Section Break",
+   "label": "Extraction & Working Area Details"
+  },
+  {
+   "fieldname": "mining_claim",
+   "fieldtype": "Link",
+   "label": "Mining Claim",
+   "options": "Mining Claim"
+  },
+  {
+   "fieldname": "primary_mineral",
+   "fieldtype": "Link",
+   "label": "Primary Mineral",
+   "options": "Mineral"
+  },
+  {
+   "fieldname": "col_shaft_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "production_capacity",
+   "fieldtype": "Float",
+   "label": "Production Capacity"
+  },
+  {
+   "default": "Tonne",
+   "fieldname": "production_capacity_uom",
+   "fieldtype": "Link",
+   "label": "Production Capacity UOM",
+   "options": "UOM"
+  },
+  {
+   "depends_on": "eval:['Pump','Generator','Compressor','Excavator','Truck','Other','Tank','Boiler','Crusher','Roundmill','Ball Mill','Processing Facility'].includes(doc.resource_type)",
+   "fieldname": "equipment_section",
+   "fieldtype": "Section Break",
+   "label": "Equipment & Facility Operations"
+  },
+  {
+   "depends_on": "eval:['Pump','Generator','Compressor','Excavator','Truck','Other'].includes(doc.resource_type)",
+   "fieldname": "equipment_type",
+   "fieldtype": "Data",
+   "label": "Equipment Classification"
+  },
+  {
+   "default": "Hours",
+   "depends_on": "eval:['Pump','Generator','Compressor','Excavator','Truck','Other'].includes(doc.resource_type)",
+   "fieldname": "meter_type",
+   "fieldtype": "Select",
+   "label": "Meter Type",
+   "options": "Hours\nKilometres\nUnits\nNone"
+  },
+  {
+   "fieldname": "col_eq_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Operational",
+   "fieldname": "maintenance_status",
+   "fieldtype": "Select",
+   "label": "Maintenance Status",
+   "options": "Operational\nService Due\nUnder Maintenance\nBreakdown"
+  },
+  {
+   "depends_on": "eval:['Tank','Boiler','Crusher','Roundmill','Ball Mill'].includes(doc.resource_type)",
+   "fieldname": "processing_facility",
+   "fieldtype": "Link",
+   "label": "Parent Processing Facility",
+   "options": "Processing Plant"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Booking & Pricing Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "hire_eligible",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Available for Booking / Hire"
+  },
+  {
+   "depends_on": "eval:doc.hire_eligible",
+   "fieldname": "service_item",
+   "fieldtype": "Link",
+   "label": "Service Item",
+   "options": "Item"
+  },
+  {
+   "default": "Per Day",
+   "depends_on": "eval:doc.hire_eligible",
+   "fieldname": "default_billing_basis",
+   "fieldtype": "Select",
+   "label": "Default Billing Basis",
+   "options": "Per Day\nPer Hour\nPer Km\nPer Tonne\nPer Batch\nFixed Contract Amount"
+  },
+  {
+   "fieldname": "col_price_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.hire_eligible",
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Default Price List",
+   "options": "Price List"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.hire_eligible",
+   "fieldname": "standard_rate",
+   "fieldtype": "Currency",
+   "label": "Standard Rate"
+  },
+  {
+   "depends_on": "eval:doc.hire_eligible",
+   "fieldname": "default_income_account",
+   "fieldtype": "Link",
+   "label": "Default Income Account",
+   "options": "Account"
+  },
+  {
+   "collapsible": 1,
    "fieldname": "links_section",
    "fieldtype": "Section Break",
-   "label": "Canonical Source Record"
+   "label": "Supporting Operational Records"
   },
   {
    "fieldname": "source_doctype",
    "fieldtype": "Data",
-   "label": "Source DocType",
+   "label": "Primary Source DocType",
    "read_only": 1
   },
   {
    "fieldname": "source_document",
    "fieldtype": "Data",
-   "label": "Source Document",
+   "label": "Primary Source Document",
+   "read_only": 1
+  },
+  {
+   "fieldname": "linked_working_area",
+   "fieldtype": "Link",
+   "label": "Linked Working Area",
+   "options": "Mine Working Area",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_links_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "linked_processing_plant",
+   "fieldtype": "Link",
+   "label": "Linked Processing Plant",
+   "options": "Processing Plant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "linked_equipment",
+   "fieldtype": "Link",
+   "label": "Linked Equipment Register",
+   "options": "Equipment Register",
    "read_only": 1
   }
  ],
  "links": [],
- "modified": "2026-12-28 18:21:00.000000",
+ "modified": "2026-12-29 08:15:00.000000",
  "modified_by": "Administrator",
  "module": "VerityMine",
  "name": "Mining Resource",
@@ -233,9 +421,10 @@
    "role": "Mining Viewer"
   }
  ],
+ "search_fields": "resource_name,resource_code,resource_type,owning_branch,mine,capacity_category",
+ "show_title_field_in_link": 1,
  "sort_field": "resource_name",
  "sort_order": "ASC",
  "states": [],
- "title_field": "resource_name",
- "show_title_field_in_link": 1
+ "title_field": "resource_name"
 }

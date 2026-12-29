@@ -1,4 +1,23 @@
 frappe.ui.form.on("Mineral Processing Log", {
+    resource(frm) {
+        if (!frm.doc.resource) return;
+        frappe.db.get_value(
+            "Mining Resource",
+            frm.doc.resource,
+            ["company", "owning_branch", "business_unit", "mine", "linked_processing_plant"],
+            (r) => {
+                if (!r) return;
+                if (r.company && !frm.doc.company) frm.set_value("company", r.company);
+                if (r.owning_branch && !frm.doc.branch) frm.set_value("branch", r.owning_branch);
+                if (r.business_unit && !frm.doc.business_unit) frm.set_value("business_unit", r.business_unit);
+                if (r.mine && !frm.doc.mine) frm.set_value("mine", r.mine);
+                if (r.linked_processing_plant && !frm.doc.processing_plant) {
+                    frm.set_value("processing_plant", r.linked_processing_plant);
+                }
+            }
+        );
+    },
+
     refresh(frm) {
         veritymine.setup_mine_filters(frm, {
             branch: "branch",

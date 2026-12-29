@@ -1,5 +1,9 @@
 frappe.ui.form.on("VerityMine Settings", {
     refresh(frm) {
+        frm.add_custom_button(__("Company Accounting & Warehouses"), () => {
+            frappe.set_route("List", "Mine Company Settings");
+        }, __("Configure"));
+
         frm.add_custom_button(__("Manage Workspace Visibility"), () => {
             frappe.call({
                 method: "veritymine.setup.workspace_config.manage_workspace_visibility",

@@ -2069,6 +2069,80 @@ class TestVerityMine(FrappeTestCase):
         finally:
             frappe.set_user("Administrator")
 
+    def test_31_unified_mining_resource_and_booking_automation(self):
+        """Verify Mining Resource auto-syncs Plant/Equipment, resolves pricing, and drives Hire Booking."""
+        from veritymine.veritymine.doctype.mining_resource.mining_resource import get_resource_booking_defaults
+        from veritymine.veritymine.doctype.equipment_hire_agreement.equipment_hire_agreement import (
+            extend_booking,
+            get_booking_financial_summary,
+            mark_equipment_returned,
+            record_usage_and_invoice,
+        )
+
+        if not frappe.db.exists("Item", "Test Tank Hire Service"):
+            frappe.get_doc({
+                "doctype": "Item",
+                "item_code": "Test Tank Hire Service",
+                "item_name": "Test Tank Hire Service",
+                "item_group": "Services",
+                "stock_uom": "Day",
+                "is_stock_item": 0,
+            }).insert(ignore_permissions=True)
+
+        code = "T31-TNK-80-01"
+        if frappe.db.exists("Mining Resource", code):
+            res = frappe.get_doc("Mining Resource", code)
+        else:
+            res = frappe.get_doc({
+                "doctype": "Mining Resource",
+                "resource_code": code,
+                "resource_name": "Test 80T Tank 01",
+                "resource_type": "Tank",
+                "company": self.company_a,
+                "mine": self.mine_a1,
+                "capacity_category": "80 Tonne",
+                "hire_eligible": 1,
+                "service_item": "Test Tank Hire Service",
+                "default_billing_basis": "Per Day",
+                "standard_rate": 450.0,
+            }).insert(ignore_permissions=True)
+
+        res.reload()
+        self.assertEqual(flt(res.capacity), 80.0)
+        self.assertTrue(res.linked_processing_plant)
+        self.assertTrue(res.linked_equipment)
+
+        defaults = get_resource_booking_defaults(res.name)
+        self.assertEqual(defaults["equipment"], res.linked_equipment)
+        self.assertEqual(flt(defaults["rate"]), 450.0)
+
+        eha = frappe.get_doc({
+            "doctype": "Equipment Hire Agreement",
+            "company": self.company_a,
+            "customer": self.cust_a,
+            "mine": self.mine_a1,
+            "agreement_date": nowdate(),
+            "commencement_date": nowdate(),
+            "expected_return_date": add_days(nowdate(), 5),
+            "currency": self.currency_a,
+            "equipment_lines": [{"resource": res.name, "expected_usage": 5}],
+        }).insert(ignore_permissions=True)
+        eha.submit()
+
+        self.assertEqual(frappe.db.get_value("Mining Resource", res.name, "availability_status"), "On Hire")
+        usage_res = record_usage_and_invoice(eha.name, eha.equipment_lines[0].equipment, 2.0, create_invoice=1)
+        self.assertTrue(usage_res.get("hire_log"))
+        self.assertTrue(usage_res.get("sales_invoice"))
+
+        new_ret = extend_booking(eha.name, add_days(nowdate(), 8))
+        self.assertEqual(str(new_ret), str(add_days(nowdate(), 8)))
+
+        fin = get_booking_financial_summary(eha.name)
+        self.assertIn("amount_charged", fin)
+
+        mark_equipment_returned(eha.name)
+        self.assertEqual(frappe.db.get_value("Mining Resource", res.name, "availability_status"), "Available")
+
 
 
 
