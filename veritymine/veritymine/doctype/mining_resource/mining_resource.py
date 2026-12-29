@@ -148,7 +148,7 @@ class MiningResource(Document):
                     "mine": self.mine,
                     "asset": self.asset,
                     "ownership_status": "Rental Fleet" if self.ownership_arrangement == "Rental Fleet" else "Owned",
-                    "meter_type": self.meter_type or "Hours",
+                    "meter_type": {"Hours": "Hour Meter", "Kilometres": "Odometer", "Units": "Both", "None": "None"}.get(self.meter_type, "Hour Meter"),
                     "availability_status": "On Hire" if self.availability_status == "On Hire" else "Available",
                     "resource": self.name,
                 }).insert(ignore_permissions=True)
