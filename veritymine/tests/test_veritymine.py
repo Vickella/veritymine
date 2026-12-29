@@ -2089,6 +2089,8 @@ class TestVerityMine(FrappeTestCase):
                 "is_stock_item": 0,
             }).insert(ignore_permissions=True)
 
+        mine_name = frappe.db.get_value("Mine", {"company": self.company}, "name") or "Test Alpha Mine"
+        cust_name = getattr(self, "customer", None) or frappe.db.get_value("Customer", {"disabled": 0}, "name")
         code = "T31-TNK-80-01"
         if frappe.db.exists("Mining Resource", code):
             res = frappe.get_doc("Mining Resource", code)
@@ -2099,7 +2101,7 @@ class TestVerityMine(FrappeTestCase):
                 "resource_name": "Test 80T Tank 01",
                 "resource_type": "Tank",
                 "company": self.company,
-                "mine": self.mine,
+                "mine": mine_name,
                 "capacity_category": "80 Tonne",
                 "hire_eligible": 1,
                 "service_item": "Test Tank Hire Service",
@@ -2119,12 +2121,12 @@ class TestVerityMine(FrappeTestCase):
         eha = frappe.get_doc({
             "doctype": "Equipment Hire Agreement",
             "company": self.company,
-            "customer": self.customer,
-            "mine": self.mine,
+            "customer": cust_name,
+            "mine": mine_name,
             "agreement_date": nowdate(),
             "commencement_date": nowdate(),
             "expected_return_date": add_days(nowdate(), 5),
-            "currency": "USD",
+            "currency": self.currency,
             "equipment_lines": [{"resource": res.name, "expected_usage": 5}],
         }).insert(ignore_permissions=True)
         eha.submit()
