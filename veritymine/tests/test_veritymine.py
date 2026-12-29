@@ -2145,6 +2145,42 @@ class TestVerityMine(FrappeTestCase):
         mark_equipment_returned(eha.name)
         self.assertEqual(frappe.db.get_value("Mining Resource", res.name, "availability_status"), "Available")
 
+    def test_32_cross_app_workspace_coexistence(self):
+        """Ensure VerityMine workspace sync never hides VerityLogistics, VerityHotel, or VerityPOS."""
+        from veritymine.setup.workspace_config import (
+            apply_default_workspace_profile,
+            classify_workspace,
+        )
+
+        # Simulate stale Hide rules for installed addon apps
+        settings = frappe.get_doc("VerityMine Settings")
+        for target in ("VerityLogistics", "VerityHotel", "VerityPOS"):
+            if frappe.db.exists("Workspace", target):
+                for row in settings.workspace_visibility_rules:
+                    if row.workspace == target:
+                        row.action = "Hide"
+        settings.save(ignore_permissions=True)
+
+        apply_default_workspace_profile(force_reset=False)
+        for target in ("VerityMine", "VerityLogistics", "VerityHotel", "VerityPOS"):
+            if frappe.db.exists("Workspace", target):
+                self.assertEqual(
+                    frappe.db.get_value("Workspace", target, "is_hidden"),
+                    0,
+                    f"Workspace {target} must remain visible when installed",
+                )
+
+        # Verify installation-aware classification across single-app and multi-app combinations
+        sample_addon_mods = {"VerityLogistics", "VerityHotel", "POS Next", "VerityMine"}
+        for ws_name, mod in (
+            ("VerityLogistics", "VerityLogistics"),
+            ("VerityHotel", "VerityHotel"),
+            ("VerityPOS", "POS Next"),
+            ("VerityMine", "VerityMine"),
+        ):
+            ws_obj = frappe._dict(name=ws_name, title=ws_name, module=mod, parent_page="")
+            self.assertEqual(classify_workspace(ws_obj, addon_modules=sample_addon_mods), "Retain")
+
 
 
 

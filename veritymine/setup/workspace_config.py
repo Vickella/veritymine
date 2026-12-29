@@ -1,4 +1,4 @@
-"""Automatic, idempotent, reversible Workspace Visibility management for VerityMine."""
+"""Automatic, idempotent, installation-aware Workspace Visibility management for VerityMine."""
 
 import frappe
 from frappe import _
@@ -25,8 +25,9 @@ RETAIN_WORKSPACE_NAMES = {
     "Quality",
     "Quality Management",
     "VerityLogistics",
-    "VerityLogistics Fleet",
-    "VerityLogistics Freight",
+    "Fleet Management",
+    "Freight Transport",
+    "Passenger Transport",
     "VerityHotel",
     "POSNext",
     "VerityPOS",
@@ -104,44 +105,55 @@ HIDE_MODULES = {
 }
 
 
-def classify_workspace(ws):
-    """Determine default Retain/Hide action by inspecting actual Workspace name, title, module, and parent."""
+def _get_installed_addon_modules():
+    """Return all Module Def names belonging to installed non-core apps (preserving coexistence)."""
+    installed = [a for a in frappe.get_installed_apps() if a not in ("frappe", "erpnext")]
+    if not installed:
+        return set()
+    return set(
+        frappe.get_all("Module Def", filters={"app_name": ["in", installed]}, pluck="name")
+    )
+
+
+def classify_workspace(ws, addon_modules=None):
+    """Determine Retain/Hide action by inspecting Workspace name, title, module, parent, and installed apps."""
+    if addon_modules is None:
+        addon_modules = _get_installed_addon_modules()
+
     name = (ws.name or "").strip()
     title = (ws.title or "").strip()
     module = (ws.module or "").strip()
     parent = (ws.parent_page or "").strip()
 
+    # Universal coexistence rule: never hide workspaces belonging to installed addon apps
+    if module in addon_modules or name in RETAIN_WORKSPACE_NAMES or title in RETAIN_WORKSPACE_NAMES or parent in RETAIN_WORKSPACE_NAMES:
+        if name not in HIDE_WORKSPACE_NAMES:
+            return "Retain"
+
     if name in HIDE_WORKSPACE_NAMES or title in HIDE_WORKSPACE_NAMES or module in HIDE_MODULES:
         return "Hide"
 
-    if (
-        name in RETAIN_WORKSPACE_NAMES
-        or title in RETAIN_WORKSPACE_NAMES
-        or module in RETAIN_MODULES
-        or parent in RETAIN_WORKSPACE_NAMES
-    ):
+    if module in RETAIN_MODULES:
         return "Retain"
 
-    # Special case: Core module has Users (retain) and Build (hide)
     if module == "Core" and name in ("Users",):
         return "Retain"
     if module == "Setup" and name in ("Home",):
         return "Retain"
 
-    # Hide other unrelated industry-specific or technical workspaces by default
     return "Hide"
 
 
 def apply_default_workspace_profile(force_reset=False):
     """Idempotently sync installed public workspaces and apply Mining Workspace Profile.
 
-    - On first install or force_reset=True: populates default Retain/Hide rules and applies them.
-    - On subsequent migrations: preserves existing administrator customisations in VerityMine Settings,
-      only appending any newly discovered workspaces.
+    - Preserves all installed VerityCore / third-party application workspaces.
+    - Upgrades stale 'Hide' rules for installed addon modules (e.g. VerityLogistics, VerityHotel, VerityPOS).
     """
     if not frappe.db.exists("DocType", "VerityMine Settings"):
         return
 
+    addon_modules = _get_installed_addon_modules()
     settings = frappe.get_doc("VerityMine Settings")
     public_workspaces = frappe.get_all(
         "Workspace",
@@ -151,7 +163,6 @@ def apply_default_workspace_profile(force_reset=False):
     )
 
     if force_reset:
-        # Preserve original pre-VerityMine hidden state if already recorded
         prev_map = {r.workspace: r.previous_is_hidden for r in settings.workspace_visibility_rules}
         settings.set("workspace_visibility_rules", [])
         for ws in public_workspaces:
@@ -161,7 +172,7 @@ def apply_default_workspace_profile(force_reset=False):
                     "workspace": ws.name,
                     "workspace_title": ws.title,
                     "module_name": ws.module,
-                    "action": classify_workspace(ws),
+                    "action": classify_workspace(ws, addon_modules),
                     "previous_is_hidden": prev_map.get(ws.name, ws.is_hidden),
                 },
             )
@@ -169,25 +180,35 @@ def apply_default_workspace_profile(force_reset=False):
         settings.workspace_profile_applied = 1
         settings.save(ignore_permissions=True)
     else:
-        existing_workspaces = {r.workspace for r in settings.workspace_visibility_rules}
-        added = False
+        existing_map = {r.workspace: r for r in settings.workspace_visibility_rules}
+        changed = False
         for ws in public_workspaces:
-            if ws.name not in existing_workspaces:
+            desired = classify_workspace(ws, addon_modules)
+            if ws.name not in existing_map:
                 settings.append(
                     "workspace_visibility_rules",
                     {
                         "workspace": ws.name,
                         "workspace_title": ws.title,
                         "module_name": ws.module,
-                        "action": classify_workspace(ws),
+                        "action": desired,
                         "previous_is_hidden": ws.is_hidden,
                     },
                 )
-                added = True
+                changed = True
+            else:
+                rule = existing_map[ws.name]
+                # Never allow a stale Hide rule to suppress an installed addon app's workspace
+                if rule.action == "Hide" and desired == "Retain" and (
+                    (ws.module or "") in addon_modules
+                    or (ws.name or "") in ("VerityLogistics", "VerityHotel", "VerityPOS", "POSNext")
+                ):
+                    rule.action = "Retain"
+                    changed = True
         if not settings.workspace_profile_applied:
             settings.workspace_profile_applied = 1
-            added = True
-        if added:
+            changed = True
+        if changed:
             settings.save(ignore_permissions=True)
 
     if settings.enable_mining_workspace_profile:
@@ -197,7 +218,7 @@ def apply_default_workspace_profile(force_reset=False):
 
 
 def ensure_redesigned_workspace():
-    """Idempotently ensure the VerityMine Workspace in DB matches the redesigned Phase V layout."""
+    """Idempotently ensure the VerityMine Workspace in DB matches the current layout."""
     import json
     import os
 
@@ -210,7 +231,7 @@ def ensure_redesigned_workspace():
         data = json.load(f)
 
     cur_content = frappe.db.get_value("Workspace", "VerityMine", "content") or ""
-    if "VerityMine Dashboard" in cur_content and "Mining Supplies & Inventory" in cur_content:
+    if "VerityMine Dashboard" in cur_content and "Business Operations &amp; Reporting" in cur_content:
         return
 
     ws = frappe.get_doc("Workspace", "VerityMine")
@@ -234,16 +255,23 @@ def adapt_veritymine_workspace_to_business_models(settings=None):
     hidden_sections = set()
     if not settings.enable_own_mining and not settings.enable_contract_mining:
         hidden_sections.add("Mining Operations")
-    if not settings.enable_mineral_processing if hasattr(settings, "enable_mineral_processing") else (not settings.enable_own_mining and not settings.enable_third_party_processing and not settings.enable_mineral_trading):
+    if not (
+        settings.enable_own_mining
+        or settings.enable_third_party_processing
+        or settings.enable_mineral_trading
+    ):
         hidden_sections.add("Mineral Processing")
     if not settings.enable_equipment_hire:
-        hidden_sections.add("Resources & Equipment Hire")
+        hidden_sections.add("Resources & Bookings")
     if not settings.enable_consumables_trading and not settings.enable_own_mining:
-        hidden_sections.add("Mining Supplies & Inventory")
-    if not settings.enable_mineral_trading and not settings.enable_own_mining and not settings.enable_agency_settlement:
-        hidden_sections.add("Gold Sales & Custody")
-    if not settings.enable_mining_support_recovery and not settings.enable_agency_settlement and not settings.enable_mineral_trading:
-        hidden_sections.add("Mining Support & Settlements")
+        hidden_sections.add("Mining Supplies")
+    if (
+        not settings.enable_mineral_trading
+        and not settings.enable_own_mining
+        and not settings.enable_agency_settlement
+        and not settings.enable_mining_support_recovery
+    ):
+        hidden_sections.add("Gold & Settlements")
 
     current_card = None
     changed = False
