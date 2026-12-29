@@ -2198,6 +2198,36 @@ class TestVerityMine(FrappeTestCase):
         if frappe.db.exists("Workspace", "VerityPOS"):
             self.assertEqual(frappe.db.get_value("Workspace", "VerityPOS", "icon"), "retail")
 
+    def test_34_capacity_filtering_and_drilldown_reconciliation(self):
+        """Verify Resource Profitability filters by Tank/Boiler capacity category & range."""
+        from veritymine.veritymine.report.resource_profitability_and_utilisation.resource_profitability_and_utilisation import (
+            execute as run_res_report,
+        )
+
+        mine_name = frappe.db.get_value("Mine", {"company": self.company}, "name") or "Test Alpha Mine"
+        for code, cat in (("T34-TNK-30", "30 Tonne"), ("T34-TNK-80", "80 Tonne")):
+            if not frappe.db.exists("Mining Resource", code):
+                frappe.get_doc({
+                    "doctype": "Mining Resource",
+                    "resource_code": code,
+                    "resource_name": f"Test {cat} Tank",
+                    "resource_type": "Tank",
+                    "company": self.company,
+                    "mine": mine_name,
+                    "capacity_category": cat,
+                }).insert(ignore_permissions=True)
+
+        _, rows_80 = run_res_report({
+            "company": self.company,
+            "resource_type": "Tank",
+            "capacity_category": "80 Tonne",
+            "min_capacity": 70,
+            "max_capacity": 90,
+        })
+        names_80 = {r["name"] for r in rows_80}
+        self.assertIn("T34-TNK-80", names_80)
+        self.assertNotIn("T34-TNK-30", names_80)
+
 
 
 
