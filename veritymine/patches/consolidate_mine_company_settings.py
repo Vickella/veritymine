@@ -58,6 +58,7 @@ def execute():
                 payload = {fn: src.get(fn) for fn in PROFILE_FIELDS if src.get(fn) is not None}
                 vms.append("company_configurations", payload)
         vms.save(ignore_permissions=True)
+        frappe.db.commit()
 
     # Remove obsolete Workspace link if present
     if frappe.db.exists("Workspace", "VerityMine"):
