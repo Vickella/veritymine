@@ -2181,6 +2181,23 @@ class TestVerityMine(FrappeTestCase):
             ws_obj = frappe._dict(name=ws_name, title=ws_name, module=mod, parent_page="")
             self.assertEqual(classify_workspace(ws_obj, addon_modules=sample_addon_mods), "Retain")
 
+    def test_33_sidebar_navigation_order_and_pos_icon(self):
+        """Verify canonical sidebar ordering and VerityPOS retail icon."""
+        from veritymine.setup.workspace_config import sync_sidebar_navigation_order
+
+        sync_sidebar_navigation_order()
+        expected = [
+            "Home", "VerityMine", "VerityLogistics", "VerityHotel", "VerityPOS",
+            "Accounting", "Buying", "Selling", "Stock", "Assets",
+            "Manufacturing", "Quality", "Projects", "CRM", "Support", "Users",
+        ]
+        present = [w for w in expected if frappe.db.exists("Workspace", w)]
+        seqs = [frappe.db.get_value("Workspace", w, "sequence_id") for w in present]
+        self.assertEqual(seqs, sorted(seqs))
+        self.assertEqual(len(set(seqs)), len(seqs))
+        if frappe.db.exists("Workspace", "VerityPOS"):
+            self.assertEqual(frappe.db.get_value("Workspace", "VerityPOS", "icon"), "retail")
+
 
 
 

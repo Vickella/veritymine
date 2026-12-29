@@ -215,6 +215,52 @@ def apply_default_workspace_profile(force_reset=False):
         _apply_rules_to_workspaces(settings.workspace_visibility_rules)
     ensure_redesigned_workspace()
     adapt_veritymine_workspace_to_business_models(settings)
+    sync_sidebar_navigation_order()
+
+
+CANONICAL_SIDEBAR_ORDER = [
+    ("Home", 1.0),
+    ("VerityMine", 2.0),
+    ("VerityLogistics", 3.0),
+    ("Freight Transport", 3.1),
+    ("Passenger Transport", 3.2),
+    ("Fleet Management", 3.3),
+    ("VerityHotel", 4.0),
+    ("VerityPOS", 5.0),
+    ("POSNext", 5.0),
+    ("Accounting", 10.0),
+    ("Payables", 10.1),
+    ("Receivables", 10.2),
+    ("Financial Reports", 10.3),
+    ("Buying", 11.0),
+    ("Selling", 12.0),
+    ("Stock", 13.0),
+    ("Assets", 14.0),
+    ("Manufacturing", 15.0),
+    ("Quality", 16.0),
+    ("Projects", 17.0),
+    ("CRM", 18.0),
+    ("Support", 19.0),
+    ("Users", 20.0),
+]
+
+
+def sync_sidebar_navigation_order():
+    """Enforce universal VerityCore sidebar hierarchy and VerityPOS icon idempotently."""
+    changed = False
+    for ws_name, seq in CANONICAL_SIDEBAR_ORDER:
+        if not frappe.db.exists("Workspace", ws_name):
+            continue
+        cur_seq = frappe.db.get_value("Workspace", ws_name, "sequence_id")
+        if cur_seq != seq:
+            frappe.db.set_value("Workspace", ws_name, "sequence_id", seq, update_modified=False)
+            changed = True
+    if frappe.db.exists("Workspace", "VerityPOS"):
+        if frappe.db.get_value("Workspace", "VerityPOS", "icon") != "retail":
+            frappe.db.set_value("Workspace", "VerityPOS", "icon", "retail", update_modified=False)
+            changed = True
+    if changed:
+        frappe.clear_cache(doctype="Workspace")
 
 
 def ensure_redesigned_workspace():
